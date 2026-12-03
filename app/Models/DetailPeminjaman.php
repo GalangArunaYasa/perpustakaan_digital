@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class DetailPeminjaman extends Model
+{
+    use SoftDeletes;
+
+    protected $table = 'detail_peminjaman';
+
+    protected $fillable = [
+        'peminjaman_id',
+        'exemplar_id',
+        'status',
+    ];
+
+    public function peminjaman()
+    {
+        return $this->belongsTo(Peminjaman::class, 'peminjaman_id');
+    }
+    public function exemplar()
+    {
+        return $this->belongsTo(ExemplarBook::class, 'exemplar_id');
+    }
+}
