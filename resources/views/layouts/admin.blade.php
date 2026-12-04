@@ -12,6 +12,8 @@
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
     {{-- DataTables Bootstrap 5 CSS --}}
     <link href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    {{-- SweetAlert2 CSS --}}
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
 
     <style>
         .sidebar-link {
@@ -22,6 +24,15 @@
             background-color: #f8f9fa;
             color: #0d6efd !important;
         }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            align-self: flex-start;
+            flex-shrink: 0;
+        }
     </style>
 </head>
 
@@ -30,7 +41,7 @@
     <div class="d-flex min-vh-100">
 
         {{-- Sidebar --}}
-        <aside class="offcanvas-lg offcanvas-start bg-white border-end flex-shrink-0" tabindex="-1" id="sidebar"
+        <aside class="sidebar offcanvas-lg offcanvas-start bg-white border-end flex-shrink-0" tabindex="-1" id="sidebar"
             style="width: 250px;">
 
             <div class="offcanvas-header border-bottom">
@@ -64,7 +75,7 @@
 
                         <!-- Menu Kelola Kategori -->
                         <li class="nav-item">
-                            <a href="{{ route('category.index') }}"
+                            <a href="{{ route('admin.category.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('category*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
                                 <i class="bi bi-tags fs-5"></i>
                                 <span>Kelola Kategori</span>
@@ -73,7 +84,7 @@
 
                         <!-- Menu Kelola Publisher/penerbit -->
                         <li class="nav-item">
-                            <a href="{{ route('publisher.index') }}"
+                            <a href="{{ route('admin.publisher.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('publisher*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
                                 <i class="bi bi-building fs-5"></i>
                                 <span>Kelola Publisher</span>
@@ -82,7 +93,7 @@
 
                         <!-- Menu Kelola Author/Penulis -->
                         <li class="nav-item">
-                            <a href="{{ route('author.index') }}"
+                            <a href="{{ route('admin.author.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('author*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
                                 <i class="bi bi-pen fs-5"></i>
                                 <span>Kelola Penulis</span>
@@ -91,7 +102,7 @@
 
                         {{-- Kelola Buku --}}
                         <li class="nav-item">
-                            <a href="{{ route('book.index') }}"
+                            <a href="{{ route('admin.book.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('book*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
                                 <i class="bi bi-book fs-5"></i>
                                 <span>Kelola Buku</span>
@@ -146,7 +157,7 @@
                             </li>
 
                             <li>
-                                <form method="POST" action="#">
+                                <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="dropdown-item text-danger">
                                         Keluar
@@ -195,15 +206,44 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     {{-- jQuery --}}
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-
     {{-- DataTables --}}
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
-
     {{-- DataTables Bootstrap 5 --}}
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.min.js"></script>
+
+    {{-- SweetAlert2 --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {{-- Notifikasi Session Laravel --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            @if (session('success'))
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil!',
+                    text: @json(session('success')),
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#0d6efd',
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+            @endif
+
+            @if (session('error'))
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Terjadi Kesalahan!',
+                    text: @json(session('error')),
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#dc3545'
+                });
+            @endif
+
+    });
+    </script>
 
     @stack('scripts')
 

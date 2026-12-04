@@ -49,7 +49,7 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('category.destroy', $c->id) }}" method="POST" class="d-inline"
+                                    <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -71,7 +71,7 @@
     {{-- Modal Tambah --}}
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form action="{{ route('category.store') }}" method="POST" class="modal-content">
+            <form action="{{ route('admin.category.store') }}" method="POST" class="modal-content">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTambahLabel">Tambah Kategori</h5>
@@ -94,7 +94,7 @@
         <div class="modal fade" id="modalEdit{{ $category->id }}" tabindex="-1"
             aria-labelledby="modalEditLabel{{ $category->id }}" aria-hidden="true">
             <div class="modal-dialog">
-                <form action="{{ route('category.update', $category->id) }}" method="POST" class="modal-content">
+                <form action="{{ route('admin.category.update', $category->id) }}" method="POST" class="modal-content">
                     @csrf
                     @method('PUT')
                     <div class="modal-header">

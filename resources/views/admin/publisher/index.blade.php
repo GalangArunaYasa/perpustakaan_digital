@@ -58,7 +58,7 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('publisher.destroy', $c->id) }}" method="POST" class="d-inline"
+                                    <form action="{{ route('admin.publisher.destroy', $c->id) }}" method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus penerbit ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -86,7 +86,7 @@
 
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <form action="{{ route('publisher.store') }}" method="POST" class="modal-content">
+            <form action="{{ route('admin.publisher.store') }}" method="POST" class="modal-content">
                 @csrf
 
                 <div class="modal-header">
@@ -153,7 +153,7 @@
             aria-labelledby="modalEditLabel{{ $publisher->id }}" aria-hidden="true">
 
             <div class="modal-dialog modal-dialog-centered">
-                <form action="{{ route('publisher.update', $publisher->id) }}" method="POST" class="modal-content">
+                <form action="{{ route('admin.publisher.update', $publisher->id) }}" method="POST" class="modal-content">
 
                     @csrf
                     @method('PUT')

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
@@ -23,16 +24,31 @@ class Book extends Model
         'stock_tersedia',
     ];
 
+
+    // Panggil di Blade cukup dengan: $book->cover_url
+    public function getCoverUrlAttribute(): ?string
+    {
+        if (! $this->cover) {
+            return null;
+        }
+
+        return Str::startsWith($this->cover, ['http://', 'https://'])
+            ? $this->cover
+            : asset('storage/'.$this->cover);
+    }
+
     public function bookCategories()
     {
         return $this->hasMany(BookCategory::class);
     }
+
     public function bookAuthors()
     {
         return $this->hasMany(BookAuthor::class);
     }
 
-    public function publisher(){
+    public function publisher()
+    {
         return $this->belongsTo(Publisher::class);
     }
 
@@ -45,5 +61,4 @@ class Book extends Model
     {
         return $this->belongsToMany(Author::class, 'book_authors', 'book_id', 'author_id');
     }
-    
 }

@@ -49,7 +49,7 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('author.destroy', $author->id) }}" method="POST" class="d-inline"
+                                    <form action="{{ route('admin.author.destroy', $author->id) }}" method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus penulis ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -71,7 +71,7 @@
     {{-- Modal Tambah --}}
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form action="{{ route('author.store') }}" method="POST" class="modal-content">
+            <form action="{{ route('admin.author.store') }}" method="POST" class="modal-content">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTambahLabel">Tambah Penulis</h5>
@@ -94,7 +94,7 @@
         <div class="modal fade" id="modalEdit{{ $author->id }}" tabindex="-1" aria-labelledby="modalEditLabel{{ $author->id }}"
             aria-hidden="true">
             <div class="modal-dialog">
-                <form action="{{ route('author.update', $author->id) }}" method="POST" class="modal-content">
+                <form action="{{ route('admin.author.update', $author->id) }}" method="POST" class="modal-content">
                     @csrf
                     @method('PUT')
                     <div class="modal-header">

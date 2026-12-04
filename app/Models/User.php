@@ -39,4 +39,15 @@ class User extends Authenticatable
     {
         return $this->hasOne(Member::class, 'user_id');
     }
+
+    // Panggil di Blade cukup dengan: auth()->user()->dashboard_route
+    public function getDashboardRouteAttribute(): string
+    {
+        return match ((int) $this->role_id) {
+            1 => route('admin.dashboard'),
+            2 => route('petugas.dashboard'),
+            3 => route('member.dashboard'),
+            default => url('/'),
+        };
+    }
 }

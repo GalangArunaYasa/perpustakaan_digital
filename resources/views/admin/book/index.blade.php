@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Kelola Buku')
@@ -28,9 +27,9 @@
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
             <h5 class="mb-0">Kelola Buku</h5>
-            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambah">
+            <a href="{{ route('admin.book.create') }}" class="btn btn-primary btn-sm">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Buku
-            </button>
+            </a>
         </div>
 
         <div class="card-body">
@@ -73,14 +72,12 @@
                                     </span>
                                 </td>
                                 <td class="text-center text-nowrap">
-                                    <button class="btn btn-warning btn-sm"
-                                        data-bs-toggle="modal"
+                                    <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
                                         data-bs-target="#modalEdit{{ $book->id }}">
                                         <i class="bi bi-pencil"></i>
                                     </button>
 
-                                    <form action="{{ route('book.destroy', $book->id) }}"
-                                        method="POST" class="d-inline"
+                                    <form action="{{ route('admin.book.destroy', $book->id) }}" method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -103,11 +100,4 @@
         </div>
     </div>
 
-    {{-- Modal Tambah --}}
-    @include('admin.book.partials.modal', ['mode' => 'tambah', 'book' => null])
-
-    {{-- Modal Edit --}}
-    @foreach ($books as $book)
-        @include('admin.book.partials.modal', ['mode' => 'edit', 'book' => $book])
-    @endforeach
 @endsection
