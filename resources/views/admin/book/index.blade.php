@@ -3,26 +3,6 @@
 @section('title', 'Kelola Buku')
 
 @section('content')
-
-    {{-- Notifikasi --}}
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show">
-            {{ session('success') }}
-            <button class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <strong>Terjadi kesalahan!</strong>
-            <ul class="mb-0 mt-2">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     {{-- Tabel Buku --}}
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
@@ -34,13 +14,14 @@
 
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover align-middle">
+                <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>No</th>
                             <th>Judul Buku</th>
                             <th>Kategori</th>
                             <th>Penerbit</th>
+                            <th>Penulis</th>
                             <th>Tahun</th>
                             <th>Stok</th>
                             <th class="text-center">Aksi</th>
@@ -56,15 +37,27 @@
                                     <small class="text-muted">ISBN: {{ $book->isbn ?? '-' }}</small>
                                 </td>
                                 <td>
-                                    @forelse ($book->categories as $category)
-                                        <span class="badge bg-primary-subtle text-primary mb-1">
-                                            {{ $category->nama_kategori }}
+                                    @if ($book->categories->isNotEmpty())
+                                        @php
+                                            $firstCategory = $book->categories->first();
+                                            $extraCount = $book->categories->count() - 1;
+                                        @endphp
+
+                                        <span class="badge bg-primary-subtle text-primary text-nowrap">
+                                            {{ $firstCategory->nama_kategori }}
                                         </span>
-                                    @empty
-                                        <span class="text-muted">Belum ada kategori</span>
-                                    @endforelse
+
+                                        @if ($extraCount > 0)
+                                            <span class="badge bg-secondary-subtle text-secondary text-nowrap">
+                                                +{{ $extraCount }}
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="text-muted text-nowrap">Belum ada kategori</span>
+                                    @endif
                                 </td>
                                 <td>{{ $book->publisher->nama_penerbit ?? '-' }}</td>
+                                <td>{{ $book->penulis ?? '-' }}</td>
                                 <td>{{ $book->tahun_terbit ?? '-' }}</td>
                                 <td>
                                     <span class="badge bg-success">
@@ -72,24 +65,32 @@
                                     </span>
                                 </td>
                                 <td class="text-center text-nowrap">
-                                    <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
-                                        data-bs-target="#modalEdit{{ $book->id }}">
-                                        <i class="bi bi-pencil"></i>
-                                    </button>
+                                    <div class="d-inline-flex gap-1">
+                                        <a href="{{ route('admin.book.show', $book->id) }}"
+                                            class="btn btn-info btn-sm text-white" title="Lihat Detail">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
 
-                                    <form action="{{ route('admin.book.destroy', $book->id) }}" method="POST" class="d-inline"
-                                        onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button class="btn btn-danger btn-sm">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
+                                        <a href="{{ route('admin.book.edit', $book->id) }}" class="btn btn-warning btn-sm"
+                                            title="Edit Buku">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+
+                                        <form action="{{ route('admin.book.destroy', $book->id) }}" method="POST"
+                                            class="d-inline form-delete"
+                                            data-label="buku {{ $book->judul ?? '#' . $book->id }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" title="Hapus Buku">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">
+                                <td colspan="8" class="text-center text-muted py-4">
                                     Belum ada data buku.
                                 </td>
                             </tr>
@@ -99,5 +100,4 @@
             </div>
         </div>
     </div>
-
 @endsection

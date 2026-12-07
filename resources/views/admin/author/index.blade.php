@@ -3,23 +3,6 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    @if (session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-        </div>
-    @endif
-
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Kelola Penulis</h5>
@@ -49,8 +32,8 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('admin.author.destroy', $author->id) }}" method="POST" class="d-inline"
-                                        onsubmit="return confirm('Yakin ingin menghapus penulis ini?')">
+                                    <form action="{{ route('admin.author.destroy', $author->id) }}" method="POST"
+                                        class="d-inline form-delete" data-label="author {{ $author->nama_penulis }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
@@ -58,12 +41,15 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-muted">Belum ada data penulis.</td>
-                            </tr>
                         @endforelse
                     </tbody>
                 </table>
+                @if ($authors->isEmpty())
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                        Belum ada data Penulis.
+                    </div>
+                @endif
             </div>
         </div>
     </div>
@@ -122,7 +108,7 @@
                     lengthMenu: [5, 10, 25, 50, 100],
                     ordering: true,
                     searching: true,
-                   
+
                 });
             });
         </script>

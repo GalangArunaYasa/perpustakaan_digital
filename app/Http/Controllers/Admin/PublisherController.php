@@ -33,7 +33,7 @@ class PublisherController extends Controller
 
         Publisher::create($validated);
     
-        return redirect()->route('publisher.index')
+        return redirect()->route('admin.publisher.index')
             ->with('success', 'Penerbit berhasil ditambahkan.');
 
     }
@@ -54,7 +54,7 @@ class PublisherController extends Controller
 
         $publisher->update($validated);
 
-        return redirect()->route('publisher.index')
+        return redirect()->route('admin.publisher.index')
             ->with('success', 'Penerbit berhasil diperbarui.');
     }
 
@@ -67,7 +67,7 @@ class PublisherController extends Controller
 
         $publisher->delete();
 
-        return redirect()->route('publisher.index')
+        return redirect()->route('admin.publisher.index')
             ->with('success', 'Penerbit berhasil dihapus.');
     }
 }

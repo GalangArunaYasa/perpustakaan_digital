@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CategoryController extends Controller
 {
@@ -29,7 +31,7 @@ class CategoryController extends Controller
             'nama_kategori' => $request->nama_kategori,
         ]);
 
-        return redirect()->route('category.index')
+        return redirect()->route('admin.category.index')
             ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
@@ -49,14 +51,33 @@ class CategoryController extends Controller
             'nama_kategori' => $request->nama_kategori,
         ]);
 
-        return redirect()->route('category.index')
+        return redirect()->route('admin.category.index')
             ->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    public function destroy(Category $category)
+    public function destroy($id)
     {
-        $category->delete();
+        $category = Category::findOrFail($id);
 
-        return redirect()->route('category.index')->with('success', 'Kategori berhasil dihapus.');
+        DB::transaction(function () use ($category) {
+            // 1. Ambil ID buku yang terhubung ke kategori ini sebelum dilepas
+            $affectedBookIds = $category->books()->pluck('books.id');
+
+            // 2. Lepas relasi di tabel pivot saja
+            $category->books()->detach();
+
+            // 3. Hapus kategori (pakai forceDelete() jika model pakai SoftDeletes dan ingin hilang permanen)
+            $category->delete();
+
+            // 4. Hapus buku hanya jika sudah tidak punya kategori lagi
+            if ($affectedBookIds->isNotEmpty()) {
+                Book::whereIn('id', $affectedBookIds)
+                    ->whereDoesntHave('categories')
+                    ->delete();
+            }
+        });
+
+        return redirect()->route('admin.category.index')
+            ->with('success', 'Kategori berhasil dihapus.');
     }
 }

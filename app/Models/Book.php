@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Book extends Model
 {
@@ -23,7 +23,6 @@ class Book extends Model
         'total_stock',
         'stock_tersedia',
     ];
-
 
     // Panggil di Blade cukup dengan: $book->cover_url
     public function getCoverUrlAttribute(): ?string
@@ -60,5 +59,10 @@ class Book extends Model
     public function authors()
     {
         return $this->belongsToMany(Author::class, 'book_authors', 'book_id', 'author_id');
+    }
+
+    public function exemplars()
+    {
+        return $this->hasMany(ExemplarBook::class);
     }
 }

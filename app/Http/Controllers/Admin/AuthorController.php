@@ -34,7 +34,7 @@ class AuthorController extends Controller
         Author::create($validated);
 
         return redirect()
-            ->route('author.index')
+            ->back()
             ->with('success', 'Berhasil menambahkan penulis baru.');
     }
 
@@ -56,7 +56,7 @@ class AuthorController extends Controller
         $author->update($validated);
 
         return redirect()
-            ->route('author.index')
+            ->back()
             ->with('success', 'Penulis berhasil diperbarui.');
     }
 
@@ -70,7 +70,7 @@ class AuthorController extends Controller
         $author->delete();
 
         return redirect()
-            ->route('author.index')
+            ->back()
             ->with('success', 'Penulis berhasil dihapus.');
     }
 }

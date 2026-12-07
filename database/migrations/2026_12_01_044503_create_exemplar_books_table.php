@@ -13,9 +13,15 @@ return new class extends Migration
     {
         Schema::create('exemplar_books', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('book_id')->constrained('books')->onDelete('cascade');
-            $table->foreignId('rak_id')->constrained('rak_books')->onDelete('cascade');
+            $table->foreignId('book_id')->constrained('books')->restrictOnDelete();
+            $table->foreignId('rak_id')->nullable()->constrained('rak_books')->nullOnDelete();
+            $table->string('kode_salinan', 50)->unique();
+            $table->enum('status', ['dipinjam', 'tersedia', 'diperbaiki', 'hilang'])->default('tersedia');
+            $table->enum('kondisi_buku', ['baik', 'rusak'])->default('baik');
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->index(['book_id', 'status']);
         });
     }
 

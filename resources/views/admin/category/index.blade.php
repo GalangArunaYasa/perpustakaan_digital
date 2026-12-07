@@ -39,7 +39,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($categories as $c)
+                        @foreach ($categories as $c)
                             <tr>
                                 <td class="text-center">{{ $loop->iteration }}</td>
                                 <td>{{ $c->nama_kategori }}</td>
@@ -49,19 +49,18 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST" class="d-inline"
-                                        onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                    <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST" class="d-inline form-delete"
+                                         data-label="kategori {{$c->nama_kategori ?? 'ini'}}">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Hapus
+                                        </button>
                                     </form>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="3" class="text-center text-muted">Belum ada data kategori.</td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>
@@ -78,7 +77,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
-                    <label for="nama_kategori" class="form-label" value="nama_kategori">Nama Kategori</label>
+                    <label for="nama_kategori" class="form-label">Nama Kategori</label>
                     <input type="text" name="nama_kategori" id="nama_kategori" class="form-control" required>
                 </div>
                 <div class="modal-footer">
@@ -98,7 +97,7 @@
                     @csrf
                     @method('PUT')
                     <div class="modal-header">
-                        <h5 class="modal-title" id="modalEditLabel{{ $category->id }} ">Edit Kategori</h5>
+                        <h5 class="modal-title" id="modalEditLabel{{ $category->id }}">Edit Kategori</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                     </div>
                     <div class="modal-body">
@@ -114,17 +113,4 @@
             </div>
         </div>
     @endforeach
-    @push('scripts')
-        <script>
-            $(document).ready(function () {
-                $('#tabelKategori').DataTable({
-                    pageLength: 10,
-                    lengthMenu: [5, 10, 25, 50, 100],
-                    ordering: true,
-                    searching: true,
-                  
-                });
-            });
-        </script>
-    @endpush
 @endsection

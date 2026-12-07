@@ -3,7 +3,9 @@
 use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ExemplarController;
 use App\Http\Controllers\Admin\PublisherController;
+use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Models\Book;
 use App\Models\Category;
@@ -63,6 +65,12 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
         return view('admin.dashboard');
     })->name('dashboard');
 
+    // Rak Buku
+    Route::get('/rak', [RakController::class, 'index'])->name('rak.index');
+    Route::post('/rak', [RakController::class, 'store'])->name('rak.store');
+    Route::put('/rak/{id}', [RakController::class, 'update'])->name('rak.update');
+    Route::delete('/rak/{id}', [RakController::class, 'destroy'])->name('rak.destroy');
+
     // Category
     Route::get('/category', [CategoryController::class, 'index'])->name('category.index');
     Route::post('/category', [CategoryController::class, 'store'])->name('category.store');
@@ -73,6 +81,8 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::get('/book', [BookController::class, 'index'])->name('book.index');
     Route::get('/book/create', [BookController::class, 'create'])->name('book.create');
     Route::post('/book', [BookController::class, 'store'])->name('book.store');
+    Route::get('/book/{id}/show', [BookController::class, 'show'])->name('book.show');
+    Route::get('/book/{id}/edit', [BookController::class, 'edit'])->name('book.edit');
     Route::put('/book/{id}', [BookController::class, 'update'])->name('book.update');
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
 
@@ -87,6 +97,15 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::post('/author', [AuthorController::class, 'store'])->name('author.store');
     Route::put('/author/{id}', [AuthorController::class, 'update'])->name('author.update');
     Route::delete('/author/{id}', [AuthorController::class, 'destroy'])->name('author.destroy');
+
+    // Eksemplar
+    Route::get('/exemplar/next-kode', [ExemplarController::class, 'nextKode'])->name('exemplar.next-kode');
+    Route::get('/exemplar/create', [ExemplarController::class, 'create'])->name('exemplar.create');
+    Route::get('/exemplar/{id}/edit', [ExemplarController::class, 'edit'])->name('exemplar.edit');
+    Route::get('/exemplar', [ExemplarController::class, 'index'])->name('exemplar.index');
+    Route::post('/exemplar', [ExemplarController::class, 'store'])->name('exemplar.store');
+    Route::put('/exemplar/{id}', [ExemplarController::class, 'update'])->name('exemplar.update');
+    Route::delete('/exemplar/{id}', [ExemplarController::class, 'destroy'])->name('exemplar.destroy');
 });
 
 // Rute Petugas

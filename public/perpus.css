@@ -1,0 +1,292 @@
+/* Tema: putih, abu-abu, aksen biru tipis */
+:root {
+    --pp-bg: #f5f6f8;
+    --pp-surface: #ffffff;
+    --pp-border: #e4e7ec;
+    --pp-text: #1d2433;
+    --pp-muted: #667085;
+    --pp-accent: #2f5fd0;
+    --pp-accent-soft: #eef3fd;
+    --pp-radius: 12px;
+
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --bs-body-bg: var(--pp-bg);
+    --bs-body-color: var(--pp-text);
+    --bs-primary: var(--pp-accent);
+    --bs-primary-rgb: 47, 95, 208;
+    --bs-secondary-color: var(--pp-muted);
+    --bs-border-color: var(--pp-border);
+    --bs-link-color: var(--pp-accent);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+}
+
+.text-muted {
+    color: var(--pp-muted) !important;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--pp-accent);
+    --bs-btn-border-color: var(--pp-accent);
+    --bs-btn-hover-bg: #264fb0;
+    --bs-btn-hover-border-color: #264fb0;
+    --bs-btn-active-bg: #214499;
+    --bs-btn-active-border-color: #214499;
+    --bs-btn-focus-shadow-rgb: 47, 95, 208;
+}
+
+.btn-ghost {
+    color: var(--pp-text);
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+    background: #eef0f3;
+    color: var(--pp-text);
+}
+
+.btn-line {
+    color: var(--pp-text);
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+}
+
+.btn-line:hover {
+    border-color: #c7ccd4;
+    background: #f9fafb;
+    color: var(--pp-text);
+}
+
+/* ---------- Navbar & footer ---------- */
+.site-nav {
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--pp-border);
+}
+
+.site-nav .navbar-brand {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--pp-text);
+}
+
+.brand-mark {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--pp-accent-soft);
+    color: var(--pp-accent);
+}
+
+.site-footer {
+    background: var(--pp-surface);
+    border-top: 1px solid var(--pp-border);
+    color: var(--pp-muted);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    background: var(--pp-surface);
+    border-bottom: 1px solid var(--pp-border);
+    padding: 3.5rem 0 3rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--pp-accent);
+    margin-bottom: .75rem;
+}
+
+.hero h1 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+}
+
+.search-box {
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+    border-radius: var(--pp-radius);
+    padding: .5rem;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+}
+
+.search-box:focus-within {
+    border-color: #b6c6ee;
+    box-shadow: 0 0 0 4px rgba(47, 95, 208, .08);
+}
+
+.search-box .form-control,
+.search-box .form-select {
+    border: 0;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+.search-box .form-select {
+    border-left: 1px solid var(--pp-border);
+    border-radius: 0;
+}
+
+@media (max-width: 767.98px) {
+    .search-box .form-select {
+        border-left: 0;
+        border-top: 1px solid var(--pp-border);
+    }
+}
+
+.stat {
+    background: var(--pp-bg);
+    border: 1px solid var(--pp-border);
+    border-radius: var(--pp-radius);
+    padding: 1.1rem 1.25rem;
+    height: 100%;
+}
+
+.stat .num {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.stat .lbl {
+    font-size: .8rem;
+    color: var(--pp-muted);
+}
+
+/* ---------- Filter kategori ---------- */
+.filter-bar {
+    background: var(--pp-surface);
+    border-bottom: 1px solid var(--pp-border);
+}
+
+.chip {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: .82rem;
+    font-weight: 500;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    color: var(--pp-muted);
+    background: transparent;
+    border: 1px solid var(--pp-border);
+    text-decoration: none;
+    transition: all .15s ease;
+}
+
+.chip:hover {
+    color: var(--pp-text);
+    border-color: #c7ccd4;
+    background: #f9fafb;
+}
+
+.chip.active {
+    color: var(--pp-accent);
+    background: var(--pp-accent-soft);
+    border-color: #c9d8f6;
+}
+
+/* ---------- Kartu buku ---------- */
+.book-card {
+    background: var(--pp-surface);
+    border: 1px solid var(--pp-border);
+    border-radius: var(--pp-radius);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.book-card:hover {
+    border-color: #d5d9e0;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, .07);
+    transform: translateY(-2px);
+}
+
+.book-cover {
+    background: #eef0f3;
+    color: #98a2b3;
+}
+
+.book-title {
+    font-size: .95rem;
+    font-weight: 600;
+    margin: 0 0 .15rem;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--pp-muted);
+}
+
+.status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c4c9d2;
+}
+
+.status.ok {
+    color: var(--pp-accent);
+}
+
+.status.ok::before {
+    background: var(--pp-accent);
+}
+
+.tag {
+    font-size: .7rem;
+    font-weight: 500;
+    padding: .15rem .5rem;
+    border-radius: 6px;
+    background: #eef0f3;
+    color: var(--pp-muted);
+}
+
+/* ---------- Modal ---------- */
+.modal-content {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(16, 24, 40, .18);
+}
+
+.detail-list dt {
+    color: var(--pp-muted);
+    font-weight: 500;
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+    --bs-pagination-color: var(--pp-text);
+    --bs-pagination-border-color: var(--pp-border);
+    --bs-pagination-hover-bg: #f2f4f7;
+    --bs-pagination-hover-color: var(--pp-text);
+    --bs-pagination-active-bg: var(--pp-accent);
+    --bs-pagination-active-border-color: var(--pp-accent);
+    --bs-pagination-focus-box-shadow: none;
+    --bs-pagination-border-radius: 8px;
+}

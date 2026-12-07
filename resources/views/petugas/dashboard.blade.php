@@ -1,1 +1,4 @@
-<h1>page petugas</h1>
+@extends('layouts.petugas')
+@section('title','Monitor Petugas')
+@section('content')
+@endsection
