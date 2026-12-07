@@ -39,7 +39,7 @@
                 </div>
             @endif
 
-            <form id="registerForm" method="POST" action="{{ url('/register') }}" novalidate>
+            <form id="registerForm" method="POST" action="{{ route('register.process') }}" novalidate>
                 @csrf
 
                 {{-- Nama Lengkap --}}

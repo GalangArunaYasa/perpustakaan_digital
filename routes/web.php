@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ExemplarController;
 use App\Http\Controllers\Admin\PublisherController;
 use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
@@ -44,12 +45,13 @@ Route::get('/', function (Request $request) {
 Route::get('/register', function () {
     return view('auth.register');
 })->name('register');
-
 Route::get('/login', function () {
     return view('auth.login');
 })->name('login');
 
+//rute login dan register
 Route::post('/login', [LoginController::class, 'login'])->name('login.process');
+Route::post('/register', [RegisterController::class, 'register'])->name('register.process');
 
 Route::post('/logout', function (Request $request) {
     Auth::logout();

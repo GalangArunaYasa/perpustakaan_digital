@@ -44,7 +44,7 @@ class LoginController extends Controller
         return match ($user->role->name) {
             'admin' => redirect()->route('admin.dashboard'),
             'petugas' => redirect()->route('petugas.dashboard'),
-            'member' => redirect()->route('member.dashboard'),
+            'member' => redirect()->route('home'),
             default => redirect()->route('login'),
         };
     }
