@@ -61,6 +61,15 @@ class UserSeeder extends Seeder
                 ],
                 [
                     'role_id' => 2,
+                    'name' => 'Galang si petugas',
+                    'email' => 'petugas@com',
+                    'password' => Hash::make('12345678'),
+                    'status' => 'aktif',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    'role_id' => 2,
                     'name' => 'Petugas Perpustakaan',
                     'email' => 'petugas@example.com',
                     'password' => Hash::make('password123'),

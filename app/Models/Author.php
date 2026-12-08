@@ -12,8 +12,11 @@ class Author extends Model
         'nama_penulis',
     ];
 
-    public function bookAuthors()
+    public function books()
     {
-        return $this->hasMany(BookAuthor::class);
+        return $this->belongsToMany(Book::class, 'book_authors')
+            ->using(BookAuthor::class)  // ✅ pakai custom pivot
+            ->withPivot('id')           // ✅ sertakan id pivot
+            ->withTimestamps();
     }
 }

@@ -195,9 +195,16 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a href="{{ route('admin.book-file.index') }}"
+                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('file*') ? 'active' : '' }}">
+                                <i class="bi bi-file-earmark fs-5"></i>
+                                <span>Berkas Digital</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="{{ route('admin.exemplar.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('exemplar*') ? 'active' : '' }}">
-                                <i class="bi bi-file-earmark-plus fs-5"></i>
+                                <i class="bi bi-mailbox fs-5"></i>
                                 <span>Exemplar</span>
                             </a>
                         </li>

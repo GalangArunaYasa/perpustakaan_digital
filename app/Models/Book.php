@@ -41,10 +41,6 @@ class Book extends Model
         return $this->hasMany(BookCategory::class);
     }
 
-    public function bookAuthors()
-    {
-        return $this->hasMany(BookAuthor::class);
-    }
 
     public function publisher()
     {
@@ -58,7 +54,10 @@ class Book extends Model
 
     public function authors()
     {
-        return $this->belongsToMany(Author::class, 'book_authors', 'book_id', 'author_id');
+        return $this->belongsToMany(Author::class, 'book_authors')
+            ->using(BookAuthor::class)  // ✅ pakai custom pivot
+            ->withPivot('id')           // ✅ sertakan id pivot
+            ->withTimestamps();
     }
 
     public function exemplars()

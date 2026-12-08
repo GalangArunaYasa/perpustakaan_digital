@@ -10,6 +10,8 @@ class Digitalfile extends Model
 
     protected $fillable = [
         'book_id',
+        'file_type',
+        'file_size',
         'file_path',
     ];
 

@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PublisherController;
 use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Admin\BookFileController;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
@@ -87,6 +88,15 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::get('/book/{id}/edit', [BookController::class, 'edit'])->name('book.edit');
     Route::put('/book/{id}', [BookController::class, 'update'])->name('book.update');
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
+
+    // Digital file
+    Route::get('/book-file',          [BookFileController::class, 'index'])->name('book-file.index');
+    Route::get('/book-file/create',   [BookFileController::class, 'create'])->name('book-file.create');
+    Route::post('/book-file',         [BookFileController::class, 'store'])->name('book-file.store');
+    Route::get('/book-file/{id}',     [BookFileController::class, 'show'])->name('book-file.show');
+    Route::get('/book-file/{id}/edit',[BookFileController::class, 'edit'])->name('book-file.edit');
+    Route::put('/book-file/{id}',     [BookFileController::class, 'update'])->name('book-file.update');
+    Route::delete('/book-file/{id}',  [BookFileController::class, 'destroy'])->name('book-file.destroy');
 
     // Publisher
     Route::get('/publisher', [PublisherController::class, 'index'])->name('publisher.index');

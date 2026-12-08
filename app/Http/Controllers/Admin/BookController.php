@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Author;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\ExemplarBook;
@@ -15,7 +16,7 @@ class BookController extends Controller
 {
     public function index()
     {
-        $books = Book::with(['categories', 'publisher'])
+        $books = Book::with(['categories', 'publisher', 'authors'])
             ->latest()
             ->get();
 
@@ -29,24 +30,26 @@ class BookController extends Controller
     {
         $categories = Category::orderBy('nama_kategori')->get();
         $publishers = Publisher::orderBy('nama_penerbit')->get();
+        $authors = Author::orderBy('nama_penulis')->get();
 
-        return view('admin.book.create', compact('categories', 'publishers'));
+        return view('admin.book.create', compact('categories', 'publishers', 'authors'));
     }
 
     public function show($id)
     {
-        $book = Book::with(['categories', 'publisher'])->findOrFail($id);
+        $book = Book::with(['categories', 'publisher', 'authors'])->findOrFail($id);
 
         return view('admin.book.show', compact('book'));
     }
 
     public function store(Request $request)
     {
-        $validated = $this->validateBook($request);
-        $payload = $this->buildBookPayload($request, $validated);
+        $dataValid = $this->validasiDataBuku($request);
+        $dataSimpan = $this->siapkanDataBuku($request, $dataValid);
 
-        $book = Book::create($payload);
-        $book->categories()->sync($request->input('kategori_id', []));
+        $buku = Book::create($dataSimpan);
+        $buku->categories()->sync($request->input('kategori_id', []));
+        $buku->authors()->sync($request->input('author_id', []));
 
         return redirect()
             ->route('admin.book.index')
@@ -55,31 +58,33 @@ class BookController extends Controller
 
     public function edit($id)
     {
-        $book = Book::with('categories')->findOrFail($id);
+        $book = Book::with(['categories', 'authors'])->findOrFail($id);
         $categories = Category::orderBy('nama_kategori')->get();
         $publishers = Publisher::orderBy('nama_penerbit')->get();
+        $authors = Author::orderBy('nama_penulis')->get();
 
-        return view('admin.book.edit', compact('book', 'categories', 'publishers'));
+        return view('admin.book.edit', compact('book', 'categories', 'publishers', 'authors'));
     }
 
     public function update(Request $request, $id)
     {
-        $book = Book::findOrFail($id);
+        $buku = Book::findOrFail($id);
 
-        $validated = $this->validateBook($request);
-        $payload = $this->buildBookPayload($request, $validated, $book);
+        $dataValid = $this->validasiDataBuku($request);
+        $dataSimpan = $this->siapkanDataBuku($request, $dataValid, $buku);
 
-        $book->update($payload);
-        $book->categories()->sync($request->input('kategori_id', []));
+        $buku->update($dataSimpan);
+        $buku->categories()->sync($request->input('kategori_id', []));
+        $buku->authors()->sync($request->input('author_id', []));
 
         return redirect()
             ->route('admin.book.index')
             ->with('success', 'Buku berhasil diperbarui.');
     }
 
-    private function validateBook(Request $request): array
+    private function validasiDataBuku(Request $request): array
     {
-        $rules = [
+        $aturan = [
             'judul_buku' => 'required|string|max:255',
             'publisher_id' => 'required|exists:publishers,id',
             'isbn' => 'nullable|string|max:50',
@@ -93,9 +98,11 @@ class BookController extends Controller
             'cover' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'kategori_id' => 'nullable|array',
             'kategori_id.*' => 'exists:categories,id',
+            'author_id' => 'nullable|array',
+            'author_id.*' => 'exists:authors,id',
         ];
 
-        $messages = [
+        $pesan = [
             'required' => ':attribute wajib diisi.',
             'exists' => ':attribute yang dipilih tidak ditemukan.',
             'string' => ':attribute harus berupa teks.',
@@ -107,7 +114,7 @@ class BookController extends Controller
             'mimes' => ':attribute harus berformat JPG, JPEG, PNG, atau WEBP.',
         ];
 
-        $attributes = [
+        $namaField = [
             'judul_buku' => 'Judul buku',
             'publisher_id' => 'Penerbit',
             'isbn' => 'ISBN',
@@ -121,83 +128,80 @@ class BookController extends Controller
             'cover' => 'Cover buku',
             'kategori_id' => 'Kategori',
             'kategori_id.*' => 'Kategori',
+            'author_id' => 'Penulis',
+            'author_id.*' => 'Penulis',
         ];
 
-        return $request->validate($rules, $messages, $attributes);
+        return $request->validate($aturan, $pesan, $namaField);
     }
 
-    private function buildBookPayload(Request $request, array $validated, ?Book $book = null): array
+    private function siapkanDataBuku(Request $request, array $dataValid, ?Book $bukuLama = null): array
     {
         if ($request->hasFile('cover')) {
-            if ($book) {
-                $this->deleteCoverIfLocal($book->cover);
+            if ($bukuLama) {
+                $this->hapusCoverLokal($bukuLama->cover);
             }
 
-            $validated['cover'] = $request->file('cover')->store('covers', 'public');
+            $dataValid['cover'] = $request->file('cover')->store('covers', 'public');
         }
 
-        $validated['judul'] = $validated['judul_buku'];
-        $validated['bahasa'] = $validated['bahasa'] ?? 'Indonesia';
+        $dataValid['judul'] = $dataValid['judul_buku'];
+        $dataValid['bahasa'] = $dataValid['bahasa'] ?? 'Indonesia';
 
-        unset($validated['judul_buku'], $validated['kategori_id']);
+        unset($dataValid['judul_buku'], $dataValid['kategori_id'], $dataValid['author_id']);
 
-        return $validated;
+        return $dataValid;
     }
 
-    private function deleteCoverIfLocal(?string $coverPath): void
+    private function hapusCoverLokal(?string $pathCover): void
     {
-        if ($coverPath && ! filter_var($coverPath, FILTER_VALIDATE_URL)) {
-            Storage::disk('public')->delete($coverPath);
+        if ($pathCover && ! filter_var($pathCover, FILTER_VALIDATE_URL)) {
+            Storage::disk('public')->delete($pathCover);
         }
     }
 
-    // fungsi hapus
     public function destroy(Request $request, $id)
     {
-        $book = Book::findOrFail($id);
+        $buku = Book::findOrFail($id);
 
-        $hasExemplars = ExemplarBook::withTrashed()
-            ->where('book_id', $book->id)
+        $punyaEksemplar = ExemplarBook::withTrashed()
+            ->where('book_id', $buku->id)
             ->exists();
 
-        $forceDelete = $request->boolean('force');
+        $hapusPaksa = $request->boolean('force');
 
-        // Jika memiliki eksemplar dan belum memilih hapus otomatis
-        if ($hasExemplars && ! $forceDelete) {
+        if ($punyaEksemplar && ! $hapusPaksa) {
             return back()->with(
                 'confirm_delete',
                 [
-                    'id' => $book->id,
-                    'judul' => $book->judul,
+                    'id' => $buku->id,
+                    'judul' => $buku->judul,
                     'message' => 'Buku ini masih memiliki data eksemplar. Kamu dapat menghapus eksemplar secara manual atau memilih hapus otomatis.',
                 ]
             );
         }
 
         try {
-            DB::transaction(function () use ($book, $hasExemplars) {
-
-                if ($hasExemplars) {
+            DB::transaction(function () use ($buku, $punyaEksemplar) {
+                if ($punyaEksemplar) {
                     ExemplarBook::withTrashed()
-                        ->where('book_id', $book->id)
+                        ->where('book_id', $buku->id)
                         ->forceDelete();
                 }
 
-                $book->categories()->detach();
+                $buku->categories()->detach();
+                $buku->authors()->detach();
 
-                $book->delete();
+                $buku->delete();
             });
 
-            // Hapus cover setelah database berhasil diproses
-            $this->deleteCoverIfLocal($book->cover);
+            $this->hapusCoverLokal($buku->cover);
 
             return redirect()
                 ->route('admin.book.index')
                 ->with('success', 'Buku berhasil dihapus.');
-
-        } catch (\Throwable $e) {
-
-            report($e);
+        } catch (\Throwable $error) {
+            report($error);
 
             return back()->with(
                 'error',
