@@ -212,5 +212,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('admin-book-file-create.js') }}"></script>
+    <script src="{{ asset('js/admin-book-file-create.js') }}"></script>
 @endpush

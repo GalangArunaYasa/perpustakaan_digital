@@ -17,6 +17,7 @@
                     <thead class="table-light">
                         <tr>
                             <th class="text-center">No</th>
+                            <th>Kode Penulis</th>
                             <th>Nama Penulis</th>
                             <th class="text-center">Aksi</th>
                         </tr>
@@ -25,6 +26,27 @@
                         @forelse ($authors as $author)
                             <tr>
                                 <td class="text-center">{{ $loop->iteration }}</td>
+                                <td>
+                                    @php
+                                        $namaDepan = strtoupper(
+                                            substr($author->nama_penulis, 0, 4)
+                                        );
+
+                                        $angka = str_pad(
+                                            ($author->id % 90) + 10,
+                                            2,
+                                            '0',
+                                            STR_PAD_LEFT
+                                        );
+
+                                        $kode = $namaDepan . '-' . $angka . '-' .
+                                            str_pad($author->id, 5, '0', STR_PAD_LEFT);
+                                    @endphp
+
+                                    <span class="badge bg-primary">
+                                        {{ $kode }}
+                                    </span>
+                                </td>
                                 <td>{{ $author->nama_penulis }}</td>
                                 <td class="text-center text-nowrap">
                                     <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal"

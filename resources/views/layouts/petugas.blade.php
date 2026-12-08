@@ -45,7 +45,7 @@
             style="width: 250px;">
 
             <div class="offcanvas-header border-bottom">
-                <h5 class="offcanvas-title text-primary fw-bold">Admin Panel</h5>
+                <h5 class="offcanvas-title text-primary fw-bold">Panel Petugas</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
             </div>
 
@@ -53,7 +53,7 @@
 
                 <a href="#" class="text-decoration-none text-primary fw-bold fs-5 mb-4">
                     <i class="bi bi-grid-1x2-fill me-2"></i>
-                    Admin Panel
+                    Panel Petugas
                 </a>
 
                 <ul class="nav nav-pills flex-column gap-1">
@@ -78,34 +78,7 @@
                             <a href="{{ route('admin.category.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('category*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
                                 <i class="bi bi-tags fs-5"></i>
-                                <span>Kelola Kategori</span>
-                            </a>
-                        </li>
-
-                        <!-- Menu Kelola Publisher/penerbit -->
-                        <li class="nav-item">
-                            <a href="{{ route('admin.publisher.index') }}"
-                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('publisher*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
-                                <i class="bi bi-building fs-5"></i>
-                                <span>Kelola Publisher</span>
-                            </a>
-                        </li>
-
-                        <!-- Menu Kelola Author/Penulis -->
-                        <li class="nav-item">
-                            <a href="{{ route('admin.author.index') }}"
-                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('author*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
-                                <i class="bi bi-pen fs-5"></i>
-                                <span>Kelola Penulis</span>
-                            </a>
-                        </li>
-
-                        {{-- Kelola Buku --}}
-                        <li class="nav-item">
-                            <a href="{{ route('admin.book.index') }}"
-                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('book*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
-                                <i class="bi bi-book fs-5"></i>
-                                <span>Kelola Buku</span>
+                                <span>Kelola Pinjaman</span>
                             </a>
                         </li>
                     </ul>
