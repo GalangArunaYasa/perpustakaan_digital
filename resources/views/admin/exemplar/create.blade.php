@@ -10,7 +10,6 @@
 @endphp
 
 @section('content')
-    {{-- Header halaman --}}
     <div class="d-flex justify-content-between align-items-start mb-3">
         <div>
             <h4 class="fw-bold mb-0">Tambah Salinan Buku</h4>
@@ -46,10 +45,11 @@
                             </div>
                             <div>
                                 <div class="fw-semibold">Informasi Salinan</div>
-                                <small class="text-muted">Pilih buku dan beri kode unik untuk salinan ini.</small>
+                                <small class="text-muted">Pilih buku, tentukan jumlah, dan pratinjau kode salinan.</small>
                             </div>
                         </div>
 
+                        {{-- Pilih buku --}}
                         <div class="mb-3">
                             <label for="book_id" class="form-label fw-semibold">
                                 Buku <span class="text-danger">*</span>
@@ -68,15 +68,39 @@
                             @enderror
                         </div>
 
-                        <div class="mb-0">
-                            <label for="kode_salinan" class="form-label fw-semibold">
-                                Kode Salinan <span class="text-danger">*</span>
+                        {{-- Jumlah salinan --}}
+                        <div class="mb-3">
+                            <label for="jumlah" class="form-label fw-semibold">
+                                Jumlah Salinan <span class="text-danger">*</span>
                             </label>
-                            <input type="text" id="kode_salinan" class="form-control font-monospace bg-light"
-                                placeholder="Pilih buku terlebih dahulu" readonly>
-                            <small class="text-muted" id="kode_hint">
-                                Kode dibuat otomatis setelah buku dipilih.
-                            </small>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="input-group" style="width:160px;">
+                                    <button class="btn btn-outline-secondary" type="button" id="btn-minus">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="number" name="jumlah" id="jumlah"
+                                        class="form-control text-center @error('jumlah') is-invalid @enderror"
+                                        value="{{ old('jumlah', 1) }}" min="1" max="100" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="btn-plus">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                                <small class="text-muted">Maks. 100 salinan sekaligus.</small>
+                            </div>
+                            @error('jumlah')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Pratinjau kode --}}
+                        <div class="mb-0">
+                            <label class="form-label fw-semibold">Pratinjau Kode Salinan</label>
+                            <div id="kode-preview"
+                                class="border rounded-3 p-2 bg-light"
+                                style="min-height:40px; max-height:160px; overflow-y:auto;">
+                                <span class="text-muted small">Pilih buku terlebih dahulu.</span>
+                            </div>
+                            <small class="text-muted">Kode dibuat otomatis dan dipastikan unik saat disimpan.</small>
                         </div>
                     </div>
                 </div>
@@ -202,46 +226,86 @@
     </form>
 
     @push('scripts')
-        <script>
-            (function () {
-                const bookSelect = document.getElementById('book_id');
-                const kodeInput = document.getElementById('kode_salinan');
-                const kodeHint = document.getElementById('kode_hint');
-                const url = @json(route('admin.exemplar.next-kode'));
-                let requestId = 0;
+    <script>
+    (function () {
+        'use strict';
 
-                async function loadKode() {
-                    const bookId = bookSelect.value;
-                    if (!bookId) {
-                        kodeInput.value = '';
-                        return;
-                    }
+        const bookSelect  = document.getElementById('book_id');
+        const jumlahInput = document.getElementById('jumlah');
+        const btnMinus    = document.getElementById('btn-minus');
+        const btnPlus     = document.getElementById('btn-plus');
+        const kodePreview = document.getElementById('kode-preview');
+        const url         = @json(route('admin.exemplar.next-kode'));
 
-                    const current = ++requestId;
-                    kodeInput.value = 'Membuat kode...';
+        const MIN = 1, MAX = 100;
+        let requestId = 0;
 
-                    try {
-                        const response = await fetch(url + '?book_id=' + encodeURIComponent(bookId), {
-                            headers: { 'Accept': 'application/json' }
-                        });
-                        if (!response.ok) throw new Error('Gagal memuat kode');
-                        const data = await response.json();
+        // ── render helpers ──────────────────────────────────────────────
+        function renderHint(msg) {
+            kodePreview.innerHTML = `<span class="text-muted small">${msg}</span>`;
+        }
+        function renderLoading() {
+            kodePreview.innerHTML =
+                '<span class="text-muted small"><i class="bi bi-hourglass-split me-1"></i>Membuat kode…</span>';
+        }
+        function renderError() {
+            kodePreview.innerHTML =
+                '<span class="text-danger small"><i class="bi bi-exclamation-circle me-1"></i>Gagal membuat kode, coba lagi.</span>';
+        }
+        function renderBadges(list) {
+            kodePreview.innerHTML = list
+                .map(k => `<span class="badge bg-light border text-dark font-monospace me-1 mb-1">${k}</span>`)
+                .join('');
+        }
 
-                        // Abaikan respons lama jika pengguna sudah memilih buku lain
-                        if (current !== requestId) return;
-                        kodeInput.value = data.kode;
-                        kodeHint.textContent = 'Kode final dipastikan unik saat data disimpan.';
-                    } catch (e) {
-                        if (current !== requestId) return;
-                        kodeInput.value = '';
-                        kodeHint.textContent = 'Gagal membuat kode, coba pilih buku lagi.';
-                    }
-                }
+        // ── fetch kode dari server ───────────────────────────────────────
+        async function loadKode() {
+            const bookId = bookSelect.value;
+            const jumlah = clamp(parseInt(jumlahInput.value) || MIN);
 
-                bookSelect.addEventListener('change', loadKode);
-                // Jika halaman dimuat ulang dengan buku terpilih (mis. setelah error validasi)
-                if (bookSelect.value) loadKode();
-            })();
-        </script>
+            if (!bookId) { renderHint('Pilih buku terlebih dahulu.'); return; }
+
+            const current = ++requestId;
+            renderLoading();
+
+            try {
+                const res = await fetch(
+                    `${url}?book_id=${encodeURIComponent(bookId)}&jumlah=${jumlah}`,
+                    { headers: { Accept: 'application/json' } }
+                );
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                if (current !== requestId) return; // respons lama, buang
+
+                const list = Array.isArray(data.kode) ? data.kode : [data.kode];
+                renderBadges(list);
+            } catch {
+                if (current !== requestId) return;
+                renderError();
+            }
+        }
+
+        // ── stepper ─────────────────────────────────────────────────────
+        function clamp(val) { return Math.min(MAX, Math.max(MIN, val || MIN)); }
+
+        function step(delta) {
+            jumlahInput.value = clamp((parseInt(jumlahInput.value) || MIN) + delta);
+            loadKode();
+        }
+
+        btnMinus.addEventListener('click', () => step(-1));
+        btnPlus.addEventListener('click',  () => step(+1));
+
+        // ── event listeners ─────────────────────────────────────────────
+        bookSelect.addEventListener('change', loadKode);
+        jumlahInput.addEventListener('change', () => {
+            jumlahInput.value = clamp(parseInt(jumlahInput.value) || MIN);
+            loadKode();
+        });
+
+        // Muat ulang setelah error validasi (buku sudah terpilih)
+        if (bookSelect.value) loadKode();
+    })();
+    </script>
     @endpush
 @endsection

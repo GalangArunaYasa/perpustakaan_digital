@@ -7,21 +7,23 @@ use App\Models\Book;
 use App\Models\ExemplarBook;
 use App\Models\RakBook;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class ExemplarController extends Controller
 {
-    /** Nilai harus sama dengan pilihan di blade dan di database. */
     private const STATUS = ['dipinjam', 'tersedia', 'diperbaiki', 'hilang'];
+
     private const KONDISI = ['baik', 'rusak'];
 
     public function index()
     {
-        // Eager load relasi agar tidak terjadi N+1 query
         $exemplars = ExemplarBook::with(['book', 'rak'])->latest()->get();
+        $books = Book::orderBy('judul')->get();
+        $raks = RakBook::orderBy('nama_rak')->get();
 
-        return view('admin.exemplar.index', compact('exemplars'));
+        return view('admin.exemplar.index', compact('exemplars', 'books','raks'));
     }
 
     public function create()
@@ -33,41 +35,72 @@ class ExemplarController extends Controller
     }
 
     /**
-     * Endpoint untuk preview kode salinan saat buku dipilih (dipanggil lewat fetch).
+     * Preview kode — pakai logika generateKode yang sama persis dengan store,
+     * sehingga kode yang ditampilkan selalu konsisten dengan yang disimpan.
      */
-    public function nextKode(Request $request)
+    public function nextKode(Request $request): JsonResponse
     {
-        $data = $request->validate([
+        $request->validate([
             'book_id' => ['required', 'integer', Rule::exists('books', 'id')],
+            'jumlah' => ['sometimes', 'integer', 'min:1', 'max:100'],
         ]);
 
+        $bookId = (int) $request->integer('book_id');
+        $jumlah = min(max((int) $request->integer('jumlah', 1), 1), 100);
+
+        // Hitung nomor awal sekali pakai logika yang sama dengan generateKode
+        $prefix = 'BK'.str_pad($bookId, 4, '0', STR_PAD_LEFT).'-';
+        $lastKode = ExemplarBook::withTrashed()
+            ->where('kode_salinan', 'like', $prefix.'%')
+            ->orderByRaw('CAST(SUBSTRING(kode_salinan, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
+            ->value('kode_salinan');
+
+        $start = $lastKode ? ((int) substr($lastKode, strlen($prefix))) + 1 : 1;
+
+        $kodeList = [];
+        for ($i = 0; $i < $jumlah; $i++) {
+            $kodeList[] = $prefix.str_pad($start + $i, 3, '0', STR_PAD_LEFT);
+        }
+
         return response()->json([
-            'kode' => $this->generateKode((int) $data['book_id']),
+            'kode' => $jumlah === 1 ? $kodeList[0] : $kodeList,
         ]);
     }
 
     public function store(Request $request)
     {
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate([
+            ...$this->rules(),
+            'jumlah' => ['required', 'integer', 'min:1', 'max:100'],
+        ]);
 
-        // Kode TIDAK diambil dari form: dibuat ulang di server saat simpan, supaya aman
-        // dari request bersamaan. Kalau bentrok (unique), kode dihitung ulang lalu dicoba lagi.
+        $jumlah = (int) $validated['jumlah'];
         $maxAttempts = 5;
 
-        for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
-            try {
-                $validated['kode_salinan'] = $this->generateKode((int) $validated['book_id']);
-                ExemplarBook::create($validated);
-                break;
-            } catch (UniqueConstraintViolationException $e) {
-                if ($attempt === $maxAttempts) {
-                    throw $e;
+        for ($n = 0; $n < $jumlah; $n++) {
+            for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
+                try {
+                    ExemplarBook::create([
+                        'book_id' => $validated['book_id'],
+                        'rak_id' => $validated['rak_id'] ?? null,
+                        'status' => $validated['status'],
+                        'kondisi_buku' => $validated['kondisi_buku'],
+                        'kode_salinan' => $this->generateKode((int) $validated['book_id']),
+                    ]);
+                    break;
+                } catch (UniqueConstraintViolationException $e) {
+                    if ($attempt === $maxAttempts) {
+                        throw $e;
+                    }
                 }
             }
         }
 
-        return redirect()->route('admin.exemplar.index')
-            ->with('success', 'Salinan buku berhasil ditambahkan.');
+        $pesan = $jumlah === 1
+            ? 'Salinan buku berhasil ditambahkan.'
+            : "{$jumlah} salinan buku berhasil ditambahkan.";
+
+        return redirect()->route('admin.exemplar.index')->with('success', $pesan);
     }
 
     public function edit($id)
@@ -82,10 +115,7 @@ class ExemplarController extends Controller
     public function update(Request $request, $id)
     {
         $exemplar = ExemplarBook::findOrFail($id);
-
-        // kode_salinan tidak ikut diubah saat update
         $validated = $request->validate($this->rules());
-
         $exemplar->update($validated);
 
         return redirect()->route('admin.exemplar.index')
@@ -94,10 +124,7 @@ class ExemplarController extends Controller
 
     public function destroy($id)
     {
-        $exemplar = ExemplarBook::findOrFail($id);
-
-        // SoftDeletes: data hanya ditandai terhapus (deleted_at), bukan dibuang permanen
-        $exemplar->delete();
+        ExemplarBook::findOrFail($id)->delete();
 
         return redirect()->route('admin.exemplar.index')
             ->with('success', 'Salinan buku berhasil dihapus.');
@@ -107,7 +134,6 @@ class ExemplarController extends Controller
     {
         return [
             'book_id' => ['required', 'integer', Rule::exists('books', 'id')],
-            // rak_id nullable di database (nullOnDelete), jadi rak boleh dikosongkan
             'rak_id' => ['nullable', 'integer', Rule::exists('rak_books', 'id')],
             'status' => ['required', Rule::in(self::STATUS)],
             'kondisi_buku' => ['required', Rule::in(self::KONDISI)],
@@ -115,21 +141,19 @@ class ExemplarController extends Controller
     }
 
     /**
-     * Kode per buku, contoh: BK0012-001, BK0012-002, ...
-     * Nomor urut dihitung dari kode terbesar milik buku tersebut, termasuk data soft-deleted,
-     * karena constraint unique di database tetap menghitungnya.
+     * Format: BK0012-001, BK0012-002, ...
+     * Pakai withTrashed() agar nomor tidak bentrok dengan data soft-deleted.
      */
     private function generateKode(int $bookId): string
     {
-        $prefix = 'BK' . str_pad($bookId, 4, '0', STR_PAD_LEFT) . '-';
-
+        $prefix = 'BK'.str_pad($bookId, 4, '0', STR_PAD_LEFT).'-';
         $lastKode = ExemplarBook::withTrashed()
-            ->where('kode_salinan', 'like', $prefix . '%')
+            ->where('kode_salinan', 'like', $prefix.'%')
             ->orderByRaw('CAST(SUBSTRING(kode_salinan, ?) AS UNSIGNED) DESC', [strlen($prefix) + 1])
             ->value('kode_salinan');
 
         $number = $lastKode ? ((int) substr($lastKode, strlen($prefix))) + 1 : 1;
 
-        return $prefix . str_pad($number, 3, '0', STR_PAD_LEFT);
+        return $prefix.str_pad($number, 3, '0', STR_PAD_LEFT);
     }
 }

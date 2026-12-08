@@ -3,10 +3,26 @@
 @section('title', 'Kelola Salinan Buku')
 
 @php
-    $statusOptions = ['tersedia' => 'Tersedia', 'dipinjam' => 'Dipinjam', 'diperbaiki' => 'Diperbaiki', 'hilang' => 'Hilang'];
-    $kondisiOptions = ['baik' => 'Baik', 'rusak' => 'Rusak'];
-    $statusBadge = ['tersedia' => 'success', 'dipinjam' => 'warning', 'diperbaiki' => 'info', 'hilang' => 'danger'];
-    $kondisiBadge = ['baik' => 'success', 'rusak' => 'danger'];
+    $statusOptions = [
+        'tersedia' => 'Tersedia',
+        'dipinjam' => 'Dipinjam',
+        'diperbaiki' => 'Diperbaiki',
+        'hilang' => 'Hilang',
+    ];
+    $kondisiOptions = [
+        'baik' => 'Baik',
+        'rusak' => 'Rusak',
+    ];
+    $statusBadge = [
+        'tersedia' => 'success',
+        'dipinjam' => 'warning',
+        'diperbaiki' => 'info',
+        'hilang' => 'danger',
+    ];
+    $kondisiBadge = [
+        'baik' => 'success',
+        'rusak' => 'danger',
+    ];
 @endphp
 
 @section('content')
@@ -48,7 +64,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($exemplars as $e)
+                        @foreach ($exemplars as $e)
                             <tr>
                                 <td class="text-center">{{ $loop->iteration }}</td>
                                 <td>
@@ -92,16 +108,34 @@
                                     </form>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="text-center text-muted py-4">
-                                    Belum ada data salinan buku.
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        $(function () {
+            $('#tabelExemplar').DataTable({
+                pageLength: 10,
+                lengthMenu: [10, 25, 50, 100],
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { orderable: false, searchable: false, targets: [0, 6] }
+                ],
+                language: {
+                    search: 'Cari:',
+                    lengthMenu: 'Tampilkan _MENU_ data',
+                    info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',
+                    infoEmpty: 'Menampilkan 0 sampai 0 dari 0 data',
+                    infoFiltered: '(disaring dari _MAX_ total data)',
+                    zeroRecords: 'Data salinan tidak ditemukan',
+                    emptyTable: 'Belum ada data salinan buku.',
+                }
+            });
+        });
+    </script>
+@endpush

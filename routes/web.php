@@ -2,13 +2,15 @@
 
 use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\BookController;
+use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ExemplarController;
 use App\Http\Controllers\Admin\PublisherController;
 use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\Admin\BookFileController;
+use App\Http\Controllers\Petugas\DashboardController;
+use App\Http\Controllers\Petugas\PeminjamanController;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
@@ -50,7 +52,7 @@ Route::get('/login', function () {
     return view('auth.login');
 })->name('login');
 
-//rute login dan register
+// rute login dan register
 Route::post('/login', [LoginController::class, 'login'])->name('login.process');
 Route::post('/register', [RegisterController::class, 'register'])->name('register.process');
 
@@ -90,13 +92,13 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
 
     // Digital file
-    Route::get('/book-file',          [BookFileController::class, 'index'])->name('book-file.index');
-    Route::get('/book-file/create',   [BookFileController::class, 'create'])->name('book-file.create');
-    Route::post('/book-file',         [BookFileController::class, 'store'])->name('book-file.store');
-    Route::get('/book-file/{id}',     [BookFileController::class, 'show'])->name('book-file.show');
-    Route::get('/book-file/{id}/edit',[BookFileController::class, 'edit'])->name('book-file.edit');
-    Route::put('/book-file/{id}',     [BookFileController::class, 'update'])->name('book-file.update');
-    Route::delete('/book-file/{id}',  [BookFileController::class, 'destroy'])->name('book-file.destroy');
+    Route::get('/book-file', [BookFileController::class, 'index'])->name('book-file.index');
+    Route::get('/book-file/create', [BookFileController::class, 'create'])->name('book-file.create');
+    Route::post('/book-file', [BookFileController::class, 'store'])->name('book-file.store');
+    Route::get('/book-file/{id}', [BookFileController::class, 'show'])->name('book-file.show');
+    Route::get('/book-file/{id}/edit', [BookFileController::class, 'edit'])->name('book-file.edit');
+    Route::put('/book-file/{id}', [BookFileController::class, 'update'])->name('book-file.update');
+    Route::delete('/book-file/{id}', [BookFileController::class, 'destroy'])->name('book-file.destroy');
 
     // Publisher
     Route::get('/publisher', [PublisherController::class, 'index'])->name('publisher.index');
@@ -119,17 +121,15 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::put('/exemplar/{id}', [ExemplarController::class, 'update'])->name('exemplar.update');
     Route::delete('/exemplar/{id}', [ExemplarController::class, 'destroy'])->name('exemplar.destroy');
 });
-
 // Rute Petugas
-Route::middleware(['auth', 'check.role:petugas'])
-    ->prefix('petugas')
-    ->name('petugas.')
-    ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('petugas.dashboard');
-        })->name('dashboard');
-    });
+Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
 
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/pinjam', [PeminjamanController::class, 'index'])->name('pinjam.index');
+
+    });
+    
 // Rute Member
 Route::middleware(['auth', 'check.role:member'])
     ->prefix('member')

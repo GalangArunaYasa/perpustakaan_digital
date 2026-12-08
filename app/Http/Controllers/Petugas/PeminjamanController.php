@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Petugas;
 
 use App\Models\Peminjaman;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
 
 class PeminjamanController extends Controller
 {
@@ -12,7 +14,7 @@ class PeminjamanController extends Controller
      */
     public function index()
     {
-        //
+        return view('petugas.pinjam.index');
     }
 
     /**
