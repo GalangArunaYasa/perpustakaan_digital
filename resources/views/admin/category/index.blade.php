@@ -49,8 +49,8 @@
                                         Edit
                                     </button>
 
-                                    <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST" class="d-inline form-delete"
-                                         data-label="kategori {{$c->nama_kategori ?? 'ini'}}">
+                                    <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST"
+                                        class="d-inline form-delete" data-label="kategori {{$c->nama_kategori ?? 'ini'}}">
                                         @csrf
                                         @method('DELETE')
 
@@ -67,6 +67,7 @@
         </div>
     </div>
 
+    {{-- Modal Tambah --}}
     {{-- Modal Tambah --}}
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
         <div class="modal-dialog">
@@ -88,7 +89,7 @@
         </div>
     </div>
 
-    {{-- Modal Edit (satu per baris, tanpa JavaScript tambahan) --}}
+    {{-- Modal Edit --}}
     @foreach ($categories as $category)
         <div class="modal fade" id="modalEdit{{ $category->id }}" tabindex="-1"
             aria-labelledby="modalEditLabel{{ $category->id }}" aria-hidden="true">
@@ -103,7 +104,7 @@
                     <div class="modal-body">
                         <label for="nama_kategori{{ $category->id }}" class="form-label">Nama Kategori</label>
                         <input type="text" name="nama_kategori" id="nama_kategori{{ $category->id }}" class="form-control"
-                            value="{{ old('nama_kategori', $category->nama_kategori) }}" required>
+                            value="{{ $category->nama_kategori }}" required>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
@@ -113,4 +114,41 @@
             </div>
         </div>
     @endforeach
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Mencegah klik berkali-kali saat form submit
+                document.querySelectorAll('form').forEach(function (form) {
+                    form.addEventListener('submit', function () {
+                        if (form.dataset.submitting === 'true') {
+                            return;
+                        }
+                        form.dataset.submitting = 'true';
+
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        if (submitBtn) {
+                            submitBtn.disabled = true;
+                            submitBtn.dataset.originalText = submitBtn.innerHTML;
+                            submitBtn.innerHTML = 'Memproses...';
+                        }
+                    });
+                });
+
+                // Reset tombol jika modal ditutup tanpa submit
+                document.querySelectorAll('.modal').forEach(function (modalEl) {
+                    modalEl.addEventListener('hidden.bs.modal', function () {
+                        const form = modalEl.querySelector('form');
+                        if (form) {
+                            form.dataset.submitting = 'false';
+                            const submitBtn = form.querySelector('button[type="submit"]');
+                            if (submitBtn && submitBtn.dataset.originalText) {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = submitBtn.dataset.originalText;
+                            }
+                        }
+                    });
+                });
+            });
+        </script>
+    @endpush
 @endsection

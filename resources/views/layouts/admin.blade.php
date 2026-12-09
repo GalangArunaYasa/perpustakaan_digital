@@ -191,7 +191,7 @@
                             <a href="{{ route('admin.book.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('book*') ? 'active' : '' }}">
                                 <i class="bi bi-book fs-5"></i>
-                                <span>Kelola Buku</span>
+                                <span>Data Buku</span>
                             </a>
                         </li>
                         <li class="nav-item">

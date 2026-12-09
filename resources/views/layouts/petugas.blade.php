@@ -78,7 +78,14 @@
                             <a href="{{ route('petugas.pinjam.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('pinjam*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
                                 <i class="bi bi-tags fs-5"></i>
-                                <span>Kelola Pinjaman</span>
+                                <span>Pelayanan Pinjam Buku</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#"
+                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('pengembalian*') ? 'active fw-semibold shadow-sm' : 'text-secondary sidebar-link' }}">
+                                <i class="bi bi-tags fs-5"></i>
+                                <span>Pengembalian</span>
                             </a>
                         </li>
                     </ul>

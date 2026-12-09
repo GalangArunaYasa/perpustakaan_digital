@@ -55,7 +55,8 @@
                                     </button>
 
                                     <form action="{{ route('admin.author.destroy', $author->id) }}" method="POST"
-                                        class="d-inline form-delete" data-label="author {{ $author->nama_penulis }}">
+                                        class="d-inline form-delete js-prevent-spam"
+                                        data-label="author {{ $author->nama_penulis }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
@@ -79,7 +80,7 @@
     {{-- Modal Tambah --}}
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form action="{{ route('admin.author.store') }}" method="POST" class="modal-content">
+            <form action="{{ route('admin.author.store') }}" method="POST" class="modal-content js-prevent-spam">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalTambahLabel">Tambah Penulis</h5>
@@ -97,12 +98,13 @@
         </div>
     </div>
 
-    {{-- Modal Edit (satu per baris, tanpa JavaScript tambahan) --}}
+    {{-- Modal Edit --}}
     @foreach ($authors as $author)
         <div class="modal fade" id="modalEdit{{ $author->id }}" tabindex="-1" aria-labelledby="modalEditLabel{{ $author->id }}"
             aria-hidden="true">
             <div class="modal-dialog">
-                <form action="{{ route('admin.author.update', $author->id) }}" method="POST" class="modal-content">
+                <form action="{{ route('admin.author.update', $author->id) }}" method="POST"
+                    class="modal-content js-prevent-spam">
                     @csrf
                     @method('PUT')
                     <div class="modal-header">
@@ -122,6 +124,7 @@
             </div>
         </div>
     @endforeach
+
     @push('scripts')
         <script>
             $(document).ready(function () {
@@ -129,8 +132,48 @@
                     pageLength: 10,
                     lengthMenu: [5, 10, 25, 50, 100],
                     ordering: true,
-                    searching: true,
+                    searching: true
+                });
 
+                // Cegah spam submit pada form tambah, edit, dan hapus
+                document.querySelectorAll('form.js-prevent-spam').forEach(function (form) {
+                    form.addEventListener('submit', function (e) {
+                        if (!form.checkValidity()) {
+                            return;
+                        }
+
+                        if (form.dataset.submitted === 'true') {
+                            e.preventDefault();
+                            return;
+                        }
+
+                        form.dataset.submitted = 'true';
+
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        if (submitBtn) {
+                            submitBtn.dataset.originalHtml = submitBtn.innerHTML;
+                            submitBtn.innerHTML = 'Memproses...';
+
+                            setTimeout(function () {
+                                submitBtn.disabled = true;
+                            }, 0);
+                        }
+                    });
+                });
+
+                // Reset status tombol jika modal ditutup tanpa sempat terkirim
+                document.querySelectorAll('.modal').forEach(function (modalEl) {
+                    modalEl.addEventListener('hidden.bs.modal', function () {
+                        const form = modalEl.querySelector('form.js-prevent-spam');
+                        if (!form) return;
+
+                        form.dataset.submitted = 'false';
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        if (submitBtn && submitBtn.dataset.originalHtml) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = submitBtn.dataset.originalHtml;
+                        }
+                    });
                 });
             });
         </script>

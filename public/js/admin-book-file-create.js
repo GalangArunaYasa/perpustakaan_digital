@@ -1,3 +1,64 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('bookFileForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const submitIcon = document.getElementById('submitIcon');
+    const submitText = document.getElementById('submitText');
+
+    if (!form || !submitBtn) return;
+
+    let isSubmitting = false;
+
+    const lockSubmit = () => {
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('disabled', 'pe-none');
+        submitSpinner?.classList.remove('d-none');
+        submitIcon?.classList.add('d-none');
+        if (submitText) {
+            submitText.textContent = 'Menyimpan...';
+        }
+    };
+
+    const unlockSubmit = () => {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('disabled', 'pe-none');
+        submitSpinner?.classList.add('d-none');
+        submitIcon?.classList.remove('d-none');
+        if (submitText) {
+            submitText.textContent = 'Simpan File';
+        }
+    };
+
+    form.addEventListener('submit', (e) => {
+        // Cegah double submit jika sudah diproses
+        if (isSubmitting) {
+            e.preventDefault();
+            return;
+        }
+
+        // Jika ada validasi HTML5 atau validasi file gagal, jangan kunci tombol
+        if (!form.checkValidity()) {
+            return;
+        }
+
+        // Tunggu sedikit agar event submit browser benar-benar mengirim form & file
+        setTimeout(() => {
+            if (!e.defaultPrevented) {
+                lockSubmit();
+            }
+        }, 0);
+    });
+
+    // Pulihkan tombol jika user kembali via tombol Back browser (bfcache)
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            unlockSubmit();
+        }
+    });
+});
+
 (() => {
     const ALLOWED_FORMATS = ['PDF', 'EPUB', 'MOBI', 'TXT'];
     const MAX_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB

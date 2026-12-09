@@ -121,15 +121,30 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::put('/exemplar/{id}', [ExemplarController::class, 'update'])->name('exemplar.update');
     Route::delete('/exemplar/{id}', [ExemplarController::class, 'destroy'])->name('exemplar.destroy');
 });
-// Rute Petugas
+
+// Rute Petugas (routes/web.php)
 Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/pinjam', [PeminjamanController::class, 'index'])->name('pinjam.index');
+    Route::get('/pinjam/create', [PeminjamanController::class, 'create'])->name('pinjam.create');
+    Route::post('/pinjam', [PeminjamanController::class, 'store'])->name('pinjam.store');
 
-    });
-    
+    // BARU: edit & update (jatuh tempo + keterangan)
+    Route::get('/pinjam/{id}/edit', [PeminjamanController::class, 'edit'])->name('pinjam.edit');
+    Route::put('/pinjam/{id}', [PeminjamanController::class, 'update'])->name('pinjam.update');
+
+    // Aksi pada transaksi
+    Route::post('/pinjam/{id}/perpanjang', [PeminjamanController::class, 'perpanjang'])->name('pinjam.perpanjang');
+    Route::post('/pinjam/show/{id}/kembali', [PeminjamanController::class, 'kembali'])->name('pinjam.kembali');
+
+    // Endpoint AJAX untuk form peminjaman baru
+    Route::get('/pinjam-api/member', [PeminjamanController::class, 'cariMember'])->name('pinjam.cari-member');
+    Route::get('/pinjam-api/exemplar', [PeminjamanController::class, 'cariExemplar'])->name('pinjam.cari-exemplar');
+
+});
+
 // Rute Member
 Route::middleware(['auth', 'check.role:member'])
     ->prefix('member')
