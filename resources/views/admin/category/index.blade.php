@@ -1,7 +1,12 @@
 @extends('layouts.admin')
-@section('title', 'Dashboard')
+@section('title', 'Kelola Kategori')
+
 @section('content')
-    <div class="card shadow-sm">
+    <div class="card shadow-sm" id="kategoriPage"
+        data-open-create="{{ $errors->create->any() ? 'true' : 'false' }}"
+        data-edit-id="{{ $errors->edit->any() ? session('edit_id') : '' }}">
+        
+
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Kelola Kategori</h5>
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambah">
@@ -38,13 +43,14 @@
                                     </span>
                                 </td>
                                 <td class="text-center text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-icon btn-soft-warning" data-bs-toggle="modal"
-                                        data-bs-target="#modalEdit{{ $c->id }}" title="Edit">
+                                    <button type="button" class="btn btn-sm btn-icon btn-soft-warning"
+                                        data-bs-toggle="modal" data-bs-target="#modalEdit{{ $c->id }}" title="Edit">
                                         <i class="bi bi-pencil-square"></i>
                                     </button>
 
                                     <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST"
-                                        class="d-inline form-delete" data-label="kategori {{ $c->nama_kategori ?? 'ini' }}">
+                                        class="d-inline form-delete"
+                                        data-label="kategori {{ $c->nama_kategori ?? 'ini' }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus">
@@ -79,12 +85,10 @@
                 <div class="modal-body">
                     <label for="nama_kategori" class="form-label">Nama Kategori</label>
                     <input type="text" name="nama_kategori" id="nama_kategori"
-                        class="form-control {{ $errors->any() && !session('edit_id') && $errors->has('nama_kategori') ? 'is-invalid' : '' }}"
-                        value="{{ !session('edit_id') ? old('nama_kategori') : '' }}">
-                    @if (!session('edit_id'))
-                        @error('nama_kategori')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        class="form-control {{ $errors->create->has('nama_kategori') ? 'is-invalid' : '' }}"
+                        value="{{ $errors->create->any() ? old('nama_kategori') : '' }}">
+                    @if ($errors->create->has('nama_kategori'))
+                        <div class="invalid-feedback">{{ $errors->create->first('nama_kategori') }}</div>
                     @endif
                 </div>
                 <div class="modal-footer">
@@ -97,11 +101,14 @@
 
     {{-- Modal Edit --}}
     @foreach ($categories as $category)
-        @php $editError = session('edit_id') == $category->id && $errors->has('nama_kategori'); @endphp
+        @php
+            $isCurrentEdit = session('edit_id') == $category->id && $errors->edit->has('nama_kategori');
+        @endphp
         <div class="modal fade" id="modalEdit{{ $category->id }}" tabindex="-1"
             aria-labelledby="modalEditLabel{{ $category->id }}" aria-hidden="true">
             <div class="modal-dialog">
-                <form action="{{ route('admin.category.update', $category->id) }}" method="POST" class="modal-content">
+                <form action="{{ route('admin.category.update', $category->id) }}" method="POST"
+                    class="modal-content">
                     @csrf
                     @method('PUT')
                     <div class="modal-header">
@@ -111,10 +118,10 @@
                     <div class="modal-body">
                         <label for="nama_kategori{{ $category->id }}" class="form-label">Nama Kategori</label>
                         <input type="text" name="nama_kategori" id="nama_kategori{{ $category->id }}"
-                            class="form-control {{ $editError ? 'is-invalid' : '' }}"
-                            value="{{ session('edit_id') == $category->id ? old('nama_kategori') : $category->nama_kategori }}">
-                        @if ($editError)
-                            <div class="invalid-feedback">{{ $errors->first('nama_kategori') }}</div>
+                            class="form-control {{ $isCurrentEdit ? 'is-invalid' : '' }}"
+                            value="{{ $isCurrentEdit ? old('nama_kategori') : $category->nama_kategori }}">
+                        @if ($isCurrentEdit)
+                            <div class="invalid-feedback">{{ $errors->edit->first('nama_kategori') }}</div>
                         @endif
                     </div>
                     <div class="modal-footer">
@@ -125,21 +132,8 @@
             </div>
         </div>
     @endforeach
-
-    @push('scripts')
-        <script src="{{ asset('js/kategori.js') }}"></script>
-
-        @if ($errors->any())
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    @if (session('edit_id'))
-                        var el = document.getElementById('modalEdit{{ session('edit_id') }}');
-                    @else
-                        var el = document.getElementById('modalTambah');
-                    @endif
-                                                                    if (el) new bootstrap.Modal(el).show();
-                });
-            </script>
-        @endif
-    @endpush
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/admin/category.js') }}"></script>
+@endpush

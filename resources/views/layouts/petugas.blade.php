@@ -18,10 +18,8 @@
     @stack('styles')
 </head>
 
-<body
-    data-exemplar-page="{{ request()->routeIs('admin.exemplar*') || request()->is('*exemplar*') ? 'true' : 'false' }}"
-    data-flash-success="{{ session('success', '') }}"
-    data-flash-error="{{ session('error', '') }}">
+<body data-exemplar-page="{{ request()->routeIs('admin.exemplar*') || request()->is('*exemplar*') ? 'true' : 'false' }}"
+    data-flash-success="{{ session('success', '') }}" data-flash-error="{{ session('error', '') }}">
     <div class="d-flex min-vh-100">
 
         <aside class="sidebar offcanvas-lg offcanvas-start border-end" tabindex="-1" id="sidebar"
@@ -109,21 +107,41 @@
                         </li>
                     </ul>
 
-                    <div class="pt-2 border-top d-flex flex-column gap-1 sidebar-footer-divider">
-                        <a href="{{ Route::has('profile.edit') ? route('profile.edit') : '#' }}"
-                            class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('profile*') ? 'active' : '' }}">
-                            <i class="bi bi-person-circle fs-5"></i>
-                            <span class="text-truncate">{{ auth()->user()->name ?? 'Admin' }}</span>
-                        </a>
-
-                        <form method="POST" action="{{ route('logout') }}" class="m-0">
-                            @csrf
-                            <button type="submit"
-                                class="logout-link btn w-100 d-flex align-items-center gap-3 px-3 py-2 rounded-3 text-start border-0 bg-transparent">
-                                <i class="bi bi-box-arrow-right fs-5"></i>
-                                <span>Keluar</span>
+                    <div class="pt-2 border-top sidebar-footer-divider">
+                        <div class="dropdown dropup w-100">
+                            <button type="button"
+                                class="nav-link w-100 d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-3 text-start border-0 bg-transparent {{ request()->is('profile*') ? 'active' : '' }}"
+                                data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                <span class="d-flex align-items-center gap-3 text-truncate">
+                                    <i class="bi bi-person-circle fs-5"></i>
+                                    <span class="text-truncate">{{ auth()->user()->name ?? 'Admin' }}</span>
+                                </span>
+                                <i class="bi bi-chevron-up small"></i>
                             </button>
-                        </form>
+
+                            <ul class="dropdown-menu w-100 shadow-sm mb-1">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2 py-2 {{ request()->is('profile*') ? 'active' : '' }}"
+                                        href="{{ Route::has('profile.edit') ? route('profile.edit') : '#' }}">
+                                        <i class="bi bi-person"></i>
+                                        <span>Profil</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider my-1">
+                                </li>
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                                        @csrf
+                                        <button type="submit"
+                                            class="dropdown-item logout-link d-flex align-items-center gap-2 py-2 text-danger">
+                                            <i class="bi bi-box-arrow-right"></i>
+                                            <span>Keluar</span>
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
@@ -172,14 +190,14 @@
 
     @stack('scripts')
     @if (session('warning'))
-    <script>
-        Swal.fire({
-            icon: 'warning',
-            title: 'Akses Ditolak',
-            text: @json(session('warning')),
-        });
-    </script>
-@endif
+        <script>
+            Swal.fire({
+                icon: 'warning',
+                title: 'Akses Ditolak',
+                text: @json(session('warning')),
+            });
+        </script>
+    @endif
 
 </body>
 

@@ -7,5 +7,8 @@ use Illuminate\Http\Request;
 
 class DataBookController extends Controller
 {
-    //
+    
+    public function index(){
+        return view('petugas.book.index');
+    }
 }

@@ -13,7 +13,6 @@ use App\Http\Controllers\Petugas\DashboardController;
 use App\Http\Controllers\Petugas\DataBookController;
 use App\Http\Controllers\Petugas\LayananController;
 use App\Http\Controllers\Petugas\MemberController;
-use App\Http\Controllers\Petugas\PeminjamanController;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
@@ -127,15 +126,18 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::put('/exemplar/{id}', [ExemplarController::class, 'update'])->name('exemplar.update');
     Route::delete('/exemplar/{id}', [ExemplarController::class, 'destroy'])->name('exemplar.destroy');
 });
-// Rute Petugas
-Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/layanan',[LayananController::class,'index'])->name('layanan.index');
-    Route::get('/member',[MemberController::class,'index'])->name('member.index');
-    Route::get('/book',[DataBookController::class,'index'])->name('book.index');
-    Route::get('/history',[MemberController::class, 'history'])->named('history.index');
-});
+// Rute Petugas
+Route::middleware(['auth', 'check.role:petugas'])
+    ->prefix('petugas')
+    ->name('petugas.')
+    ->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
+        Route::get('/member', [MemberController::class, 'index'])->name('member.index');
+        Route::get('/book', [DataBookController::class, 'index'])->name('book.index');
+        Route::get('/history', [MemberController::class, 'history'])->name('history.index');
+    });
 
 // Rute Member
 Route::middleware(['auth', 'check.role:member'])

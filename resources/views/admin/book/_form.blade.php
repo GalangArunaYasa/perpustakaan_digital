@@ -184,13 +184,6 @@
                         @error('jumlah_halaman') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                     </div>
 
-                    <div class="col-12 col-md-4">
-                        <label for="kategori_ringkas" class="form-label small fw-semibold mb-1">Kategori & Penulis</label>
-                        <a href="#section-kategori-penulis" class="btn btn-outline-primary btn-sm w-100">
-                            <i class="bi bi-arrow-down-circle me-1"></i>Atur di bawah
-                        </a>
-                    </div>
-
                     <div class="col-12">
                         <label for="deskripsi" class="form-label small fw-semibold mb-1">Deskripsi Buku</label>
                         <textarea id="deskripsi" name="deskripsi" rows="3"

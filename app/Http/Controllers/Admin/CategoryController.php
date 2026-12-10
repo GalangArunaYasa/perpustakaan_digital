@@ -20,7 +20,7 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $request->validateWithBag('create', [
             'nama_kategori' => 'required|string|max:255|unique:categories,nama_kategori',
         ], [
             'nama_kategori.required' => 'Nama kategori harus diisi.',
@@ -39,7 +39,9 @@ class CategoryController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
+        session()->flash('edit_id', $id); // penanda modal edit mana yang dibuka
+
+        $request->validateWithBag('edit', [
             'nama_kategori' => 'required|string|max:255|unique:categories,nama_kategori',
         ], [
             'nama_kategori.required' => 'Nama kategori harus diisi.',
