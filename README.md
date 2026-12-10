@@ -25,8 +25,18 @@ Aplikasi web manajemen perpustakaan digital berbasis **Laravel** dengan antarmuk
 
 ---
 
-## Struktur Proyek (Ringkas)
+## Panduan Instalasi (Ringkas)
 
+- **`git clone <url-repository-kamu>`** — Salin repository proyek ke komputer lokal.
+- **`cd <nama-folder-proyek>`** — Masuk ke direktori proyek.
+- **`composer install`** — Pasang seluruh dependensi PHP dan paket Laravel.
+- **`npm install`** — Pasang dependensi *frontend* (bila menggunakan aset/bundler Node.js).
+- **`cp .env.example .env`** *(atau `copy .env.example .env` di Command Prompt Windows)* — Buat file konfigurasi lingkungan dari *template*.
+- **`php artisan key:generate`** — Buat *application key* (`APP_KEY`) untuk enkripsi sesi dan data.
+- **Atur kredensial database di `.env`** — Sesuaikan nama database (`DB_DATABASE`), *username* (`DB_USERNAME`), dan *password* (`DB_PASSWORD`).
+- **`php artisan migrate`** *(atau `php artisan migrate --seed`)* — Buat tabel database dan isi data awal bila tersedia.
+- **`php artisan storage:link`** — Hubungkan direktori `storage/app/public` ke `public/storage` bila menyimpan berkas/sampul.
+- **`php artisan serve`** *(dan `npm run dev` / `npm run build`)* — Jalankan aplikasi di lingkungan lokal atau gunakan *virtual host* **Laragon**.
 ```text
 ├── app/
 │   ├── Http/Controllers/     # Controller (BookController, CategoryController, DashboardController, dll.)
