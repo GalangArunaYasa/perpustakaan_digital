@@ -12,7 +12,8 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::latest()->get();
+        $categories = Category::withCount('books')->latest()->get();
+        // jika memakai paginate: ->paginate(10) dan ganti $loop->iteration dengan $authors->firstItem() + $loop->index
 
         return view('admin.category.index', compact('categories'));
     }

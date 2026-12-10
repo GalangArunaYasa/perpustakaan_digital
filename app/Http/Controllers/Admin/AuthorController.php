@@ -1,10 +1,10 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
-
 use App\Http\Controllers\Controller;
 use App\Models\Author;
+use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AuthorController extends Controller
 {
@@ -13,7 +13,7 @@ class AuthorController extends Controller
      */
     public function index()
     {
-        $authors = Author::latest()->get();
+        $authors = Author::withCount('books')->latest()->get();
 
         return view('admin.author.index', compact('authors'));
     }
@@ -25,17 +25,21 @@ class AuthorController extends Controller
     {
         $validated = $request->validate([
             'nama_penulis' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:authors,email',
         ], [
             'nama_penulis.required' => 'Nama penulis harus diisi.',
             'nama_penulis.string' => 'Nama penulis harus berupa teks.',
             'nama_penulis.max' => 'Nama penulis maksimal 255 karakter.',
+
+            'email.required' => 'Email harus diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.max' => 'Email maksimal 255 karakter.',
+            'email.unique' => 'Email sudah digunakan oleh penulis lain.',
         ]);
 
         Author::create($validated);
 
-        return redirect()
-            ->back()
-            ->with('success', 'Berhasil menambahkan penulis baru.');
+        return back()->with('success', 'Berhasil menambahkan penulis baru.');
     }
 
     /**
@@ -43,21 +47,30 @@ class AuthorController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $author = Author::findOrFail($id);
+
         $validated = $request->validate([
             'nama_penulis' => 'required|string|max:255',
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('authors', 'email')->ignore($author->id),
+            ],
         ], [
             'nama_penulis.required' => 'Nama penulis harus diisi.',
             'nama_penulis.string' => 'Nama penulis harus berupa teks.',
             'nama_penulis.max' => 'Nama penulis maksimal 255 karakter.',
-        ]);
 
-        $author = Author::findOrFail($id);
+            'email.required' => 'Email harus diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.max' => 'Email maksimal 255 karakter.',
+            'email.unique' => 'Email sudah digunakan oleh penulis lain.',
+        ]);
 
         $author->update($validated);
 
-        return redirect()
-            ->back()
-            ->with('success', 'Penulis berhasil diperbarui.');
+        return back()->with('success', 'Penulis berhasil diperbarui.');
     }
 
     /**
@@ -69,8 +82,6 @@ class AuthorController extends Controller
 
         $author->delete();
 
-        return redirect()
-            ->back()
-            ->with('success', 'Penulis berhasil dihapus.');
+        return back()->with('success', 'Penulis berhasil dihapus.');
     }
 }

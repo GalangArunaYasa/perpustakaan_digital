@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('nama_penerbit');
             $table->string('alamat')->nullable();
             $table->string('telepon')->nullable();
-            $table->string('email')->nullable();
+            $table->string('email')->unique()->nullable();
             $table->timestamps();
         });
     }

@@ -1,0 +1,113 @@
+:root {
+    --surface-white: #ffffff;
+    --surface-mist: #f4f6f9;
+    --surface-hover: #edf2f7;
+    --surface-active: #e6eff8;
+    --border-subtle: #e2e8f0;
+    --text-slate: #475569;
+    --text-slate-muted: #64748b;
+    --text-ink: #1e293b;
+    --accent-blue: #3b6ea5;
+    --accent-blue-soft: #2b5888;
+}
+
+body {
+    background-color: var(--surface-mist);
+    color: var(--text-ink);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 256px;
+    overflow: hidden;
+    align-self: flex-start;
+    flex-shrink: 0;
+    background-color: var(--surface-white) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+.sidebar-header-border {
+    border-color: var(--border-subtle) !important;
+}
+
+.brand-mark {
+    color: var(--accent-blue-soft) !important;
+}
+
+.sidebar-section-label {
+    color: var(--text-slate-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+}
+
+.sidebar .nav-link {
+    color: var(--text-slate);
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.sidebar .nav-link i {
+    color: var(--text-slate-muted);
+    transition: color 0.18s ease;
+}
+
+.sidebar .nav-link:not(.active):hover {
+    background-color: var(--surface-hover);
+    color: var(--accent-blue-soft);
+}
+
+.sidebar .nav-link:not(.active):hover i {
+    color: var(--accent-blue);
+}
+
+.sidebar .nav-link.active,
+.nav-pills .nav-link.active {
+    background-color: var(--surface-active);
+    color: var(--accent-blue-soft);
+    font-weight: 600;
+}
+
+.sidebar .nav-link.active i,
+.nav-pills .nav-link.active i {
+    color: var(--accent-blue);
+}
+
+.sidebar-footer-divider {
+    border-color: var(--border-subtle) !important;
+}
+
+.topbar-nav,
+.footer-bar {
+    background-color: var(--surface-white) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+.topbar-title {
+    color: var(--text-ink);
+}
+
+.footer-bar {
+    color: var(--text-slate-muted);
+}
+
+.btn-menu-toggle {
+    background-color: var(--surface-mist);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-slate);
+}
+
+.btn-menu-toggle:hover {
+    background-color: var(--surface-hover);
+    color: var(--accent-blue-soft);
+}
+
+.logout-link {
+    color: var(--text-slate);
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.logout-link:hover {
+    background-color: #f1f5f9;
+    color: #526071;
+}

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('authors', function (Blueprint $table) {
             $table->id();
             $table->string('nama_penulis');
+            $table->string('email')->unique();
             $table->timestamps();
         });
     }

@@ -25,12 +25,12 @@ Route::get('/', function (Request $request) {
             $q->where(function ($sub) use ($search) {
                 $sub->where('judul', 'like', "%{$search}%")
                     ->orWhere('isbn', 'like', "%{$search}%")
-                    ->orWhereHas('categories', fn($c) => $c->where('nama_kategori', 'like', "%{$search}%"))
-                    ->orWhereHas('publisher', fn($p) => $p->where('nama_penerbit', 'like', "%{$search}%"));
+                    ->orWhereHas('categories', fn ($c) => $c->where('nama_kategori', 'like', "%{$search}%"))
+                    ->orWhereHas('publisher', fn ($p) => $p->where('nama_penerbit', 'like', "%{$search}%"));
             });
         })
         ->when($request->filled('category'), function ($q) use ($request) {
-            $q->whereHas('categories', fn($c) => $c->where('categories.id', $request->integer('category')));
+            $q->whereHas('categories', fn ($c) => $c->where('categories.id', $request->integer('category')));
         })
         ->when($request->filled('publisher'), function ($q) use ($request) {
             $q->where('publisher_id', $request->integer('publisher'));
@@ -45,15 +45,16 @@ Route::get('/', function (Request $request) {
     ]);
 })->name('home');
 
-Route::middleware('guest')->group(function () {
+// login register
+Route::middleware('guest.stay')->group(function () {
     Route::get('/register', function () {
         return view('auth.register');
     })->name('register');
+
     Route::get('/login', function () {
         return view('auth.login');
     })->name('login');
 
-    // rute login dan register
     Route::post('/login', [LoginController::class, 'login'])->name('login.process');
     Route::post('/register', [RegisterController::class, 'register'])->name('register.process');
 });

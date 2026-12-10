@@ -11,122 +11,23 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
-    {{-- DataTables Bootstrap 5 CSS --}}
     <link href="https://cdn.datatables.net/2.3.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    {{-- SweetAlert2 CSS --}}
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
-
-    <style>
-        :root {
-            --surface-white: #ffffff;
-            --surface-mist: #f4f6f9;
-            --surface-hover: #edf2f7;
-            --surface-active: #e6eff8;
-            --border-subtle: #e2e8f0;
-            --text-slate: #475569;
-            --text-slate-muted: #64748b;
-            --text-ink: #1e293b;
-            --accent-blue: #3b6ea5;
-            --accent-blue-soft: #2b5888;
-        }
-
-        body {
-            background-color: var(--surface-mist);
-            color: var(--text-ink);
-        }
-
-        .sidebar {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            width: 256px;
-            overflow: hidden;
-            align-self: flex-start;
-            flex-shrink: 0;
-            background-color: var(--surface-white) !important;
-            border-color: var(--border-subtle) !important;
-        }
-
-        .brand-mark {
-            color: var(--accent-blue-soft) !important;
-        }
-
-        .sidebar-section-label {
-            color: var(--text-slate-muted);
-            font-size: 0.72rem;
-            letter-spacing: 0.06em;
-        }
-
-        .sidebar .nav-link {
-            color: var(--text-slate);
-            transition: background-color 0.18s ease, color 0.18s ease;
-        }
-
-        .sidebar .nav-link i {
-            color: var(--text-slate-muted);
-            transition: color 0.18s ease;
-        }
-
-        .sidebar .nav-link:not(.active):hover {
-            background-color: var(--surface-hover);
-            color: var(--accent-blue-soft);
-        }
-
-        .sidebar .nav-link:not(.active):hover i {
-            color: var(--accent-blue);
-        }
-
-        .sidebar .nav-link.active,
-        .nav-pills .nav-link.active {
-            background-color: var(--surface-active);
-            color: var(--accent-blue-soft);
-            font-weight: 600;
-        }
-
-        .sidebar .nav-link.active i,
-        .nav-pills .nav-link.active i {
-            color: var(--accent-blue);
-        }
-
-        .topbar-nav,
-        .footer-bar {
-            background-color: var(--surface-white) !important;
-            border-color: var(--border-subtle) !important;
-        }
-
-        .btn-menu-toggle {
-            background-color: var(--surface-mist);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-slate);
-        }
-
-        .btn-menu-toggle:hover {
-            background-color: var(--surface-hover);
-            color: var(--accent-blue-soft);
-        }
-
-        .logout-link {
-            color: var(--text-slate);
-            transition: background-color 0.18s ease, color 0.18s ease;
-        }
-
-        .logout-link:hover {
-            background-color: #f1f5f9;
-            color: #526071;
-        }
-    </style>
+    <link href="{{ asset('css/layouts/admin.css') }}" rel="stylesheet">
 
     @stack('styles')
 </head>
 
-<body>
+<body
+    data-exemplar-page="{{ request()->routeIs('admin.exemplar*') || request()->is('*exemplar*') ? 'true' : 'false' }}"
+    data-flash-success="{{ session('success', '') }}"
+    data-flash-error="{{ session('error', '') }}">
     <div class="d-flex min-vh-100">
 
-        {{-- Sidebar --}}
         <aside class="sidebar offcanvas-lg offcanvas-start border-end" tabindex="-1" id="sidebar"
             aria-labelledby="sidebarLabel">
 
-            <div class="offcanvas-header border-bottom" style="border-color: var(--border-subtle) !important;">
+            <div class="offcanvas-header border-bottom sidebar-header-border">
                 <h5 class="offcanvas-title brand-mark fw-bold mb-0" id="sidebarLabel">Admin Panel</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
@@ -139,7 +40,6 @@
                     <span>Admin Panel</span>
                 </a>
 
-                {{-- Menu Utama & Master Data (Tanpa Dropdown) --}}
                 <div class="flex-grow-1 overflow-y-auto pe-1">
                     <ul class="nav nav-pills flex-column gap-1">
 
@@ -194,6 +94,7 @@
                                 <span>Kelola Buku</span>
                             </a>
                         </li>
+
                         <li class="nav-item">
                             <a href="{{ route('admin.book-file.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('file*') ? 'active' : '' }}">
@@ -201,6 +102,7 @@
                                 <span>Berkas Digital</span>
                             </a>
                         </li>
+
                         <li class="nav-item">
                             <a href="{{ route('admin.exemplar.index') }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('exemplar*') ? 'active' : '' }}">
@@ -212,9 +114,7 @@
                     </ul>
                 </div>
 
-                {{-- Bagian Bawah Terkunci: LAINNYA + Aksi Akun (Tanpa Dropdown) --}}
-                <div class="mt-auto pt-2 border-top flex-shrink-0"
-                    style="border-color: var(--border-subtle) !important;">
+                <div class="mt-auto pt-2 border-top flex-shrink-0 sidebar-footer-divider">
                     <div class="sidebar-section-label fw-semibold text-uppercase mt-1 mb-1 px-3">
                         Lainnya
                     </div>
@@ -237,8 +137,7 @@
                         </li>
                     </ul>
 
-                    <div class="pt-2 border-top d-flex flex-column gap-1"
-                        style="border-color: var(--border-subtle) !important;">
+                    <div class="pt-2 border-top d-flex flex-column gap-1 sidebar-footer-divider">
                         <a href="{{ Route::has('profile.edit') ? route('profile.edit') : '#' }}"
                             class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('profile*') ? 'active' : '' }}">
                             <i class="bi bi-person-circle fs-5"></i>
@@ -259,7 +158,6 @@
             </div>
         </aside>
 
-        {{-- Area utama --}}
         <div class="d-flex flex-column flex-grow-1 min-w-0">
 
             <nav class="navbar topbar-nav border-bottom px-3 py-3">
@@ -269,7 +167,7 @@
                         <i class="bi bi-list fs-5"></i>
                     </button>
 
-                    <h5 class="mb-0 fw-semibold" style="color: var(--text-ink);">
+                    <h5 class="mb-0 fw-semibold topbar-title">
                         @yield('title', 'Dashboard')
                     </h5>
                 </div>
@@ -285,14 +183,13 @@
                 @yield('content')
             </main>
 
-            <footer class="footer-bar border-top px-4 py-3 small" style="color: var(--text-slate-muted);">
+            <footer class="footer-bar border-top px-4 py-3 small">
                 &copy; {{ date('Y') }} Admin Panel
             </footer>
 
         </div>
 
     </div>
-
 
     @if (session('confirm_delete'))
         @php
@@ -349,86 +246,26 @@
                 </div>
             </div>
         </div>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const modal = document.getElementById('confirmDeleteModal');
-
-                if (modal) {
-                    new bootstrap.Modal(modal).show();
-                }
-            });
-        </script>
     @endif
 
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    {{-- jQuery --}}
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    {{-- DataTables --}}
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
-    {{-- DataTables Bootstrap 5 --}}
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.min.js"></script>
-    {{-- Tom Select --}}
     <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
-    {{-- SweetAlert2 --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('js/layouts/admin.js') }}"></script>
 
-    {{-- Notifikasi Session Laravel --}}
-    {{-- Di dalam
-
-    <head> atau sebelum
-</body> --}}
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // 1. Konfirmasi hapus untuk semua form dengan class .form-delete
-        document.querySelectorAll('form.form-delete').forEach(function (form) {
-            form.addEventListener('submit', function (e) {
-                e.preventDefault(); // Mencegah popup bawaan browser / submit langsung
-
-                const label = form.getAttribute('data-label') || 'data ini';
-
-                Swal.fire({
-                    title: 'Yakin ingin menghapus?',
-                    text: `Anda akan menghapus ${label}. Tindakan ini tidak dapat dibatalkan.`,
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#6c757d',
-                    confirmButtonText: 'Ya, hapus',
-                    cancelButtonText: 'Batal'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        form.submit(); // Kirim form jika user klik "Ya, hapus"
-                    }
-                });
-            });
+    @stack('scripts')
+    @if (session('warning'))
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Akses Ditolak',
+            text: @json(session('warning')),
         });
-
-        // 2. Notifikasi flash message dari Laravel session (opsional, menggantikan alert() / session flash)
-        @if (session('success'))
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil',
-                text: @json(session('success')),
-                timer: 2500,
-                showConfirmButton: false
-            });
-        @endif
-
-        @if (session('error'))
-            Swal.fire({
-                icon: 'error',
-                title: 'Gagal',
-                text: @json(session('error'))
-            });
-        @endif
-});
-</script>
-
-@stack('scripts')
+    </script>
+@endif
 
 </body>
 

@@ -10,6 +10,7 @@ class Author extends Model
 
     protected $fillable = [
         'nama_penulis',
+        'email',
     ];
 
     public function books()

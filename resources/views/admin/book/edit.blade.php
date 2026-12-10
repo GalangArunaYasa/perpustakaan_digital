@@ -301,48 +301,6 @@
                         </small>
                     </div>
                 </div>
-
-                {{-- STOK --}}
-                <div class="card border-0 shadow-sm rounded-3 mb-4">
-                    <div class="card-body p-3 p-md-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2">
-                                <i class="bi bi-box-seam fs-5"></i>
-                            </div>
-                            <div>
-                                <h6 class="fw-bold mb-0">Persediaan Buku</h6>
-                                <small class="text-secondary">Atur jumlah stok koleksi.</small>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="total_stock" class="form-label fw-semibold">Total Stok</label>
-                            <div class="input-group">
-                                <input id="total_stock" type="number" name="total_stock" min="0"
-                                    value="{{ old('total_stock', $book->total_stock) }}"
-                                    class="form-control @error('total_stock') is-invalid @enderror" placeholder="0">
-                                <span class="input-group-text">Buku</span>
-                            </div>
-                            @error('total_stock') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
-                        </div>
-
-                        <div>
-                            <label for="stock_tersedia" class="form-label fw-semibold">Stok Tersedia</label>
-                            <div class="input-group">
-                                <input id="stock_tersedia" type="number" name="stock_tersedia" min="0"
-                                    value="{{ old('stock_tersedia', $book->stock_tersedia) }}"
-                                    class="form-control @error('stock_tersedia') is-invalid @enderror" placeholder="0">
-                                <span class="input-group-text">Buku</span>
-                            </div>
-                            @error('stock_tersedia') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
-                        </div>
-
-                        <div class="alert alert-info border-0 small mt-3 mb-0">
-                            <i class="bi bi-info-circle me-1"></i>
-                            Stok tersedia merupakan jumlah buku yang siap dipinjam.
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 

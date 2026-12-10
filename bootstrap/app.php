@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\GuestLogoutAndStay;
+use App\Http\Middleware\TrackLastPage;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +15,16 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'check.role' => CheckRole::class,//check role
+            'check.role' => CheckRole::class, // check role
+        ]);
+    })
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->web(append: [
+            TrackLastPage::class,
+        ]);
+
+        $middleware->alias([
+            'guest.stay' => GuestLogoutAndStay::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
