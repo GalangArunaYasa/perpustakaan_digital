@@ -27,31 +27,32 @@
         'rusak' => ['label' => 'Rusak', 'class' => 'danger'],
     ];
     $metaItems = [
-        ['icon' => 'bi-person-lines-fill', 'label' => 'Penulis',         'value' => $authors, 'col' => 'col-sm-6'],
-        ['icon' => 'bi-building',         'label' => 'Penerbit',        'value' => $book->publisher->nama_penerbit ?? '-', 'col' => 'col-sm-6'],
-        ['icon' => 'bi-upc-scan',         'label' => 'ISBN',            'value' => $book->isbn ?: '-', 'col' => 'col-sm-6'],
-        ['icon' => 'bi-file-earmark-text','label' => 'Jumlah Halaman',  'value' => $book->jumlah_halaman ? $book->jumlah_halaman . ' Halaman' : '-', 'col' => 'col-sm-6'],
-        ['icon' => 'bi-calendar3',        'label' => 'Tahun Terbit',    'value' => $book->tahun_terbit ?: '-', 'col' => 'col-sm-4'],
-        ['icon' => 'bi-layers',           'label' => 'Edisi',           'value' => $book->edisi ?: '-', 'col' => 'col-sm-4'],
-        ['icon' => 'bi-translate',        'label' => 'Bahasa',          'value' => $book->bahasa ?: '-', 'col' => 'col-sm-4'],
+        ['icon' => 'bi-person-lines-fill', 'label' => 'Penulis',        'value' => $authors],
+        ['icon' => 'bi-building',         'label' => 'Penerbit',       'value' => $book->publisher->nama_penerbit ?? '-'],
+        ['icon' => 'bi-upc-scan',         'label' => 'ISBN',           'value' => $book->isbn ?: '-'],
+        ['icon' => 'bi-file-earmark-text','label' => 'Halaman',        'value' => $book->jumlah_halaman ? $book->jumlah_halaman . ' Hal' : '-'],
+        ['icon' => 'bi-calendar3',        'label' => 'Tahun Terbit',   'value' => $book->tahun_terbit ?: '-'],
+        ['icon' => 'bi-layers',           'label' => 'Edisi',          'value' => $book->edisi ?: '-'],
+        ['icon' => 'bi-translate',        'label' => 'Bahasa',         'value' => $book->bahasa ?: '-'],
     ];
 @endphp
 
-{{-- HEADER --}}
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-        <div class="d-flex align-items-center gap-2 mb-1">
-            <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-1">Katalog Buku</span>
-            <span class="badge rounded-pill {{ $tersedia > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} px-3 py-1">
-                {{ $tersedia > 0 ? 'Tersedia' : 'Stok Habis' }}
-            </span>
-        </div>
-        <h4 class="mb-0 fw-bold">{{ $title }}</h4>
+{{-- HEADER RINGKAS --}}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <h5 class="mb-0 fw-bold">{{ $title }}</h5>
+        <span class="badge rounded-pill bg-primary-subtle text-primary">Katalog</span>
+        <span class="badge rounded-pill {{ $tersedia > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }}">
+            {{ $tersedia > 0 ? 'Tersedia' : 'Stok Habis' }}
+        </span>
     </div>
 
     <div class="d-flex gap-2">
-        <a href="{{ route('admin.book.edit', $book->id) }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-pencil-square me-1"></i>Edit Buku
+        <a href="{{ route('admin.exemplar.create', ['book_id' => $book->id]) }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Tambah Salinan
+        </a>
+        <a href="{{ route('admin.book.edit', $book->id) }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-pencil-square me-1"></i>Edit
         </a>
         <a href="{{ route('admin.book.index') }}" class="btn btn-light border btn-sm">
             <i class="bi bi-arrow-left me-1"></i>Kembali
@@ -59,97 +60,105 @@
     </div>
 </div>
 
-{{-- SAMPUL & INFORMASI --}}
-<div class="row g-4 mb-4">
-    <div class="col-lg-4">
-        <div class="card border-0 shadow-sm h-100 text-center p-3 p-md-4">
-            <div class="border rounded-3 bg-light p-2 d-flex align-items-center justify-content-center mx-auto mb-3"
-                 style="max-width: 240px; height: 300px;">
+{{-- RINGKASAN ATAS (COMPACT 2 KOLOM) --}}
+<div class="row g-3 mb-3">
+    <div class="col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm p-3 h-100 text-center">
+            <div class="border rounded-3 bg-light p-2 d-flex align-items-center justify-content-center mx-auto mb-2"
+                 style="max-width: 150px; height: 195px;">
                 @if ($coverUrl)
                     <img src="{{ $coverUrl }}" alt="Cover {{ $title }}" class="w-100 h-100 object-fit-contain rounded-2">
                 @else
                     <div class="text-secondary">
-                        <i class="bi bi-journal-bookmark fs-1 d-block mb-1 text-primary opacity-75"></i>
-                        <span class="small">Belum ada sampul</span>
+                        <i class="bi bi-journal-bookmark fs-2 d-block mb-1 text-primary opacity-75"></i>
+                        <span class="small">Tanpa sampul</span>
                     </div>
                 @endif
             </div>
 
-            <div class="d-flex flex-wrap justify-content-center gap-1 mb-3">
+            <div class="d-flex flex-wrap justify-content-center gap-1 mb-2">
                 @forelse ($book->categories as $category)
-                    <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-1">{{ $category->nama_kategori }}</span>
+                    <span class="badge rounded-pill bg-primary-subtle text-primary">{{ $category->nama_kategori }}</span>
                 @empty
-                    <span class="badge rounded-pill bg-light text-secondary border px-3 py-1">Belum ada kategori</span>
+                    <span class="badge rounded-pill bg-light text-secondary border">Tanpa kategori</span>
                 @endforelse
             </div>
 
-            <div class="row g-2 border-top pt-3 mt-auto">
+            <div class="row g-2 border-top pt-2 mt-auto">
                 <div class="col-6">
-                    <div class="p-2 rounded-3 bg-primary-subtle">
-                        <div class="fs-5 fw-bold text-primary">{{ $tersedia }}</div>
-                        <div class="small text-primary-emphasis">Tersedia</div>
+                    <div class="p-1.5 rounded-2 bg-primary-subtle">
+                        <div class="fw-bold text-primary fs-6">{{ $tersedia }}</div>
+                        <div class="small text-primary-emphasis" style="font-size: .75rem;">Tersedia</div>
                     </div>
                 </div>
                 <div class="col-6">
-                    <div class="p-2 rounded-3 bg-light border">
-                        <div class="fs-5 fw-bold">{{ $totalStok }}</div>
-                        <div class="small text-secondary">Total Stok</div>
+                    <div class="p-1.5 rounded-2 bg-light border">
+                        <div class="fw-bold fs-6">{{ $totalStok }}</div>
+                        <div class="small text-secondary" style="font-size: .75rem;">Total Stok</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-8 d-flex flex-column gap-4">
-        <div class="card border-0 shadow-sm p-3 p-md-4">
-            <h6 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>Informasi Bibliografi</h6>
-            <div class="row g-3">
+    <div class="col-md-8 col-lg-9">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="row g-2 mb-3">
                 @foreach ($metaItems as $item)
-                    <div class="{{ $item['col'] }}">
-                        <div class="p-3 rounded-3 bg-light h-100">
-                            <div class="small text-secondary mb-1">
+                    <div class="col-6 col-sm-4 col-xl-3">
+                        <div class="p-2 rounded-2 bg-light h-100">
+                            <div class="text-secondary mb-0.5" style="font-size: .75rem;">
                                 <i class="bi {{ $item['icon'] }} text-primary me-1"></i>{{ $item['label'] }}
                             </div>
-                            <div class="fw-semibold">{{ $item['value'] }}</div>
+                            <div class="fw-semibold small text-truncate" title="{{ $item['value'] }}">{{ $item['value'] }}</div>
                         </div>
                     </div>
                 @endforeach
             </div>
-        </div>
 
-        <div class="card border-0 shadow-sm p-3 p-md-4 flex-grow-1">
-            <h6 class="fw-bold mb-2"><i class="bi bi-text-paragraph text-primary me-2"></i>Deskripsi / Sinopsis</h6>
-            @if (filled($book->deskripsi))
-                <p class="mb-0 text-secondary lh-lg" style="white-space: pre-line;">{{ $book->deskripsi }}</p>
-            @else
-                <p class="mb-0 text-secondary small fst-italic">Belum ada deskripsi untuk buku ini.</p>
-            @endif
+            <div class="border-top pt-2">
+                <div class="small fw-bold text-dark mb-1">
+                    <i class="bi bi-text-paragraph text-primary me-1"></i>Sinopsis
+                </div>
+                @if (filled($book->deskripsi))
+                    <p class="mb-0 text-secondary small" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ $book->deskripsi }}
+                    </p>
+                @else
+                    <p class="mb-0 text-secondary small fst-italic">Belum ada deskripsi.</p>
+                @endif
+            </div>
         </div>
     </div>
 </div>
 
-{{-- DAFTAR SALINAN FISIK --}}
-<div class="card border-0 shadow-sm p-3 p-md-4">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div>
-            <h6 class="fw-bold mb-0"><i class="bi bi-collection text-primary me-2"></i>Daftar Salinan Fisik (Exemplar)</h6>
-            <small class="text-secondary">Total {{ $exemplars->count() }} salinan terdaftar</small>
+{{-- DAFTAR SALINAN FISIK (COMPACT) --}}
+<div class="card border-0 shadow-sm p-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <div class="d-flex align-items-center gap-2">
+            <h6 class="fw-bold mb-0"><i class="bi bi-collection text-primary me-1"></i>Salinan Fisik</h6>
+            <span class="badge bg-light text-dark border">{{ $exemplars->count() }} data</span>
         </div>
-        <a href="{{ route('admin.exemplar.create', ['book_id' => $book->id]) }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg me-1"></i>Tambah Salinan
-        </a>
+        <div class="d-flex flex-wrap gap-2 small text-secondary">
+            @foreach ($statusMap as $key => $info)
+                <span>
+                    {{ $info['label'] }}:
+                    <strong class="text-{{ $info['class'] }}">{{ $exemplars->where('status', $key)->count() }}</strong>
+                </span>
+            @endforeach
+        </div>
     </div>
 
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0" id="tabelExemplarDetail">
+        <table class="table table-sm table-hover align-middle mb-0" id="tabelExemplarDetail">
             <thead class="table-light">
                 <tr>
-                    <th class="text-center">No</th>
+                    <th class="text-center" width="48">No</th>
                     <th>Kode Salinan</th>
                     <th>Rak</th>
                     <th class="text-center">Status</th>
                     <th class="text-center">Kondisi</th>
-                    <th class="text-center">Aksi</th>
+                    <th class="text-end">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -161,23 +170,23 @@
                     <tr>
                         <td class="text-center">{{ $loop->iteration }}</td>
                         <td><span class="badge bg-light text-dark border font-monospace">{{ $e->kode_salinan }}</span></td>
-                        <td>{{ $e->rak ? "{$e->rak->kode_rak} - {$e->rak->nama_rak}" : '-' }}</td>
+                        <td class="small">{{ $e->rak ? "{$e->rak->kode_rak} - {$e->rak->nama_rak}" : '-' }}</td>
                         <td class="text-center">
                             <span class="badge rounded-pill bg-{{ $st['class'] }}">{{ $st['label'] }}</span>
                         </td>
                         <td class="text-center">
                             <span class="badge rounded-pill bg-{{ $kd['class'] }}">{{ $kd['label'] }}</span>
                         </td>
-                        <td class="text-center text-nowrap">
-                            <a href="{{ route('admin.exemplar.edit', $e->id) }}" class="btn btn-outline-warning btn-sm">
-                                <i class="bi bi-pencil-square"></i> Edit
+                        <td class="text-end text-nowrap">
+                            <a href="{{ route('admin.exemplar.edit', $e->id) }}" class="btn btn-outline-warning btn-sm py-0 px-2">
+                                <i class="bi bi-pencil-square"></i>
                             </a>
                             <form action="{{ route('admin.exemplar.destroy', $e->id) }}" method="POST"
                                   class="d-inline form-delete" data-label="Salinan {{ $e->kode_salinan }}">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-trash"></i> Hapus
+                                <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">
+                                    <i class="bi bi-trash"></i>
                                 </button>
                             </form>
                         </td>
@@ -186,20 +195,6 @@
             </tbody>
         </table>
     </div>
-
-    <div class="alert alert-light border rounded-3 mt-3 mb-0 small text-secondary d-flex flex-wrap justify-content-between gap-2">
-        <div class="d-flex flex-wrap gap-2">
-            <strong class="text-dark">Info Salinan:</strong>
-            @foreach ($statusMap as $key => $info)
-                <span>
-                    {{ $info['label'] }}
-                    <strong class="text-{{ $info['class'] }}">{{ $exemplars->where('status', $key)->count() }}</strong>
-                </span>
-                @if (! $loop->last)<span>&bull;</span>@endif
-            @endforeach
-        </div>
-        <span>Hanya salinan <strong>Tersedia</strong> &amp; <strong>Baik</strong> yang dapat dipinjam.</span>
-    </div>
 </div>
 @endsection
 
@@ -207,16 +202,16 @@
 <script>
     $(function () {
         $('#tabelExemplarDetail').DataTable({
-            pageLength: 10,
-            lengthMenu: [10, 25, 50],
+            pageLength: 5,
+            lengthMenu: [5, 10, 25],
             order: [[0, 'asc']],
             columnDefs: [{ orderable: false, searchable: false, targets: [0, 5] }],
             language: {
                 search: 'Cari:',
-                lengthMenu: 'Tampilkan _MENU_ data',
-                info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ salinan',
-                infoEmpty: 'Menampilkan 0 sampai 0 dari 0 salinan',
-                infoFiltered: '(disaring dari _MAX_ total salinan)',
+                lengthMenu: 'Tampilkan _MENU_',
+                info: '_START_–_END_ dari _TOTAL_ salinan',
+                infoEmpty: '0 salinan',
+                infoFiltered: '(filter dari _MAX_)',
                 zeroRecords: 'Data salinan tidak ditemukan',
                 emptyTable: 'Belum ada salinan fisik untuk buku ini.',
             }

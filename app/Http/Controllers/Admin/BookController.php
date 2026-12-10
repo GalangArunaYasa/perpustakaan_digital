@@ -16,7 +16,15 @@ class BookController extends Controller
 {
     public function index()
     {
+        // Ambil data buku beserta relasi dan hitung stok dari relasi exemplars
         $books = Book::with(['categories', 'publisher', 'authors'])
+            ->withCount([
+                'exemplars as total_stock',
+                'exemplars as stock_tersedia' => function ($query) {
+                    // Sesuaikan nama kolom dan nilai status exemplar yang tersedia di database
+                    $query->where('status', 'tersedia');
+                },
+            ])
             ->latest()
             ->get();
 
@@ -37,10 +45,22 @@ class BookController extends Controller
 
     public function show($id)
     {
-        $book = Book::with(['exemplars.rak','categories', 'publisher', 'authors'])->findOrFail($id);
+       // Ambil satu model Book berdasarkan ID, bukan Collection
+        $book = Book::with(['categories', 'publisher', 'authors', 'exemplars.rak'])
+            ->withCount([
+                'exemplars as total_stock',
+                'exemplars as stock_tersedia' => function ($query) {
+                    $query->where('status', 'tersedia')
+                          ->where('kondisi_buku', 'baik');
+                },
+            ])
+            ->findOrFail($id);
 
 
-        return view('admin.book.show', compact('book'));
+        $categories = Category::orderBy('nama_kategori')->get();
+        $publishers = Publisher::orderBy('nama_penerbit')->get();
+
+        return view('admin.book.show', compact('book','categories','publishers'));
     }
 
     public function store(Request $request)
