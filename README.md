@@ -106,8 +106,6 @@ Sesuaikan konfigurasi database pada file `.env`:
 
 ```env
 DB_DATABASE=perpustakaan_digital
-DB_USERNAME=root
-DB_PASSWORD=
 ```
 
 ### Siapkan Database
