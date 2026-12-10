@@ -37,7 +37,8 @@ class BookController extends Controller
 
     public function show($id)
     {
-        $book = Book::with(['categories', 'publisher', 'authors'])->findOrFail($id);
+        $book = Book::with(['exemplars.rak','categories', 'publisher', 'authors'])->findOrFail($id);
+
 
         return view('admin.book.show', compact('book'));
     }

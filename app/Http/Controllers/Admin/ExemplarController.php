@@ -23,7 +23,7 @@ class ExemplarController extends Controller
         $books = Book::orderBy('judul')->get();
         $raks = RakBook::orderBy('nama_rak')->get();
 
-        return view('admin.exemplar.index', compact('exemplars', 'books','raks'));
+        return view('admin.exemplar.index', compact('exemplars', 'books', 'raks'));
     }
 
     public function create()

@@ -10,6 +10,9 @@ use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Petugas\DashboardController;
+use App\Http\Controllers\Petugas\DataBookController;
+use App\Http\Controllers\Petugas\LayananController;
+use App\Http\Controllers\Petugas\MemberController;
 use App\Http\Controllers\Petugas\PeminjamanController;
 use App\Models\Book;
 use App\Models\Category;
@@ -128,8 +131,10 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
 Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-    Route::get('/pinjam', [PeminjamanController::class, 'index'])->name('pinjam.index');
+    Route::get('/layanan',[LayananController::class,'index'])->name('layanan.index');
+    Route::get('/member',[MemberController::class,'index'])->name('member.index');
+    Route::get('/book',[DataBookController::class,'index'])->name('book.index');
+    Route::get('/history',[MemberController::class, 'history'])->named('history.index');
 });
 
 // Rute Member
