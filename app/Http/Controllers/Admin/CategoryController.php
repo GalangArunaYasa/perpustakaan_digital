@@ -21,11 +21,12 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama_kategori' => 'required|string|max:255',
+            'nama_kategori' => 'required|string|max:255|unique:categories,nama_kategori',
         ], [
             'nama_kategori.required' => 'Nama kategori harus diisi.',
             'nama_kategori.string' => 'Nama kategori harus berupa teks.',
             'nama_kategori.max' => 'Nama kategori tidak boleh lebih dari 255 karakter.',
+            'nama_kategori.unique' => 'Nama Kategori Sudah digunakan',
         ]);
 
         Category::create([
@@ -39,11 +40,12 @@ class CategoryController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'nama_kategori' => 'required|string|max:255',
+            'nama_kategori' => 'required|string|max:255|unique:categories,nama_kategori',
         ], [
             'nama_kategori.required' => 'Nama kategori harus diisi.',
             'nama_kategori.string' => 'Nama kategori harus berupa teks.',
             'nama_kategori.max' => 'Nama kategori tidak boleh lebih dari 255 karakter.',
+            'nama_kategori.unique' => 'Nama Kategori Sudah digunakan',
         ]);
 
         $category = Category::findOrFail($id);
