@@ -1,51 +1,148 @@
-# Perpustakaan Digital
+### Perpustakaan Digital
 
-Aplikasi web manajemen perpustakaan digital berbasis **Laravel** dengan antarmuka responsif menggunakan **Bootstrap 5** dan **Bootstrap Icons**, dirancang untuk mengelola katalog buku, kategori berelasi *many-to-many*, alur sirkulasi/peminjaman, serta hak akses pengguna secara terstruktur.
+Aplikasi web manajemen perpustakaan digital berbasis **Laravel**, dengan tampilan responsif menggunakan **Bootstrap 5** dan **Bootstrap Icons**.
 
 ---
 
 ## Fitur Utama
 
-- **Manajemen Buku:** Tambah, lihat detail (`show`), ubah, dan hapus data buku lengkap dengan informasi ISBN, penerbit, penulis, tahun terbit, sinopsis/deskripsi, sampul buku, serta pengelolaan stok tersedia dan total stok.
-- **Manajemen Kategori (Relasi Many-to-Many):** Mengelola kategori buku melalui tabel pivot (`book_category` / pivot relasi `belongsToMany`). Saat sebuah kategori dihapus:
-  - Relasi kategori dilepas dari tabel pivot tanpa langsung menghapus buku yang masih memiliki kategori lain.
-  - Buku hanya ikut dihapus jika sudah tidak memiliki kategori tersisa sama sekali.
-- **Tampilan Tabel Ringkas:** Menampilkan satu kategori utama beserta indikator jumlah kategori tambahan (`+X`) pada tabel daftar buku agar tetap rapi, sementara daftar kategori lengkap dapat dilihat pada halaman detail buku (`show`).
-- **Pencarian & Filter Katalog:** Mempermudah pencarian buku berdasarkan judul, penulis, ISBN, atau filter berdasarkan kategori dan ketersediaan stok.
-- **Autentikasi & Dashboard Admin:** Sistem *login*, *register* (bila diaktifkan), *logout*, proteksi *middleware* rute, serta *dashboard* ringkasan data buku, kategori, dan aktivitas sistem.
+- **Manajemen Buku**
+  - Menambah, melihat, mengubah, dan menghapus data buku
+  - Mengelola ISBN, penerbit, penulis, tahun terbit, sinopsis, sampul, dan stok
+
+- **Manajemen Kategori**
+  - Mendukung relasi **many-to-many** antara buku dan kategori
+  - Menghapus relasi kategori melalui tabel pivot `book_category`
+  - Menghapus buku secara otomatis jika tidak lagi memiliki kategori
+
+- **Tampilan Daftar yang Ringkas**
+  - Menampilkan satu kategori utama
+  - Menampilkan kategori tambahan dengan format `+X`
+  - Menghindari tabel yang terlalu lebar dan sulit dibaca
+
+- **Pencarian dan Filter**
+  - Berdasarkan judul
+  - Berdasarkan penulis
+  - Berdasarkan ISBN
+  - Berdasarkan kategori
+  - Berdasarkan ketersediaan stok
+
+- **Autentikasi dan Dashboard**
+  - Login dan logout
+  - Register, jika diaktifkan
+  - Proteksi rute menggunakan middleware
+  - Ringkasan buku, kategori, dan aktivitas sistem
 
 ---
 
-## Teknologi yang Digunakan
+## Teknologi
 
-- **Backend:** Laravel, PHP, Eloquent ORM, Blade Template
-- **Database:** MySQL / MariaDB (atau SQLite untuk pengembangan lokal)
-- **Frontend:** Bootstrap 5, Bootstrap Icons, JavaScript
-- **Local Environment & Tooling:** Laragon, Composer, Node.js & NPM
+| Komponen | Teknologi |
+|---|---|
+| Backend | Laravel, PHP, Eloquent ORM |
+| Template | Blade |
+| Database | MySQL, MariaDB, atau SQLite |
+| Frontend | Bootstrap 5, Bootstrap Icons, JavaScript |
+| Environment | Laragon, Composer, Node.js, NPM |
 
 ---
 
-## Panduan Instalasi (Ringkas)
+## Struktur Direktori
 
-- **`git clone <url-repository-kamu>`** — Salin repository proyek ke komputer lokal.
-- **`cd <nama-folder-proyek>`** — Masuk ke direktori proyek.
-- **`composer install`** — Pasang seluruh dependensi PHP dan paket Laravel.
-- **`npm install`** — Pasang dependensi *frontend* (bila menggunakan aset/bundler Node.js).
-- **`cp .env.example .env`** *(atau `copy .env.example .env` di Command Prompt Windows)* — Buat file konfigurasi lingkungan dari *template*.
-- **`php artisan key:generate`** — Buat *application key* (`APP_KEY`) untuk enkripsi sesi dan data.
-- **Atur kredensial database di `.env`** — Sesuaikan nama database (`DB_DATABASE`), *username* (`DB_USERNAME`), dan *password* (`DB_PASSWORD`).
-- **`php artisan migrate`** *(atau `php artisan migrate --seed`)* — Buat tabel database dan isi data awal bila tersedia.
-- **`php artisan storage:link`** — Hubungkan direktori `storage/app/public` ke `public/storage` bila menyimpan berkas/sampul.
-- **`php artisan serve`** *(dan `npm run dev` / `npm run build`)* — Jalankan aplikasi di lingkungan lokal atau gunakan *virtual host* **Laragon**.
 ```text
-├── app/
-│   ├── Http/Controllers/     # Controller (BookController, CategoryController, DashboardController, dll.)
-│   └── Models/               # Model Eloquent (Book, Category, User, dll.)
-├── database/
-│   ├── migrations/           # Skema tabel books, categories, tabel pivot, dll.
-│   └── seeders/              # Data awal (admin, kategori, contoh buku)
-├── resources/
-│   └── views/                # Layout utama, komponen UI, dan halaman Blade
-├── routes/
-│   └── web.php               # Definisi rute aplikasi dan middleware autentikasi
-└── public/                   # Aset publik, unggahan sampul, dan entry point web
+app/
+├── Http/Controllers/     # Controller aplikasi
+└── Models/               # Model Eloquent
+
+database/
+├── migrations/           # Struktur tabel
+└── seeders/              # Data awal
+
+resources/
+└── views/                # Template Blade
+
+routes/
+└── web.php               # Rute dan middleware
+
+public/                   # Aset publik dan file unggahan
+storage/                  # Penyimpanan file aplikasi
+```
+
+---
+
+## Panduan Instalasi
+
+```bash
+# Ambil source code
+git clone <url-repository>
+
+# Masuk ke direktori proyek
+cd <nama-folder-proyek>
+
+# Pasang dependensi PHP
+composer install
+
+# Pasang dependensi frontend
+npm install
+
+# Buat file konfigurasi
+cp .env.example .env
+```
+
+### Pada Windows
+
+```cmd
+copy .env.example .env
+```
+
+### Konfigurasi Proyek
+
+```bash
+# Generate application key
+php artisan key:generate
+```
+
+Sesuaikan konfigurasi database pada file `.env`:
+
+```env
+DB_DATABASE=perpustakaan_digital
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Siapkan Database
+
+```bash
+php artisan migrate
+```
+
+Untuk membuat tabel sekaligus mengisi data awal:
+
+```bash
+php artisan migrate --seed
+```
+
+### Hubungkan Penyimpanan
+
+```bash
+php artisan storage:link
+```
+
+### Jalankan Aplikasi
+
+```bash
+php artisan serve
+npm run dev
+```
+
+Buka aplikasi melalui alamat yang ditampilkan, biasanya:
+
+```text
+http://127.0.0.1:8000
+```
+
+Untuk produksi atau *build* aset:
+
+```bash
+npm run build
+```
