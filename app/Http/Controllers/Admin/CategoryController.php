@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -60,29 +59,26 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        $category = Category::findOrFail($id);
+        $category = Category::withCount('books')->findOrFail($id);
+        $mode = $request->input('mode');
 
+        // Jika masih ada buku terkait dan belum ada pilihan mode dari modal
+        if ($category->books_count > 0 && ! in_array($mode, ['single', 'all'], true)) {
+            return back()->with('delete_kategori', [
+                'id' => $category->id,
+                'judul' => $category->nama_kategori,
+                'message' => "Kategori ini masih dipakai oleh {$category->books_count} buku. Data buku tidak akan dihapus, hanya kategorinya saja yang Di hapus.",
+            ]);
+        }
+        // Hapus kategori terpilih saja & lepas relasi bukunya
         DB::transaction(function () use ($category) {
-            // 1. Ambil ID buku yang terhubung ke kategori ini sebelum dilepas
-            $affectedBookIds = $category->books()->pluck('books.id');
-
-            // 2. Lepas relasi di tabel pivot saja
             $category->books()->detach();
-
-            // 3. Hapus kategori (pakai forceDelete() jika model pakai SoftDeletes dan ingin hilang permanen)
             $category->delete();
-
-            // 4. Hapus buku hanya jika sudah tidak punya kategori lagi
-            if ($affectedBookIds->isNotEmpty()) {
-                Book::whereIn('id', $affectedBookIds)
-                    ->whereDoesntHave('categories')
-                    ->delete();
-            }
         });
 
         return redirect()->route('admin.category.index')
-            ->with('success', 'Kategori berhasil dihapus.');
+            ->with('success', 'Kategori berhasil dihapus. Data buku tetap aman.');
     }
 }

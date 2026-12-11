@@ -45,7 +45,7 @@ class BookController extends Controller
 
     public function show($id)
     {
-        $book = Book::with(['categories', 'publisher', 'authors', 'exemplars.rak'])
+    $book = Book::with(['categories', 'publisher', 'authors', 'exemplars.rak'])
             ->withCount([
                 'exemplars as total_stock',
                 'exemplars as stock_tersedia' => function ($query) {

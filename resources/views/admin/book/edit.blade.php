@@ -3,7 +3,7 @@
 @section('title', 'Edit Buku')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/admin-form-book.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-book-edit.css') }}">
 @endpush
 
 @section('content')

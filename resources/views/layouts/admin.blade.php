@@ -110,8 +110,8 @@
 
                     <ul class="nav nav-pills flex-column gap-1 mb-2">
                         <li class="nav-item">
-                            <a href="{{ Route::has('admin.laporan.index') ? route('admin.laporan.index') : '#' }}"
-                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('laporan*') ? 'active' : '' }}">
+                            <a href="{{ route('admin.petugas.index')}}"
+                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('petugas*') ? 'active' : '' }}">
                                 <i class="bi bi-people fs-5"></i>
                                 <span>Kelola Petugas</span>
                             </a>
@@ -207,63 +207,7 @@
 
     </div>
 
-    @if (session('confirm_delete'))
-        @php
-            $confirmation = session('confirm_delete');
-        @endphp
-
-        <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content border-0 shadow">
-
-                    <div class="modal-header">
-                        <h5 class="modal-title">Konfirmasi Hapus Buku</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="alert alert-warning">
-                            <i class="bi bi-exclamation-triangle me-2"></i>
-                            {{ $confirmation['message'] }}
-                        </div>
-
-                        <p class="mb-2">
-                            Buku: <strong>{{ $confirmation['judul'] }}</strong>
-                        </p>
-
-                        <p class="text-secondary small mb-0">
-                            Pilih tindakan yang ingin dilakukan.
-                        </p>
-                    </div>
-
-                    <div class="modal-footer flex-column">
-                        <form action="{{ route('admin.book.destroy', $confirmation['id']) }}" method="POST" class="w-100">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit" name="force" value="1" class="btn btn-danger w-100"
-                                onclick="return confirm('Apakah kamu yakin ingin menghapus buku beserta seluruh data eksemplarnya secara permanen?')">
-                                <i class="bi bi-trash me-1"></i>
-                                Hapus Buku dan Semua Eksemplar
-                            </button>
-                        </form>
-
-                        <a href="{{ route('admin.exemplar.index', ['book_id' => $confirmation['id']]) }}"
-                            class="btn btn-outline-primary w-100">
-                            <i class="bi bi-list-ul me-1"></i>
-                            Kelola Eksemplar Secara Manual
-                        </a>
-
-                        <button type="button" class="btn btn-light w-100" data-bs-dismiss="modal">
-                            Batal
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    @endif
-
+    <x-alert.delete-modals />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
