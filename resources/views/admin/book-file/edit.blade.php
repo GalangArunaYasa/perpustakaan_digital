@@ -35,23 +35,6 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="file_type" class="form-label fw-semibold">Format File <span class="text-danger">*</span></label>
-                    <select name="file_type" id="file_type"
-                        class="form-select @error('file_type') is-invalid @enderror">
-                        <option value="">-- Pilih Format --</option>
-                        @foreach (['PDF', 'EPUB', 'MOBI', 'TXT'] as $format)
-                            <option value="{{ $format }}"
-                                {{ old('file_type', $bookFile->file_type) == $format ? 'selected' : '' }}>
-                                {{ $format }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('file_type')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
-
-                <div class="mb-3">
                     <label for="file" class="form-label fw-semibold">Upload File Baru</label>
 
                     @if ($bookFile->file_path)

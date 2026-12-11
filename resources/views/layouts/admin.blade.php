@@ -112,6 +112,13 @@
                         <li class="nav-item">
                             <a href="{{ Route::has('admin.laporan.index') ? route('admin.laporan.index') : '#' }}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('laporan*') ? 'active' : '' }}">
+                                <i class="bi bi-people fs-5"></i>
+                                <span>Kelola Petugas</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ Route::has('admin.laporan.index') ? route('admin.laporan.index') : '#' }}"
+                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('laporan*') ? 'active' : '' }}">
                                 <i class="bi bi-file-earmark-bar-graph fs-5"></i>
                                 <span>Laporan</span>
                             </a>

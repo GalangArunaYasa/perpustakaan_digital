@@ -57,13 +57,21 @@
                         <td>{{ $bookFile->created_at?->format('d M Y, H:i') ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <th>Unduh File</th>
+                        <th>Aksi File</th>
                         <td>
                             @if ($bookFile->file_path)
-                                <a href="{{ asset('storage/' . $bookFile->file_path) }}"
-                                    class="btn btn-success btn-sm" download>
-                                    <i class="bi bi-download me-1"></i> Download {{ $bookFile->file_type }}
-                                </a>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="{{ route('admin.book-file.view', $bookFile->id) }}"
+                                        target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i> Lihat / Baca File
+                                    </a>
+
+                                    <a href="{{ asset('storage/' . $bookFile->file_path) }}"
+                                        class="btn btn-success btn-sm" download>
+                                        <i class="bi bi-download me-1"></i> Download {{ $bookFile->file_type }}
+                                    </a>
+                                </div>
                             @else
                                 <span class="text-muted">File tidak tersedia</span>
                             @endif

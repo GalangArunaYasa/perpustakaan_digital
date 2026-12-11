@@ -1,50 +1,50 @@
 @extends('layouts.auth')
 
-@section('title', 'Masuk')
+@section('title', 'Login')
 
 @section('panel-info')
-    <div class="d-flex flex-column justify-content-between h-100">
-        <div>
-            <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 text-white rounded-pill px-3 py-2 mb-4 fw-medium">
-                <i class="bi bi-grid-1x2-fill me-1"></i> Ruang Kerja Terpadu
+    <div class="d-flex flex-column justify-content-between h-100 bg-white text-dark rounded-4 p-4 p-sm-5 border border-light-subtle shadow-sm">
+        <div class="py-2 py-lg-3">
+            <span class="badge bg-primary bg-opacity-10 border border-primary border-opacity-25 text-primary rounded-pill px-3 py-2 mb-4 fw-medium">
+                <i class="bi bi-grid-1x2-fill me-1"></i> Ruang Kerja
             </span>
 
-            <h1 class="display-6 fw-bold mb-3 lh-sm">
-                Kelola aktivitas lebih terarah dalam satu tempat.
+            <h1 class="display-6 fw-bold text-dark mb-3 lh-sm">
+                Satu tempat untuk semua aktivitas.
             </h1>
 
-            <p class="lead text-white-75 mb-5 fs-6">
-                Masuk untuk mengakses ruang kerja, memantau progres, dan melanjutkan pekerjaan Anda dengan cepat dan aman.
+            <p class="text-secondary mb-5 lh-lg">
+                Masuk untuk melanjutkan pekerjaan Anda.
             </p>
 
-            <div class="d-grid gap-3">
-                <div class="d-flex align-items-start p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-10">
-                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-white text-primary me-3" style="width: 40px; height: 40px;">
+            <div class="d-grid gap-4">
+                <div class="d-flex align-items-center p-4 rounded-4 bg-light border border-light-subtle">
+                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
                         <i class="bi bi-layers-fill fs-5"></i>
                     </div>
                     <div>
-                        <h6 class="fw-semibold text-white mb-1">Akses Modul Cepat</h6>
-                        <p class="small text-white-75 mb-0">Masuk langsung ke seluruh modul dan data terbaru tanpa hambatan.</p>
+                        <h6 class="fw-semibold text-dark mb-1">Akses Modul Cepat</h6>
+                        <p class="small text-secondary mb-0">Langsung ke modul dan data terbaru.</p>
                     </div>
                 </div>
 
-                <div class="d-flex align-items-start p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-10">
-                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-white text-primary me-3" style="width: 40px; height: 40px;">
+                <div class="d-flex align-items-center p-4 rounded-4 bg-light border border-light-subtle">
+                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
                         <i class="bi bi-shield-check fs-5"></i>
                     </div>
                     <div>
-                        <h6 class="fw-semibold text-white mb-1">Sesi Terlindungi</h6>
-                        <p class="small text-white-75 mb-0">Autentikasi standar dengan perlindungan sesi yang aman.</p>
+                        <h6 class="fw-semibold text-dark mb-1">Sesi Terlindungi</h6>
+                        <p class="small text-secondary mb-0">Autentikasi dengan sesi aman.</p>
                     </div>
                 </div>
 
-                <div class="d-flex align-items-start p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-10">
-                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-white text-primary me-3" style="width: 40px; height: 40px;">
+                <div class="d-flex align-items-center p-4 rounded-4 bg-light border border-light-subtle">
+                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
                         <i class="bi bi-phone-flip fs-5"></i>
                     </div>
                     <div>
-                        <h6 class="fw-semibold text-white mb-1">Responsif Lintas Perangkat</h6>
-                        <p class="small text-white-75 mb-0">Nyaman digunakan baik di layar desktop maupun perangkat mobile.</p>
+                        <h6 class="fw-semibold text-dark mb-1">Responsif</h6>
+                        <p class="small text-secondary mb-0">Nyaman di desktop maupun mobile.</p>
                     </div>
                 </div>
             </div>

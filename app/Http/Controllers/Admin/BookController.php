@@ -45,7 +45,6 @@ class BookController extends Controller
 
     public function show($id)
     {
-       // Ambil satu model Book berdasarkan ID, bukan Collection
         $book = Book::with(['categories', 'publisher', 'authors', 'exemplars.rak'])
             ->withCount([
                 'exemplars as total_stock',

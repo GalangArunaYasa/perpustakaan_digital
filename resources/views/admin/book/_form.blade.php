@@ -5,41 +5,32 @@
 @endphp
 
 <style>
-    /* Checkbox list compact */
-    .picker-options-compact label {
+    .cover-box {
+        aspect-ratio: 3 / 4;
+        max-height: 220px;
+        background: #f8f9fa;
+        cursor: pointer;
+    }
+    .picker-list {
+        max-height: 220px;
+        overflow-y: auto;
+    }
+    .picker-list label {
         padding: 0.45rem 0.75rem;
         font-size: 0.875rem;
         border: 1px solid #e9ecef;
         background: #fff;
         border-radius: 0.5rem;
         margin-bottom: 0.35rem;
-        transition: all .15s ease;
+        cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease;
     }
-    .picker-options-compact label:hover {
-        background: #f1f5ff;
-        border-color: #c7d7fe;
-    }
-    .picker-options-compact label.checked {
+    .picker-list label:hover,
+    .picker-list label.checked {
         background: #eef4ff;
         border-color: #6ea8fe;
     }
-    .picker-options-compact .form-check-input {
-        width: 1rem; height: 1rem;
-    }
-    /* Sticky action bar */
-    .action-bar-sticky {
-        position: sticky;
-        bottom: 1rem;
-        z-index: 100;
-    }
-    /* Cover preview compact */
-    .cover-preview-box {
-        aspect-ratio: 3/4;
-        max-height: 220px;
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    }
-    /* Section title */
-    .section-title {
+    .section-head {
         display: flex;
         align-items: center;
         gap: 0.75rem;
@@ -47,37 +38,35 @@
         padding-bottom: 0.75rem;
         border-bottom: 1px solid #eef0f3;
     }
-    .section-title .icon-box {
-        width: 36px; height: 36px;
-        display: flex; align-items: center; justify-content: center;
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
         border-radius: 0.5rem;
-        background: rgba(13,110,253,0.08);
+        background: rgba(13, 110, 253, 0.08);
         color: #0d6efd;
         flex-shrink: 0;
     }
-    .section-title h6 { margin: 0; font-weight: 600; font-size: 0.95rem; }
-    .section-title small { color: #6c757d; font-size: 0.75rem; }
 </style>
 
 <div class="row g-3">
-    {{-- KOLOM UTAMA --}}
+    {{-- KOLOM UTAMA (KIRI) --}}
     <div class="col-lg-8">
 
-        {{-- HEADER BUKU: COVER + JUDUL + INFO DASAR --}}
+        {{-- COVER + INFO UTAMA --}}
         <div class="card border-0 shadow-sm rounded-3 mb-3">
             <div class="card-body p-3 p-md-4">
                 <div class="row g-3 align-items-start">
-                    {{-- Cover Compact --}}
                     <div class="col-12 col-md-4">
                         <label class="form-label fw-semibold small mb-2">Cover Buku</label>
-                        <label for="coverInput" class="d-block cover-preview-box border rounded-3 overflow-hidden d-flex align-items-center justify-content-center position-relative" style="cursor:pointer;">
+                        <label for="coverInput" class="d-block cover-box border rounded-3 overflow-hidden d-flex align-items-center justify-content-center">
                             <div id="coverPlaceholder" class="text-center text-secondary p-2 {{ $existingCover ? 'd-none' : '' }}">
                                 <i class="bi bi-cloud-upload fs-3 d-block mb-1"></i>
-                                <small class="d-block">Unggah cover</small>
+                                <small>Unggah cover</small>
                             </div>
                             <img id="coverPreview" src="{{ $existingCover }}" alt="Preview"
-                                class="w-100 h-100 {{ $existingCover ? '' : 'd-none' }}"
-                                style="object-fit: cover;">
+                                class="w-100 h-100 {{ $existingCover ? '' : 'd-none' }}" style="object-fit: cover;">
                         </label>
                         <input type="file" name="cover" id="coverInput" accept=".jpg,.jpeg,.png,.webp"
                             class="d-none @error('cover') is-invalid @enderror">
@@ -85,7 +74,6 @@
                         <small class="text-secondary d-block mt-1" style="font-size:.7rem;">JPG/PNG/WEBP, maks 2MB</small>
                     </div>
 
-                    {{-- Form Fields --}}
                     <div class="col-12 col-md-8">
                         <div class="row g-2">
                             <div class="col-12">
@@ -151,11 +139,11 @@
         {{-- DETAIL BUKU --}}
         <div class="card border-0 shadow-sm rounded-3 mb-3">
             <div class="card-body p-3 p-md-4">
-                <div class="section-title">
-                    <div class="icon-box"><i class="bi bi-info-circle"></i></div>
+                <div class="section-head">
+                    <div class="section-icon"><i class="bi bi-info-circle"></i></div>
                     <div>
-                        <h6>Detail Buku</h6>
-                        <small>Spesifikasi lengkap buku</small>
+                        <h6 class="m-0 fw-semibold">Detail Buku</h6>
+                        <small class="text-secondary">Spesifikasi lengkap buku</small>
                     </div>
                 </div>
 
@@ -195,14 +183,14 @@
             </div>
         </div>
 
-        {{-- KATEGORI & PENULIS (2 KOLOM BERDAMPINGAN) --}}
+        {{-- KATEGORI & PENULIS --}}
         <div id="section-kategori-penulis" class="card border-0 shadow-sm rounded-3 mb-3">
             <div class="card-body p-3 p-md-4">
-                <div class="section-title">
-                    <div class="icon-box"><i class="bi bi-tags"></i></div>
+                <div class="section-head">
+                    <div class="section-icon"><i class="bi bi-tags"></i></div>
                     <div>
-                        <h6>Kategori & Penulis</h6>
-                        <small>Cari dan centang checkbox untuk memilih</small>
+                        <h6 class="m-0 fw-semibold">Kategori & Penulis</h6>
+                        <small class="text-secondary">Cari dan centang checkbox untuk memilih</small>
                     </div>
                 </div>
 
@@ -213,49 +201,36 @@
                             <label class="form-label small fw-semibold mb-0">
                                 <i class="bi bi-tags text-primary me-1"></i>Kategori
                             </label>
-                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1" style="font-size:.7rem;" data-selected-count>
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1" data-selected-count>
                                 {{ count($selectedCategories) }}
                             </span>
                         </div>
                         @error('kategori_id') <div class="text-danger small mb-1">{{ $message }}</div> @enderror
                         @error('kategori_id.*') <div class="text-danger small mb-1">{{ $message }}</div> @enderror
 
-                        {{-- Search --}}
                         <div class="input-group input-group-sm mb-2">
                             <span class="input-group-text bg-white"><i class="bi bi-search small"></i></span>
-                            <input type="search" class="form-control form-control-sm" placeholder="Cari kategori..." data-picker-search>
+                            <input type="search" class="form-control" placeholder="Cari kategori..." data-picker-search>
                             <button type="button" class="btn btn-outline-secondary d-none" data-picker-clear>
                                 <i class="bi bi-x small"></i>
                             </button>
                         </div>
 
-                        {{-- Checkbox List Compact --}}
-                        <div class="picker-options-compact border rounded-3 p-2 bg-light bg-opacity-50"
-                            style="max-height: 220px; overflow-y: auto;" data-picker-options>
+                        <div class="picker-list border rounded-3 p-2 bg-light bg-opacity-50" data-picker-options>
                             @forelse ($categories as $category)
-                                @php $isChecked = in_array($category->id, $selectedCategories); @endphp
+                                @php $checked = in_array($category->id, $selectedCategories); @endphp
                                 <label for="kategori_{{ $category->id }}"
-                                    class="d-flex align-items-center gap-2 {{ $isChecked ? 'checked' : '' }}"
-                                    style="cursor:pointer;"
-                                    data-option-item
-                                    data-option-label="{{ mb_strtolower($category->nama_kategori) }}">
-                                    <input type="checkbox"
-                                        class="form-check-input m-0 flex-shrink-0"
-                                        name="kategori_id[]"
-                                        value="{{ $category->id }}"
-                                        id="kategori_{{ $category->id }}"
-                                        data-item-name="{{ $category->nama_kategori }}"
-                                        @checked($isChecked)>
+                                    class="d-flex align-items-center gap-2 {{ $checked ? 'checked' : '' }}"
+                                    data-option-item data-option-label="{{ mb_strtolower($category->nama_kategori) }}">
+                                    <input type="checkbox" id="kategori_{{ $category->id }}" name="kategori_id[]"
+                                        value="{{ $category->id }}" class="form-check-input m-0 flex-shrink-0"
+                                        data-item-name="{{ $category->nama_kategori }}" @checked($checked)>
                                     <span class="flex-grow-1">{{ $category->nama_kategori }}</span>
                                 </label>
                             @empty
-                                <div class="text-secondary small text-center py-3">
-                                    <i class="bi bi-info-circle me-1"></i>Belum ada kategori.
-                                </div>
+                                <div class="text-secondary small text-center py-3">Belum ada kategori.</div>
                             @endforelse
-                            <div class="text-secondary small text-center py-3 d-none" data-empty-search>
-                                Tidak ditemukan.
-                            </div>
+                            <div class="text-secondary small text-center py-3 d-none" data-empty-search>Tidak ditemukan.</div>
                         </div>
                     </div>
 
@@ -265,49 +240,36 @@
                             <label class="form-label small fw-semibold mb-0">
                                 <i class="bi bi-person-lines-fill text-primary me-1"></i>Penulis
                             </label>
-                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1" style="font-size:.7rem;" data-selected-count>
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1" data-selected-count>
                                 {{ count($selectedAuthors) }}
                             </span>
                         </div>
                         @error('author_id') <div class="text-danger small mb-1">{{ $message }}</div> @enderror
                         @error('author_id.*') <div class="text-danger small mb-1">{{ $message }}</div> @enderror
 
-                        {{-- Search --}}
                         <div class="input-group input-group-sm mb-2">
                             <span class="input-group-text bg-white"><i class="bi bi-search small"></i></span>
-                            <input type="search" class="form-control form-control-sm" placeholder="Cari penulis..." data-picker-search>
+                            <input type="search" class="form-control" placeholder="Cari penulis..." data-picker-search>
                             <button type="button" class="btn btn-outline-secondary d-none" data-picker-clear>
                                 <i class="bi bi-x small"></i>
                             </button>
                         </div>
 
-                        {{-- Checkbox List Compact --}}
-                        <div class="picker-options-compact border rounded-3 p-2 bg-light bg-opacity-50"
-                            style="max-height: 220px; overflow-y: auto;" data-picker-options>
+                        <div class="picker-list border rounded-3 p-2 bg-light bg-opacity-50" data-picker-options>
                             @forelse ($authors as $author)
-                                @php $isChecked = in_array($author->id, $selectedAuthors); @endphp
+                                @php $checked = in_array($author->id, $selectedAuthors); @endphp
                                 <label for="penulis_{{ $author->id }}"
-                                    class="d-flex align-items-center gap-2 {{ $isChecked ? 'checked' : '' }}"
-                                    style="cursor:pointer;"
-                                    data-option-item
-                                    data-option-label="{{ mb_strtolower($author->nama_penulis) }}">
-                                    <input type="checkbox"
-                                        class="form-check-input m-0 flex-shrink-0"
-                                        name="author_id[]"
-                                        value="{{ $author->id }}"
-                                        id="penulis_{{ $author->id }}"
-                                        data-item-name="{{ $author->nama_penulis }}"
-                                        @checked($isChecked)>
+                                    class="d-flex align-items-center gap-2 {{ $checked ? 'checked' : '' }}"
+                                    data-option-item data-option-label="{{ mb_strtolower($author->nama_penulis) }}">
+                                    <input type="checkbox" id="penulis_{{ $author->id }}" name="author_id[]"
+                                        value="{{ $author->id }}" class="form-check-input m-0 flex-shrink-0"
+                                        data-item-name="{{ $author->nama_penulis }}" @checked($checked)>
                                     <span class="flex-grow-1">{{ $author->nama_penulis }}</span>
                                 </label>
                             @empty
-                                <div class="text-secondary small text-center py-3">
-                                    <i class="bi bi-info-circle me-1"></i>Belum ada penulis.
-                                </div>
+                                <div class="text-secondary small text-center py-3">Belum ada penulis.</div>
                             @endforelse
-                            <div class="text-secondary small text-center py-3 d-none" data-empty-search>
-                                Tidak ditemukan.
-                            </div>
+                            <div class="text-secondary small text-center py-3 d-none" data-empty-search>Tidak ditemukan.</div>
                         </div>
                     </div>
                 </div>
@@ -315,24 +277,19 @@
         </div>
     </div>
 
-    {{-- KOLOM SAMPING - RINGKASAN --}}
+    {{-- KOLOM SAMPING (KANAN - STICKY) --}}
     <div class="col-lg-4">
-        <div class="card border-0 shadow-sm rounded-3 mb-3 sticky-lg-top" style="top: 1rem;">
+        <div class="card border-0 shadow-sm rounded-3 sticky-lg-top" style="top: 1rem;">
             <div class="card-body p-3">
-                <div class="section-title">
-                    <div class="icon-box"><i class="bi bi-clipboard-check"></i></div>
+                <div class="section-head">
+                    <div class="section-icon"><i class="bi bi-clipboard-check"></i></div>
                     <div>
-                        <h6>Ringkasan</h6>
-                        <small>Preview sebelum disimpan</small>
+                        <h6 class="m-0 fw-semibold">Ringkasan</h6>
+                        <small class="text-secondary">Preview sebelum disimpan</small>
                     </div>
                 </div>
 
-                <div id="summaryContent" class="small">
-                    <div class="text-center text-secondary py-3">
-                        <i class="bi bi-info-circle d-block fs-4 mb-2"></i>
-                        Isi form untuk melihat ringkasan
-                    </div>
-                </div>
+                <div id="summaryContent" class="small"></div>
 
                 <hr class="my-3">
 
@@ -352,54 +309,46 @@
 @push('scripts')
     <script src="{{ asset('js/admin-form-book.js') }}"></script>
     <script>
-        // Update ringkasan realtime
-        (function() {
-            const summary = document.getElementById('summaryContent');
-            const inputs = ['judul_buku', 'isbn', 'edisi', 'tahun_terbit', 'jumlah_halaman', 'deskripsi'];
-            const selects = ['publisher_id', 'bahasa'];
+        (function () {
+            const $ = (id) => document.getElementById(id);
+            const summary = $('summaryContent');
 
-            function update() {
-                const judul = document.getElementById('judul_buku').value || '—';
-                const penerbit = document.getElementById('publisher_id');
-                const penerbitText = penerbit.options[penerbit.selectedIndex]?.text || '—';
-                const isbn = document.getElementById('isbn').value || '—';
-                const tahun = document.getElementById('tahun_terbit').value || '—';
-                const halaman = document.getElementById('jumlah_halaman').value || '0';
-                const bahasa = document.getElementById('bahasa').value || '—';
-
+            const renderSummary = () => {
+                const pubSelect = $('publisher_id');
+                const pubText = pubSelect.selectedIndex > 0 ? pubSelect.options[pubSelect.selectedIndex].text.trim() : '—';
                 const katCount = document.querySelectorAll('input[name="kategori_id[]"]:checked').length;
                 const autCount = document.querySelectorAll('input[name="author_id[]"]:checked').length;
 
                 summary.innerHTML = `
-                    <div class="mb-2"><strong class="text-primary">Judul:</strong><br>${judul}</div>
-                    <div class="mb-2"><strong class="text-primary">Penerbit:</strong><br>${penerbitText}</div>
+                    <div class="mb-2"><strong class="text-primary">Judul:</strong><br>${$('judul_buku').value || '—'}</div>
+                    <div class="mb-2"><strong class="text-primary">Penerbit:</strong><br>${pubText}</div>
                     <div class="row g-2 mb-2">
-                        <div class="col-6"><strong class="text-primary">ISBN:</strong><br><span class="text-break">${isbn}</span></div>
-                        <div class="col-6"><strong class="text-primary">Tahun:</strong><br>${tahun}</div>
+                        <div class="col-6"><strong class="text-primary">ISBN:</strong><br><span class="text-break">${$('isbn').value || '—'}</span></div>
+                        <div class="col-6"><strong class="text-primary">Tahun:</strong><br>${$('tahun_terbit').value || '—'}</div>
                     </div>
                     <div class="row g-2 mb-2">
-                        <div class="col-6"><strong class="text-primary">Bahasa:</strong><br>${bahasa}</div>
-                        <div class="col-6"><strong class="text-primary">Halaman:</strong><br>${halaman}</div>
+                        <div class="col-6"><strong class="text-primary">Bahasa:</strong><br>${$('bahasa').value || '—'}</div>
+                        <div class="col-6"><strong class="text-primary">Halaman:</strong><br>${$('jumlah_halaman').value || '0'}</div>
                     </div>
-                    <div class="d-flex gap-2 mb-2">
+                    <div class="d-flex gap-2">
                         <span class="badge bg-primary bg-opacity-10 text-primary">${katCount} Kategori</span>
                         <span class="badge bg-primary bg-opacity-10 text-primary">${autCount} Penulis</span>
                     </div>
                 `;
-            }
+            };
 
-            document.querySelectorAll('input, select, textarea').forEach(el => {
-                el.addEventListener('input', update);
-                el.addEventListener('change', update);
+            document.querySelectorAll('input, select, textarea').forEach((el) => {
+                el.addEventListener('input', renderSummary);
+                el.addEventListener('change', renderSummary);
             });
-            update();
+
+            document.querySelectorAll('.picker-list input[type="checkbox"]').forEach((cb) => {
+                cb.addEventListener('change', () => {
+                    cb.closest('label').classList.toggle('checked', cb.checked);
+                });
+            });
+
+            renderSummary();
         })();
-
-        // Highlight checkbox saat dicentang
-        document.querySelectorAll('.picker-options-compact input[type="checkbox"]').forEach(cb => {
-            cb.addEventListener('change', function() {
-                this.closest('label').classList.toggle('checked', this.checked);
-            });
-        });
     </script>
 @endpush

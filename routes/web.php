@@ -101,6 +101,7 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::get('/book-file/create', [BookFileController::class, 'create'])->name('book-file.create');
     Route::post('/book-file', [BookFileController::class, 'store'])->name('book-file.store');
     Route::get('/book-file/{id}', [BookFileController::class, 'show'])->name('book-file.show');
+    Route::get('book-file/{id}/view', [BookFileController::class, 'viewFile'])->name('book-file.view');
     Route::get('/book-file/{id}/edit', [BookFileController::class, 'edit'])->name('book-file.edit');
     Route::put('/book-file/{id}', [BookFileController::class, 'update'])->name('book-file.update');
     Route::delete('/book-file/{id}', [BookFileController::class, 'destroy'])->name('book-file.destroy');
@@ -148,3 +149,11 @@ Route::middleware(['auth', 'check.role:member'])
             return view('member.dashboard');
         })->name('dashboard');
     });
+
+Route::get('/logout', function (Request $request) {
+    Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect('/');
+});
