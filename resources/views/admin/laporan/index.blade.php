@@ -30,10 +30,10 @@
             class="card-body border-top bg-light bg-opacity-50 px-4 py-3 d-print-none">
             <div class="row g-3 align-items-end">
                 @foreach ([
-                    ['kategori_id', 'Kategori', $categories, 'nama_kategori'],
-                    ['publisher_id', 'Penerbit', $publishers, 'nama_penerbit'],
-                    ['rak_id', 'Rak', $raks, 'nama_rak'],
-                ] as [$name, $label, $options, $kolom])
+                        ['kategori_id', 'Kategori', $categories, 'nama_kategori'],
+                        ['publisher_id', 'Penerbit', $publishers, 'nama_penerbit'],
+                        ['rak_id', 'Rak', $raks, 'nama_rak'],
+                    ] as [$name, $label, $options, $kolom])
                     <div class="col-md-3">
                         <label for="{{ $name }}" class="form-label small fw-semibold text-secondary mb-1">{{ $label }}</label>
                         <select name="{{ $name }}" id="{{ $name }}" class="form-select form-select-sm bg-white">
@@ -79,7 +79,8 @@
     </div>
 
     <div class="card border-0 shadow-sm rounded-3">
-        <div class="card-header bg-white border-0 py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div
+            class="card-header bg-white border-0 py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
                 <h6 class="fw-bold mb-0">Rincian Status Koleksi</h6>
                 <small class="text-secondary">Rekapitulasi jumlah eksemplar per judul buku sesuai filter aktif.</small>
@@ -151,31 +152,36 @@
                                 <td class="text-end text-nowrap fw-semibold text-dark">{{ $book->jml_total ?? 0 }}</td>
 
                                 <td class="text-end text-nowrap">
-                                    <span class="badge rounded-pill {{ ($book->jml_tersedia ?? 0) > 0 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
+                                    <span
+                                        class="badge rounded-pill {{ ($book->jml_tersedia ?? 0) > 0 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
                                         {{ $book->jml_tersedia ?? 0 }}
                                     </span>
                                 </td>
 
                                 <td class="text-end text-nowrap">
-                                    <span class="badge rounded-pill {{ ($book->jml_dipinjam ?? 0) > 0 ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
+                                    <span
+                                        class="badge rounded-pill {{ ($book->jml_dipinjam ?? 0) > 0 ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
                                         {{ $book->jml_dipinjam ?? 0 }}
                                     </span>
                                 </td>
 
                                 <td class="text-end text-nowrap">
-                                    <span class="badge rounded-pill {{ ($book->jml_diperbaiki ?? 0) > 0 ? 'bg-warning-subtle text-warning' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
+                                    <span
+                                        class="badge rounded-pill {{ ($book->jml_diperbaiki ?? 0) > 0 ? 'bg-warning-subtle text-warning' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
                                         {{ $book->jml_diperbaiki ?? 0 }}
                                     </span>
                                 </td>
 
                                 <td class="text-end text-nowrap">
-                                    <span class="badge rounded-pill {{ ($book->jml_hilang ?? 0) > 0 ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
+                                    <span
+                                        class="badge rounded-pill {{ ($book->jml_hilang ?? 0) > 0 ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
                                         {{ $book->jml_hilang ?? 0 }}
                                     </span>
                                 </td>
 
                                 <td class="text-end pe-4 text-nowrap">
-                                    <span class="badge rounded-pill {{ ($book->jml_rusak ?? 0) > 0 ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
+                                    <span
+                                        class="badge rounded-pill {{ ($book->jml_rusak ?? 0) > 0 ? 'bg-danger-subtle text-danger' : 'bg-secondary-subtle text-secondary' }} px-2.5 py-1.5">
                                         {{ $book->jml_rusak ?? 0 }}
                                     </span>
                                 </td>
@@ -185,7 +191,8 @@
                                 <td colspan="10" class="text-center py-5">
                                     <i class="bi bi-inbox fs-2 text-secondary d-block mb-2"></i>
                                     <div class="fw-semibold text-dark">Tidak ada buku pada filter ini</div>
-                                    <small class="text-secondary d-block mb-3">Coba ubah kombinasi filter atau reset pencarian laporan.</small>
+                                    <small class="text-secondary d-block mb-3">Coba ubah kombinasi filter atau reset pencarian
+                                        laporan.</small>
                                     <a href="{{ route('admin.laporan.index') }}" class="btn btn-outline-secondary btn-sm px-3">
                                         Reset Filter
                                     </a>
@@ -206,5 +213,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/laporan.js') }}"></script>
+    <script>document.getElementById('btnCetak')?.addEventListener('click', () => window.print());</script>
 @endpush

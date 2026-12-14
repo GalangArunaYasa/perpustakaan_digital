@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthorController;
 use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\ExemplarController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PetugasController;
@@ -15,14 +16,13 @@ use App\Http\Controllers\Petugas\DashboardController;
 use App\Http\Controllers\Petugas\DataBookController;
 use App\Http\Controllers\Petugas\LayananController;
 use App\Http\Controllers\Petugas\MemberController;
+use App\Http\Controllers\ProfileController;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\ProfileController;
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -82,9 +82,7 @@ Route::post('/logout', function (Request $request) {
 
 // Rute Admin
 Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
 
     // kelola petugas
     Route::get('/petugas', [PetugasController::class, 'index'])->name('petugas.index');
@@ -151,7 +149,7 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
 });
 
 Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
-// Rute Petugas
+    // Rute Petugas
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
 
