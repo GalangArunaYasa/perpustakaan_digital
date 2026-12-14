@@ -69,7 +69,7 @@ class CategoryController extends Controller
             return back()->with('delete_kategori', [
                 'id' => $category->id,
                 'judul' => $category->nama_kategori,
-                'message' => "Kategori ini masih dipakai oleh {$category->books_count} buku. Data buku tidak akan dihapus, hanya kategorinya saja yang Di hapus.",
+                'message' => "Kategori ini masih dipakai oleh {$category->books_count} buku. Data buku tidak akan dihapus, hanya data kategorinya saja yang Di hapus.",
             ]);
         }
         // Hapus kategori terpilih saja & lepas relasi bukunya

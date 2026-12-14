@@ -5,8 +5,9 @@ use App\Http\Controllers\Admin\BookController;
 use App\Http\Controllers\Admin\BookFileController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ExemplarController;
-use App\Http\Controllers\Admin\PublisherController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PetugasController;
+use App\Http\Controllers\Admin\PublisherController;
 use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -20,6 +21,15 @@ use App\Models\Publisher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\ProfileController;
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/password', [ProfileController::class, 'updatePassword'])->name('password.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 Route::get('/', function (Request $request) {
     $query = Book::with(['categories', 'publisher'])
@@ -135,20 +145,24 @@ Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')
     Route::post('/exemplar', [ExemplarController::class, 'store'])->name('exemplar.store');
     Route::put('/exemplar/{id}', [ExemplarController::class, 'update'])->name('exemplar.update');
     Route::delete('/exemplar/{id}', [ExemplarController::class, 'destroy'])->name('exemplar.destroy');
+
+    // Rute Laporan
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 });
 
-// Rute Petugas
 Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
+// Rute Petugas
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
 
     // Rute Anggota/member
     Route::get('/anggota', [MemberController::class, 'index'])->name('member.index');
-    Route::post('anggota', [MemberController::class, 'store'])->name('member.store');
-    Route::get('anggota/create', [MemberController::class, 'create'])->name('member.create');
+    Route::post('/anggota', [MemberController::class, 'store'])->name('member.store');
+    Route::get('/anggota/create', [MemberController::class, 'create'])->name('member.create');
 
     Route::get('/book', [DataBookController::class, 'index'])->name('book.index');
     Route::get('/history', [MemberController::class, 'history'])->name('history.index');
+
 });
 
 // Rute Member

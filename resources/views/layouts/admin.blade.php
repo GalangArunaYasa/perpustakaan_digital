@@ -117,20 +117,14 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{{ Route::has('admin.laporan.index') ? route('admin.laporan.index') : '#' }}"
+                            <a href="{{route('admin.laporan.index')}}"
                                 class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('laporan*') ? 'active' : '' }}">
                                 <i class="bi bi-file-earmark-bar-graph fs-5"></i>
                                 <span>Laporan</span>
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a href="{{ Route::has('admin.pengaturan.index') ? route('admin.pengaturan.index') : '#' }}"
-                                class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('pengaturan*') ? 'active' : '' }}">
-                                <i class="bi bi-gear fs-5"></i>
-                                <span>Pengaturan</span>
-                            </a>
-                        </li>
+       
                     </ul>
 
                     <div class="pt-2 border-top sidebar-footer-divider">
@@ -148,7 +142,7 @@
                             <ul class="dropdown-menu w-100 shadow-sm mb-1">
                                 <li>
                                     <a class="dropdown-item d-flex align-items-center gap-2 py-2 {{ request()->is('profile*') ? 'active' : '' }}"
-                                        href="{{ Route::has('profile.edit') ? route('profile.edit') : '#' }}">
+                                        href="{{route('profile.edit')}}">
                                         <i class="bi bi-person"></i>
                                         <span>Profil</span>
                                     </a>

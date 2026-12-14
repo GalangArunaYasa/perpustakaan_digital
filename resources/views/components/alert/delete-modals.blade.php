@@ -1,3 +1,4 @@
+{{-- alert delete buku --}}
 @if (session('confirm_delete'))
     @php
         $confirmation = session('confirm_delete');
@@ -56,6 +57,7 @@
     </div>
 @endif
 
+{{-- alert delete kategori --}}
 @if (session('delete_kategori'))
     @php
         $confirmation = session('delete_kategori');
@@ -112,6 +114,70 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const el = document.getElementById('confirmDeleteCategoryModal');
+            if (el && window.bootstrap) {
+                bootstrap.Modal.getOrCreateInstance(el).show();
+            }
+        });
+    </script>
+@endif
+
+{{-- alert delete author --}}
+@if (session('delete_author'))
+    @php
+        $confirmation = session('delete_author');
+    @endphp
+
+    <div class="modal fade" id="confirmDeleteAuthorModal" tabindex="-1" aria-labelledby="confirmDeleteAuthorModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmDeleteAuthorModalLabel">Konfirmasi Hapus Penulis</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        {{ $confirmation['message'] }}
+                    </div>
+
+                    <p class="mb-2">
+                        Penulis: <strong>{{ $confirmation['judul'] }}</strong>
+                    </p>
+
+                    <p class="text-secondary small mb-0">
+                        Pilih tindakan yang ingin dilakukan.
+                    </p>
+                </div>
+
+                <div class="modal-footer flex-column gap-2">
+                    <form action="{{ route('admin.author.destroy', $confirmation['id']) }}" method="POST"
+                        class="w-100 d-flex flex-column gap-2">
+                        @csrf
+                        @method('DELETE')
+                        <input type="hidden" name="mode" value="single">
+
+                        <button type="submit" class="btn btn-danger w-100"
+                            onclick="return confirm('Hapus penulis ini saja? Data buku tidak akan dihapus.')">
+                            <i class="bi bi-trash me-1"></i>
+                            Hapus Penulis Ini Saja (Buku Tetap Ada)
+                        </button>
+                    </form>
+
+                    <button type="button" class="btn btn-light w-100" data-bs-dismiss="modal">
+                        Batal
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const el = document.getElementById('confirmDeleteAuthorModal');
             if (el && window.bootstrap) {
                 bootstrap.Modal.getOrCreateInstance(el).show();
             }

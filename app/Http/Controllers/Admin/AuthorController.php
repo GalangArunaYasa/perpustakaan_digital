@@ -1,10 +1,12 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
+
 use App\Http\Controllers\Controller;
 use App\Models\Author;
-use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class AuthorController extends Controller
 {
@@ -76,12 +78,30 @@ class AuthorController extends Controller
     /**
      * Menghapus data penulis.
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        $author = Author::findOrFail($id);
+        $author = Author::withCount('books')->findOrFail($id);
+        $mode = $request->input('mode');
 
-        $author->delete();
+        // Jika masih ada buku terkait dan belum ada pilihan mode dari modal
+        if ($author->books_count > 0 && ! in_array($mode, ['single', 'all'], true)) {
+            return back()->with('delete_author', [
+                'id' => $author->id,
+                'judul' => $author->nama_author, // sesuaikan dengan nama kolom di tabel authors
+                'message' => "Penulis ini masih dipakai oleh {$author->books_count} buku. Data buku tidak akan dihapus, hanya data penulisnya saja yang dilepas.",
+            ]);
+        }
 
-        return back()->with('success', 'Penulis berhasil dihapus.');
+        // Hapus penulis terpilih & lepas relasi bukunya
+        DB::transaction(function () use ($author) {
+            if (method_exists($author->books(), 'detach')) {
+                $author->books()->detach();
+            }
+
+            $author->delete();
+        });
+
+        return redirect()->route('admin.author.index') // sesuaikan nama route index author
+            ->with('success', 'Penulis berhasil dihapus. Data buku tetap aman.');
     }
 }
