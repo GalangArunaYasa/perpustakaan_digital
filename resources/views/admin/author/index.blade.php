@@ -1,9 +1,6 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Dashboard')
-@push('styles')
-    <link href="{{ asset('css/author/index.css') }}" rel="stylesheet">
-@endpush
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header d-flex justify-content-between align-items-center">
@@ -41,18 +38,17 @@
                                         <i class="bi bi-book me-1"></i>{{ $author->books_count }} buku
                                     </span>
                                 </td>
-                                <td class="text-center text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-icon btn-soft-warning" data-bs-toggle="modal"
+                               <td class="text-center text-nowrap">
+                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal"
                                         data-bs-target="#modalEdit{{ $author->id }}" title="Edit">
-                                        <i class="bi bi-pencil-square"></i>
+                                        <i class="bi bi-pencil-square"></i> Edit
                                     </button>
 
-                                    <form action="{{ route('admin.author.destroy', $author->id) }}" method="POST"
-                                        class="d-inline form-delete" data-label="author {{ $author->nama_penulis }}">
+                                    <form action="{{ route('admin.publisher.destroy', $author->id) }}" method="POST"class="d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
+                                            <i class="bi bi-trash"></i> Hapus
                                         </button>
                                     </form>
                                 </td>

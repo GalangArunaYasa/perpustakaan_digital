@@ -1,11 +1,10 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 @section('title', 'Kelola Kategori')
 
 @section('content')
-    <div class="card shadow-sm" id="kategoriPage"
-        data-open-create="{{ $errors->create->any() ? 'true' : 'false' }}"
+    <div class="card shadow-sm" id="kategoriPage" data-open-create="{{ $errors->create->any() ? 'true' : 'false' }}"
         data-edit-id="{{ $errors->edit->any() ? session('edit_id') : '' }}">
-        
+
 
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Kelola Kategori</h5>
@@ -43,17 +42,16 @@
                                     </span>
                                 </td>
                                 <td class="text-center text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-icon btn-soft-warning"
-                                        data-bs-toggle="modal" data-bs-target="#modalEdit{{ $c->id }}" title="Edit">
+                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#modalEdit{{ $c->id }}" title="Edit">
                                         <i class="bi bi-pencil-square"></i>
                                     </button>
 
                                     <form action="{{ route('admin.category.destroy', $c->id) }}" method="POST"
-                                        class="d-inline form-delete"
-                                        data-label="kategori {{ $c->nama_kategori ?? 'ini' }}">
+                                        class="d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-icon btn-soft-danger" title="Hapus">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
@@ -107,8 +105,7 @@
         <div class="modal fade" id="modalEdit{{ $category->id }}" tabindex="-1"
             aria-labelledby="modalEditLabel{{ $category->id }}" aria-hidden="true">
             <div class="modal-dialog">
-                <form action="{{ route('admin.category.update', $category->id) }}" method="POST"
-                    class="modal-content">
+                <form action="{{ route('admin.category.update', $category->id) }}" method="POST" class="modal-content">
                     @csrf
                     @method('PUT')
                     <div class="modal-header">

@@ -1,19 +1,21 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Kelola Petugas')
 
 @section('header-actions')
-    <a href="{{ route('admin.petugas.create') }}" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>
-        Tambah Petugas
-    </a>
+
 @endsection
 
 @section('content')
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
             <h6 class="mb-0 fw-semibold">Daftar Petugas</h6>
+            <a href="{{ route('admin.petugas.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>
+                Tambah Petugas
+            </a>
         </div>
+
 
         <div class="card-body">
             <div class="table-responsive">
@@ -23,7 +25,6 @@
                             <th width="60">#</th>
                             <th>Nama Petugas</th>
                             <th>Email</th>
-                            <th>No. Telepon</th>
                             <th>Status</th>
                             <th width="150" class="text-center">Aksi</th>
                         </tr>
@@ -34,14 +35,16 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td class="fw-medium">{{ $item->name }}</td>
                                 <td>{{ $item->email }}</td>
-                                <td>{{ $item->phone ?? '-' }}</td>
                                 <td>
-                                    @if (($item->status ?? 'active') === 'active')
+                                    @if ($item->status === 'aktif')
                                         <span class="badge text-bg-success">Aktif</span>
-                                    @else
+                                    @elseif ($item->status === 'nonaktif')
                                         <span class="badge text-bg-secondary">Nonaktif</span>
+                                    @else
+                                        <span class="badge text-bg-danger">Suspended</span>
                                     @endif
                                 </td>
+
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1">
                                         <a href="{{ route('admin.petugas.edit', $item->id) }}"

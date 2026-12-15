@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\ExemplarController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PetugasController;
+use App\Http\Controllers\Admin\MemberAdminController;
 use App\Http\Controllers\Admin\PublisherController;
 use App\Http\Controllers\Admin\RakController;
 use App\Http\Controllers\Auth\LoginController;
@@ -83,6 +84,14 @@ Route::post('/logout', function (Request $request) {
 // Rute Admin
 Route::middleware(['auth', 'check.role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
+
+    // kelola Member
+    Route::get('/member', [MemberAdminController::class, 'index'])->name('member.index');
+    Route::get('/member/create', [MemberAdminController::class, 'create'])->name('member.create');
+    Route::post('/member', [MemberAdminController::class, 'store'])->name('member.store');
+    Route::get('/member/{id}/edit', [MemberAdminController::class, 'edit'])->name('member.edit');
+    Route::put('/member/{id}', [MemberAdminController::class, 'update'])->name('member.update');
+    Route::delete('/member/{id}', [MemberAdminController::class, 'destroy'])->name('member.destroy');
 
     // kelola petugas
     Route::get('/petugas', [PetugasController::class, 'index'])->name('petugas.index');

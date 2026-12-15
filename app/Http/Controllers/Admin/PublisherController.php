@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Publisher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PublisherController extends Controller
 {
@@ -100,13 +101,35 @@ class PublisherController extends Controller
     /**
      * Menghapus penerbit.
      */
-    public function destroy($id)
+  public function destroy(Request $request, $id)
     {
-        $publisher = Publisher::findOrFail($id);
+        $publisher = Publisher::withCount('books')->findOrFail($id);
+        $mode = $request->input('mode');
 
-        $publisher->delete();
+        if ($publisher->books_count > 0 && $mode !== 'single') {
+            return back()->with('delete_publisher', [
+                'id' => $publisher->id,
+                'judul' => $publisher->nama_publisher, // sesuaikan nama kolom di tabel publishers
+                'message' => "Penerbit ini masih dipakai oleh {$publisher->books_count} buku. Data buku tidak akan dihapus, hanya relasi penerbitnya yang dilepas.",
+            ]);
+        }
 
-        return redirect()->route('admin.publisher.index')
-            ->with('success', 'Penerbit berhasil dihapus.');
+        DB::transaction(function () use ($publisher) {
+            // Jika kolom books.publisher_id nullable:
+            $publisher->books()->update(['publisher_id' => null]);
+
+            // Catatan: jika books.publisher_id NOT NULL dan tidak boleh null,
+            // hapus dulu eksemplar + bukunya agar tidak kena FK constraint:
+            // foreach ($publisher->books as $book) {
+            //     $book->exemplars()->delete();
+            //     $book->delete();
+            // }
+
+            $publisher->delete();
+        });
+
+        return redirect()
+            ->route('admin.publisher.index')
+            ->with('success', 'Penerbit berhasil dihapus. Data buku tetap aman.');
     }
 }

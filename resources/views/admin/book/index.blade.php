@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Kelola Buku')
 
@@ -111,11 +111,11 @@
                                 <td class="text-end pe-4 text-nowrap">
                                     <div class="d-inline-flex gap-1">
                                         <a href="{{ route('admin.book.show', $book->id) }}"
-                                            class="btn btn-sm btn-outline-secondary" title="Detail">
+                                            class="btn btn-sm btn-outline-success" title="Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
                                         <a href="{{ route('admin.book.edit', $book->id) }}"
-                                            class="btn btn-sm btn-outline-primary" title="Edit">
+                                            class="btn btn-sm btn-outline-warning" title="Edit">
                                             <i class="bi bi-pencil"></i>
                                         </a>
                                         <form action="{{ route('admin.book.destroy', $book->id) }}" method="POST"
@@ -128,6 +128,7 @@
                                         </form>
                                     </div>
                                 </td>
+                                
                             </tr>
                         @empty
                             <tr>

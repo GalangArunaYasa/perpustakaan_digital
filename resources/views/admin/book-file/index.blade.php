@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Kelola File Buku')
 
@@ -36,10 +36,10 @@
                                 <td>
                                     @php
                                         $formatColors = [
-                                            'PDF'  => 'danger',
+                                            'PDF' => 'danger',
                                             'EPUB' => 'success',
                                             'MOBI' => 'warning',
-                                            'TXT'  => 'secondary',
+                                            'TXT' => 'secondary',
                                         ];
                                         $color = $formatColors[$file->file_type] ?? 'primary';
                                     @endphp
@@ -61,28 +61,31 @@
                                     @endif
                                 </td>
                                 <td>{{ $file->created_at?->format('d M Y') ?? '-' }}</td>
-                                <td class="text-center text-nowrap">
+                                <td class="text-end pe-4 text-nowrap">
                                     <div class="d-inline-flex gap-1">
                                         <a href="{{ route('admin.book-file.show', $file->id) }}"
-                                            class="btn btn-info btn-sm text-white" title="Lihat Detail">
+                                            class="btn btn-sm btn-outline-info" title="Lihat Detail">
                                             <i class="bi bi-eye"></i>
                                         </a>
+
                                         <a href="{{ route('admin.book-file.edit', $file->id) }}"
-                                            class="btn btn-warning btn-sm" title="Edit">
-                                            <i class="bi bi-pencil"></i>
+                                            class="btn btn-sm btn-outline-warning" title="Edit">
+                                            <i class="bi bi-pencil-square"></i>
                                         </a>
+
                                         @if ($file->file_path)
                                             <a href="{{ asset('storage/' . $file->file_path) }}"
-                                                class="btn btn-success btn-sm" title="Download" download>
+                                                class="btn btn-sm btn-outline-success" title="Download" download>
                                                 <i class="bi bi-download"></i>
                                             </a>
                                         @endif
+
                                         <form action="{{ route('admin.book-file.destroy', $file->id) }}" method="POST"
                                             class="d-inline form-delete"
                                             data-label="file {{ $file->file_type }} - {{ $file->book->judul ?? '#' . $file->id }}">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                         </form>

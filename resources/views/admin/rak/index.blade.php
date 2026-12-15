@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Kelola Rak Buku')
 
@@ -33,17 +33,19 @@
                                 <td>{{ $r->lokasi_rak ?? '-' }}</td>
                                 <td>{{ $r->keterangan ?? '-' }}</td>
                                 <td class="text-center text-nowrap">
-                                    <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal"
-                                        data-bs-target="#modalEdit{{ $r->id }}">
-                                        Edit
+                                    <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#modalEdit{{ $r->id }}" title="Edit">
+                                        <i class="bi bi-pencil-square"></i> Edit
                                     </button>
 
-                                    <form action="{{ route('admin.rak.destroy', $r->id) }}" method="POST" class="d-inline"
-                                        onsubmit="return confirm('Yakin ingin menghapus rak ini?')">
+                                    <form action="{{ route('admin.rak.destroy', $r->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
+                                            <i class="bi bi-trash"></i> Hapus
+                                        </button>
                                     </form>
+                                </td>orm>
                                 </td>
                             </tr>
                         @endforeach

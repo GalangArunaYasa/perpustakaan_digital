@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('title', 'Kelola Penerbit')
 
@@ -63,8 +63,7 @@
                                         <i class="bi bi-pencil-square"></i> Edit
                                     </button>
 
-                                    <form action="{{ route('admin.publisher.destroy', $publisher->id) }}" method="POST"
-                                        class="d-inline" onsubmit="return confirm('Yakin ingin menghapus penerbit ini?')">
+                                    <form action="{{ route('admin.publisher.destroy', $publisher->id) }}" method="POST"class="d-inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
