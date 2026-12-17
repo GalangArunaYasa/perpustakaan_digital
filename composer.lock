@@ -6738,7 +6738,8 @@
                 "issues": "https://github.com/laravel/boost/issues",
                 "source": "https://github.com/laravel/boost"
             },
-            "time": "2026-12-01T13:49:22+00:00"
+            "time": "2026-12-01T13:49:22+00:00",
+            "published-time": "2026-12-01T14:01:13+00:00"
         },
         {
             "name": "laravel/mcp",
@@ -9258,12 +9259,12 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.3"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
 }

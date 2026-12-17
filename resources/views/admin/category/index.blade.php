@@ -5,7 +5,6 @@
     <div class="card shadow-sm" id="kategoriPage" data-open-create="{{ $errors->create->any() ? 'true' : 'false' }}"
         data-edit-id="{{ $errors->edit->any() ? session('edit_id') : '' }}">
 
-
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0">Kelola Kategori</h5>
             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambah">
@@ -13,7 +12,7 @@
             </button>
         </div>
 
-        <div class="card-body p-0">
+        <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-modern table-hover align-middle mb-0" id="tabelKategori">
                     <thead>
@@ -36,7 +35,7 @@
                                         <span class="fw-semibold">{{ $c->nama_kategori }}</span>
                                     </div>
                                 </td>
-                                <td class="text-center">
+                                <td class="text-center" data-order="{{ $c->books_count }}">
                                     <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2">
                                         <i class="bi bi-book me-1"></i>{{ $c->books_count }} buku
                                     </span>
@@ -60,13 +59,6 @@
                         @endforeach
                     </tbody>
                 </table>
-
-                @if ($categories->isEmpty())
-                    <div class="text-center text-muted py-5">
-                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                        Belum ada data kategori.
-                    </div>
-                @endif
             </div>
         </div>
     </div>
@@ -81,7 +73,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
-                    <label for="nama_kategori" class="form-label">Nama Kategori</label>
+                    <label for="nama_kategori" class="form-label">Nama Kategori<span class="text-danger">*</span></label>
                     <input type="text" name="nama_kategori" id="nama_kategori"
                         class="form-control {{ $errors->create->has('nama_kategori') ? 'is-invalid' : '' }}"
                         value="{{ $errors->create->any() ? old('nama_kategori') : '' }}">
@@ -132,5 +124,21 @@
 @endsection
 
 @push('scripts')
+    <script>
+        $(document).ready(function () {
+            $('#tabelKategori').DataTable({
+                pageLength: 10,
+                lengthMenu: [5, 10, 25, 50, 100],
+                ordering: true,
+                searching: true,
+                columnDefs: [
+                    { orderable: false, targets: [0, 3] }
+                ],
+                language: {
+                    emptyTable: 'Belum ada data kategori.'
+                }
+            });
+        });
+    </script>
     <script src="{{ asset('js/admin/category.js') }}"></script>
 @endpush

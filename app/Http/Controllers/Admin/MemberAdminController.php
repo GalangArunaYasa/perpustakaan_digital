@@ -5,16 +5,18 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-class MemberAdminController extends Controller{
+class MemberAdminController extends Controller
+{
+    private const MEMBER_ROLE_ID = 3;
+
     public function index(): View
     {
-        $members = User::where('role_id', 'member')->latest()->get();
+        $members = User::where('role_id', self::MEMBER_ROLE_ID)->latest()->get();
 
         return view('admin.member.index', compact('members'));
     }
@@ -36,7 +38,7 @@ class MemberAdminController extends Controller{
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'role' => 'member',
+            'role_id' => self::MEMBER_ROLE_ID,
         ]);
 
         return redirect()
@@ -46,14 +48,14 @@ class MemberAdminController extends Controller{
 
     public function edit(string $id): View
     {
-        $member = User::where('role', 'member')->findOrFail($id);
+        $member = User::where('role_id', self::MEMBER_ROLE_ID)->findOrFail($id);
 
         return view('admin.member.edit', compact('member'));
     }
 
     public function update(Request $request, string $id): RedirectResponse
     {
-        $member = User::where('role', 'member')->findOrFail($id);
+        $member = User::where('role_id', self::MEMBER_ROLE_ID)->findOrFail($id);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -79,7 +81,7 @@ class MemberAdminController extends Controller{
 
     public function destroy(string $id): RedirectResponse
     {
-        $member = User::where('role', 'member')->findOrFail($id);
+        $member = User::where('role_id', self::MEMBER_ROLE_ID)->findOrFail($id);
         $member->delete();
 
         return redirect()

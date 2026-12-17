@@ -2,33 +2,24 @@
 
 @section('title', 'Kelola Penerbit')
 
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+@endpush
+
 @section('content')
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
-            <div>
-                <h5 class="mb-0 fw-semibold">Kelola Penerbit</h5>
-                <small class="text-muted">Total: <span id="totalPublishers">{{ $publishers->count() }}</span>
-                    penerbit</small>
-            </div>
+            <h5 class="mb-0 fw-semibold">Kelola Penerbit</h5>
 
-            <div class="d-flex flex-wrap gap-2 align-items-center">
-                <div class="input-group input-group-sm" style="width: 240px;">
-                    <span class="input-group-text bg-light">
-                        <i class="bi bi-search"></i>
-                    </span>
-                    <input type="text" id="searchPublisher" class="form-control" placeholder="Cari nama, email, alamat...">
-                </div>
-
-                <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal"
-                    data-bs-target="#modalTambah">
-                    <i class="bi bi-plus-lg me-1"></i> Tambah Penerbit
-                </button>
-            </div>
+            <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal"
+                data-bs-target="#modalTambah">
+                <i class="bi bi-plus-lg me-1"></i> Tambah Penerbit
+            </button>
         </div>
 
-        <div class="card-body p-0">
+        <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table id="publisherTable" class="table table-hover align-middle mb-0 w-100">
                     <thead class="table-light text-secondary small text-uppercase">
                         <tr>
                             <th class="text-center py-3" style="width: 60px;">No</th>
@@ -39,9 +30,9 @@
                         </tr>
                     </thead>
 
-                    <tbody id="publisherTableBody">
-                        @forelse ($publishers as $publisher)
-                            <tr class="publisher-row">
+                    <tbody>
+                        @foreach ($publishers as $publisher)
+                            <tr>
                                 <td class="text-center text-muted">{{ $loop->iteration }}</td>
                                 <td>
                                     <div class="fw-semibold text-dark">{{ $publisher->nama_penerbit }}</div>
@@ -63,7 +54,8 @@
                                         <i class="bi bi-pencil-square"></i> Edit
                                     </button>
 
-                                    <form action="{{ route('admin.publisher.destroy', $publisher->id) }}" method="POST"class="d-inline">
+                                    <form action="{{ route('admin.publisher.destroy', $publisher->id) }}" method="POST"
+                                        class="d-inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
@@ -72,21 +64,7 @@
                                     </form>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="text-center text-muted py-5">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                                    Belum ada data penerbit.
-                                </td>
-                            </tr>
-                        @endforelse
-
-                        <tr id="noSearchResult" class="d-none">
-                            <td colspan="5" class="text-center text-muted py-5">
-                                <i class="bi bi-search fs-2 d-block mb-2"></i>
-                                Data penerbit tidak ditemukan.
-                            </td>
-                        </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
@@ -111,7 +89,7 @@
                 <div class="modal-body">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label for="nama_penerbit" class="form-label">Nama Penerbit</label>
+                            <label for="nama_penerbit" class="form-label">Nama Penerbit<span class="text-danger">*</span></label>
                             <input type="text" name="nama_penerbit" id="nama_penerbit"
                                 class="form-control {{ $tambahErr && $errors->has('nama_penerbit') ? 'is-invalid' : '' }}"
                                 value="{{ $tambahErr ? old('nama_penerbit') : '' }}" placeholder="Masukkan nama penerbit">
@@ -123,7 +101,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label">Email<span class="text-danger">*</span></label>
                             <input type="email" name="email" id="email"
                                 class="form-control {{ $tambahErr && $errors->has('email') ? 'is-invalid' : '' }}"
                                 value="{{ $tambahErr ? old('email') : '' }}" placeholder="email@contoh.com">
@@ -135,7 +113,7 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for="telepon" class="form-label">Telepon</label>
+                            <label for="telepon" class="form-label">Telepon<span class="text-danger">*</span></label>
                             <input type="number" name="telepon" id="telepon"
                                 class="form-control {{ $tambahErr && $errors->has('telepon') ? 'is-invalid' : '' }}"
                                 value="{{ $tambahErr ? old('telepon') : '' }}" placeholder="08xxxxxxxxxx">
@@ -257,45 +235,35 @@
     @endforeach
 
     @push('scripts')
-        <script src="{{ asset('js/publisher.js') }}"></script>
-
-        @if ($errors->any() && old('_form'))
-            @php
-                $openModal = old('_form') === 'tambah'
-                    ? 'modalTambah'
-                    : 'modalEdit' . \Illuminate\Support\Str::after(old('_form'), 'edit-');
-            @endphp
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    const el = document.getElementById('{{ $openModal }}');
-                    if (el) new bootstrap.Modal(el).show();
-                });
-            </script>
-        @endif
-
+        <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                const searchInput = document.getElementById('searchPublisher');
-                const rows = document.querySelectorAll('.publisher-row');
-                const noResultRow = document.getElementById('noSearchResult');
-
-                if (!searchInput || !rows.length) return;
-
-                searchInput.addEventListener('input', function () {
-                    const keyword = this.value.toLowerCase().trim();
-                    let visibleCount = 0;
-
-                    rows.forEach(function (row) {
-                        const text = row.textContent.toLowerCase();
-                        const isMatch = text.includes(keyword);
-                        row.classList.toggle('d-none', !isMatch);
-                        if (isMatch) visibleCount++;
-                    });
-
-                    if (noResultRow) {
-                        noResultRow.classList.toggle('d-none', visibleCount > 0);
+                $('#publisherTable').DataTable({
+                    order: [],
+                    columnDefs: [
+                        { orderable: false, targets: [0, 4] }
+                    ],
+                    language: {
+                        search: 'Cari:',
+                        lengthMenu: 'Tampilkan _MENU_ data',
+                        info: 'Menampilkan _START_ - _END_ dari _TOTAL_ penerbit',
+                        infoEmpty: 'Menampilkan 0 penerbit',
+                        infoFiltered: '(difilter dari _MAX_ total penerbit)',
+                        zeroRecords: 'Data penerbit tidak ditemukan.',
+                        emptyTable: 'Belum ada data penerbit.',
                     }
                 });
+
+                @if ($errors->any() && old('_form'))
+                    @php
+                        $openModal = old('_form') === 'tambah'
+                            ? 'modalTambah'
+                            : 'modalEdit' . \Illuminate\Support\Str::after(old('_form'), 'edit-');
+                    @endphp
+                    const modalEl = document.getElementById('{{ $openModal }}');
+                    if (modalEl) new bootstrap.Modal(modalEl).show();
+                @endif
             });
         </script>
     @endpush

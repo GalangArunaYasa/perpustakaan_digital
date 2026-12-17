@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('publishers', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_penerbit');
+            $table->string('nama_penerbit')->unique();
             $table->string('alamat')->nullable();
             $table->string('telepon')->nullable();
             $table->string('email')->unique()->nullable();

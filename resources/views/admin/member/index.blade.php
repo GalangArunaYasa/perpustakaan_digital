@@ -27,7 +27,7 @@
                         <div>
                             <a href="{{ route('admin.member.create') }}" class="btn btn-primary btn-sm px-3">
                                 <i class="bi bi-plus-lg me-1"></i>
-                                Tambah Member
+                                Tambah
                             </a>
                         </div>
                     </div>
@@ -42,7 +42,7 @@
                                     <th>Nama Lengkap</th>
                                     <th>Alamat Email</th>
                                     <th>Terdaftar</th>
-                                    <th class="text-end pe-4" style="width: 160px;">Aksi</th>
+                                    <th class="text-center pe-4" style="width: 180px;">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -54,14 +54,15 @@
                                         <td class="text-muted small">
                                             {{ optional($member->created_at)->format('d M Y') ?? '-' }}
                                         </td>
-                                        <td class="text-center text-nowrap">
-                                            <button type="button" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal"
-                                                data-bs-target="#modalEdit{{ $member->id }}" title="Edit">
+                                        <td class="text-center pe-4 text-nowrap">
+                                            <a href="{{ route('admin.member.edit', $member->id) }}"
+                                                class="btn btn-outline-warning btn-sm" title="Edit">
                                                 <i class="bi bi-pencil-square"></i> Edit
-                                            </button>
+                                            </a>
 
-                                            <form action="{{ route('admin.publisher.destroy', $member->id) }}" method="POST"
-                                                class="d-inline">
+                                            <form action="{{ route('admin.member.destroy', $member->id) }}" method="POST"
+                                                class="d-inline"
+                                                onsubmit="return confirm('Yakin ingin menghapus member ini?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Publisher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class PublisherController extends Controller
 {
@@ -36,7 +37,7 @@ class PublisherController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama_penerbit' => 'required|string|max:255',
+            'nama_penerbit' => 'required|string|max:255|unique:publishers,nama_penerbit',
             'email' => 'required|email|max:255|unique:publishers,email',
             'telepon' => 'required|string|max:16',
             'alamat' => 'nullable|string',
@@ -44,6 +45,53 @@ class PublisherController extends Controller
             'nama_penerbit.required' => 'Nama penerbit wajib diisi.',
             'nama_penerbit.string' => 'Nama penerbit harus berupa teks.',
             'nama_penerbit.max' => 'Nama penerbit maksimal 255 karakter.',
+            'nama_penerbit.unique' => 'Nama penerbit sudah terdaftar.',
+
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah digunakan penerbit lain.',
+            'email.max' => 'Email maksimal 255 karakter.',
+
+            'telepon.required' => 'Nomor telepon wajib diisi.',
+            'telepon.string' => 'Nomor telepon harus berupa teks.',
+            'telepon.max' => 'Nomor telepon maksimal 16 karakter.',
+
+            'alamat.string' => 'Alamat harus berupa teks.',
+        ]);
+        Publisher::create($validated);
+
+        return redirect()->route('admin.publisher.index')
+            ->with('success', 'Penerbit berhasil ditambahkan.');
+
+    }
+
+    /**
+     * Memperbarui data penerbit.
+     */
+    public function update(Request $request, $id)
+    {
+        $publisher = Publisher::findOrFail($id);
+
+        $validated = $request->validate([
+            'nama_penerbit' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('publishers', 'nama_penerbit')->ignore($id),
+            ],
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('publishers', 'email')->ignore($id),
+            ],
+            'telepon' => 'required|string|max:16',
+            'alamat' => 'nullable|string',
+        ], [
+            'nama_penerbit.required' => 'Nama penerbit wajib diisi.',
+            'nama_penerbit.string' => 'Nama penerbit harus berupa teks.',
+            'nama_penerbit.max' => 'Nama penerbit maksimal 255 karakter.',
+            'nama_penerbit.unique' => 'Nama penerbit sudah terdaftar.',
 
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
@@ -57,41 +105,6 @@ class PublisherController extends Controller
             'alamat.string' => 'Alamat harus berupa teks.',
         ]);
 
-        Publisher::create($validated);
-
-        return redirect()->route('admin.publisher.index')
-            ->with('success', 'Penerbit berhasil ditambahkan.');
-
-    }
-
-    /**
-     * Memperbarui data penerbit.
-     */
-    public function update(Request $request, $id)
-    {
-        $validated = $request->validate([
-            'nama_penerbit' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:publishers,email',
-            'telepon' => 'required|integer|max:16',
-            'alamat' => 'nullable|string',
-        ], [
-            'nama_penerbit.required' => 'Nama penerbit wajib diisi.',
-            'nama_penerbit.string' => 'Nama penerbit harus berupa teks.',
-            'nama_penerbit.max' => 'Nama penerbit maksimal 255 karakter.',
-
-            'email.required' => 'Email wajib diisi.',
-            'email.unique' => 'Email sudah digunakan penerbit lain.',
-            'email.email' => 'Format email tidak valid.',
-            'email.max' => 'Email maksimal 255 karakter.',
-
-            'telepon.required' => 'Nomor telepon wajib diisi.',
-            'telepon.integer' => 'Nomor telepon harus berupa angka.',
-            'telepon.max' => 'Nomor telepon maksimal 16 digit.',
-
-            'alamat.string' => 'Alamat harus berupa teks.',
-        ]);
-        $publisher = Publisher::findOrFail($id);
-
         $publisher->update($validated);
 
         return redirect()->route('admin.publisher.index')
@@ -101,7 +114,7 @@ class PublisherController extends Controller
     /**
      * Menghapus penerbit.
      */
-  public function destroy(Request $request, $id)
+    public function destroy(Request $request, $id)
     {
         $publisher = Publisher::withCount('books')->findOrFail($id);
         $mode = $request->input('mode');

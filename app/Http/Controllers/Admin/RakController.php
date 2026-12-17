@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\RakBook;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class RakController extends Controller
 {
@@ -27,13 +28,14 @@ class RakController extends Controller
             'nama_rak.unique'   => 'Nama rak sudah ada.',
         ]);
 
-        // Kode dibuat otomatis. Jika dua request bersamaan menghasilkan kode yang sama,
-        // constraint unique di database menolak salah satunya, lalu kita coba ulang.
+        // Kode dibuat otomatis berdasarkan nama_rak: RAK-{3_HURUF}-{URUTAN}.
+        // Jika dua request bersamaan menghasilkan kode yang sama, perulangan percobaan ulang
+        // akan menangkap UniqueConstraintViolationException dan mencoba lagi.
         $maxAttempts = 5;
 
         for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
             try {
-                $validated['kode_rak'] = $this->generateKode();
+                $validated['kode_rak'] = $this->generateKode($validated['nama_rak']);
                 RakBook::create($validated);
                 break;
             } catch (UniqueConstraintViolationException $e) {
@@ -76,16 +78,27 @@ class RakController extends Controller
     }
 
     /**
-     * Buat kode berikutnya dari kode_rak terbesar yang ada (bukan dari ID),
-     * contoh: RAK-001, RAK-002, ... RAK-1000.
+     * Buat kode otomatis dengan format RAK-XXX-NNN:
+     * - XXX: 3 huruf abjad dari nama_rak (huruf kapital)
+     * - NNN: nomor urut terbesar untuk awalan RAK-XXX- tersebut (001, 002, ... 1000)
      */
-    private function generateKode(): string
+    private function generateKode(string $namaRak): string
     {
-        $lastKode = RakBook::orderByRaw('CAST(SUBSTRING(kode_rak, 5) AS UNSIGNED) DESC')
+        $lettersOnly = preg_replace('/[^A-Za-z]/', '', $namaRak) ?? '';
+        $codeSegment = Str::upper(substr($lettersOnly, 0, 3));
+        $codeSegment = str_pad($codeSegment, 3, 'X', STR_PAD_RIGHT);
+
+        $prefix = 'RAK-' . $codeSegment . '-';
+        // Panjang awalan 'RAK-XXX-' selalu 8 karakter, sehingga nomor urut mulai di posisi ke-9
+        $numberStartPos = strlen($prefix) + 1;
+
+        $lastKode = RakBook::where('kode_rak', 'like', $prefix . '%')
+            ->orderByRaw("CAST(SUBSTRING(kode_rak, {$numberStartPos}) AS UNSIGNED) DESC")
             ->value('kode_rak');
 
-        $number = $lastKode ? ((int) substr($lastKode, 4)) + 1 : 1;
+        $lastNumber = $lastKode ? (int) substr($lastKode, strlen($prefix)) : 0;
+        $nextNumber = $lastNumber + 1;
 
-        return 'RAK-' . str_pad($number, 3, '0', STR_PAD_LEFT);
+        return $prefix . str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
     }
 }

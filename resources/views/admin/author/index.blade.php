@@ -71,7 +71,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="nama_penulis" class="form-label">Nama Penulis</label>
+                        <label for="nama_penulis" class="form-label">Nama Penulis<span class="text-danger">*</span></label>
                         <input type="text" name="nama_penulis" id="nama_penulis" value="{{ old('nama_penulis') }}"
                             class="form-control @error('nama_penulis') is-invalid @enderror">
                         @error('nama_penulis')
@@ -80,7 +80,7 @@
                     </div>
 
                     <div class="mb-0">
-                        <label for="email" class="form-label">Email</label>
+                        <label for="email" class="form-label">Email<span class="text-danger">*</span></label>
                         <input type="email" name="email" id="email" value="{{ old('email') }}"
                             class="form-control @error('email') is-invalid @enderror">
                         @error('email')

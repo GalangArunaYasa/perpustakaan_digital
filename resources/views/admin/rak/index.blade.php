@@ -66,7 +66,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="nama_rak" class="form-label">Nama Rak</label>
+                        <label for="nama_rak" class="form-label">Nama Rak <span class="text-danger">*</span></label>
                         <input type="text" name="nama_rak" id="nama_rak" class="form-control" required>
                     </div>
                     <div class="mb-3">
@@ -78,7 +78,6 @@
                         <label for="keterangan" class="form-label">Keterangan</label>
                         <textarea name="keterangan" id="keterangan" class="form-control" rows="3"></textarea>
                     </div>
-                    <small class="text-muted d-block mt-3">Kode rak dibuat otomatis.</small>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
@@ -88,7 +87,7 @@
         </div>
     </div>
 
-    {{-- Modal Edit (satu per baris, tanpa JavaScript tambahan) --}}
+    {{-- Modal Edit --}}
     @foreach ($raks as $rak)
         <div class="modal fade" id="modalEdit{{ $rak->id }}" tabindex="-1" aria-labelledby="modalEditLabel{{ $rak->id }}"
             aria-hidden="true">
@@ -106,7 +105,7 @@
                             <input type="text" class="form-control" value="{{ $rak->kode_rak }}" readonly disabled>
                         </div>
                         <div class="mb-3">
-                            <label for="nama_rak{{ $rak->id }}" class="form-label">Nama Rak</label>
+                            <label for="nama_rak{{ $rak->id }}" class="form-label">Nama Rak <span class="text-danger">*</span></label>
                             <input type="text" name="nama_rak" id="nama_rak{{ $rak->id }}" class="form-control"
                                 value="{{ old('nama_rak', $rak->nama_rak) }}" required>
                         </div>

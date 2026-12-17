@@ -55,7 +55,7 @@
                                 Buku <span class="text-danger">*</span>
                             </label>
                             <select name="book_id" id="book_id"
-                                class="form-select @error('book_id') is-invalid @enderror" required>
+                                class="form-select @error('book_id') is-invalid @enderror">
                                 <option value="" disabled {{ old('book_id') ? '' : 'selected' }}>Pilih buku</option>
                                 @foreach ($books as $book)
                                     <option value="{{ $book->id }}" {{ old('book_id') == $book->id ? 'selected' : '' }}>
