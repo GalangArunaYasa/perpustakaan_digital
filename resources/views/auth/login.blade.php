@@ -19,7 +19,7 @@
 
             <div class="d-grid gap-4">
                 <div class="d-flex align-items-center p-4 rounded-4 bg-light border border-light-subtle">
-                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
+                    <div class="shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
                         <i class="bi bi-layers-fill fs-5"></i>
                     </div>
                     <div>
@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="d-flex align-items-center p-4 rounded-4 bg-light border border-light-subtle">
-                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
+                    <div class="shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
                         <i class="bi bi-shield-check fs-5"></i>
                     </div>
                     <div>
@@ -39,7 +39,7 @@
                 </div>
 
                 <div class="d-flex align-items-center p-4 rounded-4 bg-light border border-light-subtle">
-                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
+                    <div class="shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary me-3" style="width: 44px; height: 44px;">
                         <i class="bi bi-phone-flip fs-5"></i>
                     </div>
                     <div>
