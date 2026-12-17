@@ -80,7 +80,7 @@
 
                 {{-- Email --}}
                 <div class="mb-3">
-                    <label for="email" class="form-label small fw-semibold text-secondary mb-1">Alamat Email</label>
+                    <label for="email" class="form-label small fw-semibold text-secondary mb-1">Alamat Email<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-envelope"></i>
@@ -103,7 +103,7 @@
 
                 {{-- Password --}}
                 <div class="mb-2">
-                    <label for="password" class="form-label small fw-semibold text-secondary mb-1">Password</label>
+                    <label for="password" class="form-label small fw-semibold text-secondary mb-1">Password<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-lock"></i>

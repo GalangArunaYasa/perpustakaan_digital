@@ -49,7 +49,7 @@
                                 ['email', 'email', 'Email', $user->email, ''],
                             ] as [$field, $type, $label, $val, $extra])
                                 <div class="mb-3">
-                                    <label for="{{ $field }}" class="form-label small fw-semibold text-secondary">{{ $label }}</label>
+                                    <label for="{{ $field }}" class="form-label small fw-semibold text-secondary">{{ $label }}<span class="text-danger">*</span></label>
                                     <input type="{{ $type }}" id="{{ $field }}" name="{{ $field }}" {{ $extra }}
                                         class="form-control @error($field) is-invalid @enderror"
                                         value="{{ old($field, $val) }}" required>

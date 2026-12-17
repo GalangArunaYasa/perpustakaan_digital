@@ -72,7 +72,7 @@
 
                 {{-- Nama --}}
                 <div class="mb-3">
-                    <label for="name" class="form-label small fw-semibold text-secondary mb-1">Nama Lengkap</label>
+                    <label for="name" class="form-label small fw-semibold text-secondary mb-1">Nama Lengkap<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-person"></i>
@@ -95,7 +95,7 @@
 
                 {{-- Email --}}
                 <div class="mb-3">
-                    <label for="email" class="form-label small fw-semibold text-secondary mb-1">Alamat Email</label>
+                    <label for="email" class="form-label small fw-semibold text-secondary mb-1">Alamat Email<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-envelope"></i>
@@ -117,7 +117,7 @@
 
                 {{-- Password --}}
                 <div class="mb-2">
-                    <label for="password" class="form-label small fw-semibold text-secondary mb-1">Password</label>
+                    <label for="password" class="form-label small fw-semibold text-secondary mb-1">Password<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-lock"></i>
@@ -151,7 +151,7 @@
 
                 {{-- Konfirmasi Password --}}
                 <div class="mb-4 mt-3">
-                    <label for="password_confirmation" class="form-label small fw-semibold text-secondary mb-1">Konfirmasi Password</label>
+                    <label for="password_confirmation" class="form-label small fw-semibold text-secondary mb-1">Konfirmasi Password<span class="text-danger">*</span></label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-lock-fill"></i>
