@@ -22,6 +22,43 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    function showLoadingToast(message = 'Sedang memproses...') {
+        return Toast.fire({
+            icon: 'info',
+            title: message,
+            timer: undefined,
+            timerProgressBar: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+    }
+
+    window.AppToast = {
+        loading: showLoadingToast,
+        success(message = 'Berhasil diproses', timer = 2500) {
+            return Toast.fire({
+                icon: 'success',
+                title: message,
+                timer,
+                timerProgressBar: true
+            });
+        },
+        error(message = 'Terjadi kesalahan', timer = 3500) {
+            return Toast.fire({
+                icon: 'error',
+                title: message,
+                timer,
+                timerProgressBar: true
+            });
+        },
+        close() {
+            if (Swal.isVisible()) {
+                Swal.close();
+            }
+        }
+    };
+
     function notify(icon, title, text) {
         if (isExemplarPage) {
             Swal.fire({
@@ -37,6 +74,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 title: text || title
             });
         }
+    }
+
+    function lockSubmitButtons(form) {
+        form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
+            if (!btn.dataset.originalHtml && btn.tagName === 'BUTTON') {
+                btn.dataset.originalHtml = btn.innerHTML;
+            }
+            btn.disabled = true;
+            if (btn.tagName === 'BUTTON') {
+                btn.innerHTML =
+                    '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span><span>Memproses...</span>';
+            }
+        });
     }
 
     // 1. Konfirmasi hapus pada form.form-delete
@@ -62,13 +112,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }).then((result) => {
                 if (result.isConfirmed) {
                     form.dataset.submitting = 'true';
+                    lockSubmitButtons(form);
+                    showLoadingToast(form.getAttribute('data-loading-text') || 'Menghapus data...');
                     HTMLFormElement.prototype.submit.call(form);
                 }
             });
         });
     });
 
-    // 2. Loading & kunci double-submit pada form yang ditandai
+    // 2. Loading toast & kunci double-submit pada form
     function showSubmitLoading(form) {
         if (form.dataset.submitting === 'true') {
             return;
@@ -80,22 +132,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         form.dataset.submitting = 'true';
-
-        form.querySelectorAll('button[type="submit"], input[type="submit"]').forEach(function (btn) {
-            btn.disabled = true;
-        });
+        lockSubmitButtons(form);
 
         const loadingText = form.getAttribute('data-loading-text') || 'Sedang memproses...';
-
-        Swal.fire({
-            title: loadingText,
-            text: 'Mohon tunggu sebentar.',
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            didOpen: () => {
-                Swal.showLoading();
-            }
-        });
+        showLoadingToast(loadingText);
 
         setTimeout(function () {
             HTMLFormElement.prototype.submit.call(form);
@@ -124,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. Delay navigasi pada link/tombol [data-add-delay]
+    // 3. Delay navigasi dengan Toast pada link/tombol [data-add-delay]
     document.querySelectorAll('[data-add-delay]').forEach(function (el) {
         el.addEventListener('click', function (e) {
             if (el.dataset.clicked === 'true') {
@@ -140,15 +180,11 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             el.dataset.clicked = 'true';
             el.classList.add('disabled');
+            if ('disabled' in el) {
+                el.disabled = true;
+            }
 
-            Swal.fire({
-                title: el.getAttribute('data-loading-text') || 'Membuka form...',
-                allowOutsideClick: false,
-                allowEscapeKey: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
+            showLoadingToast(el.getAttribute('data-loading-text') || 'Membuka form...');
 
             setTimeout(function () {
                 window.location.href = href;
@@ -166,119 +202,34 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-(function () {
-    // 1. Konfigurasi SweetAlert2 Toast global
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timerProgressBar: true,
-    });
+// Anti-spam klik untuk tombol/link aksi dengan [data-loading-toast]
+document.addEventListener('click', function (e) {
+    const trigger = e.target.closest('[data-loading-toast]');
+    if (!trigger || typeof Swal === 'undefined') return;
 
-    window.AppToast = {
-        loading(message = 'Memproses permintaan...') {
-            return Toast.fire({
-                icon: 'info',
-                title: message,
-                timer: undefined,
-                timerProgressBar: false,
-                allowOutsideClick: false,
-                allowEscapeKey: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
-        },
-        success(message = 'Berhasil diproses', timer = 2500) {
-            return Toast.fire({
-                icon: 'success',
-                title: message,
-                timer,
-                timerProgressBar: true,
-            });
-        },
-        error(message = 'Terjadi kesalahan', timer = 3500) {
-            return Toast.fire({
-                icon: 'error',
-                title: message,
-                timer,
-                timerProgressBar: true,
-            });
-        },
-        close() {
-            if (Swal.isVisible()) {
-                Swal.close();
-            }
-        }
-    };
+    if (trigger.dataset.locked === 'true') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+    }
 
-    // 2. Anti-spam klik untuk submit form (kecuali form dengan data-no-loading="true")
-    document.addEventListener('submit', function (e) {
-        const form = e.target;
-        if (!(form instanceof HTMLFormElement) || form.dataset.noLoading === 'true') {
-            return;
-        }
+    const lockMs = parseInt(trigger.dataset.lockDuration || '2500', 10);
+    trigger.dataset.locked = 'true';
+    trigger.classList.add('disabled');
+    if ('disabled' in trigger) {
+        trigger.disabled = true;
+    }
 
-        // Jika form sudah ditandai sedang dikirim, blokir pengiriman ganda
-        if (form.dataset.submitting === 'true') {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            return;
-        }
-
-        // Tunggu sebentar agar handler validasi/konfirmasi (seperti SweetAlert delete) jalan dulu
-        setTimeout(() => {
-            if (e.defaultPrevented || form.dataset.submitting === 'true') {
-                return;
-            }
-
-            form.dataset.submitting = 'true';
-
-            // Kunci semua submit button di dalam form
-            const submitButtons = form.querySelectorAll('button[type="submit"], input[type="submit"]');
-            submitButtons.forEach((btn) => {
-                if (!btn.dataset.originalHtml) {
-                    btn.dataset.originalHtml = btn.innerHTML;
-                }
-                btn.disabled = true;
-                if (btn.tagName === 'BUTTON') {
-                    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span><span>Memproses...</span>`;
-                }
-            });
-
-            const customText = form.dataset.loadingText || 'Sedang memproses...';
-            window.AppToast.loading(customText);
-        }, 0);
-    }, true);
-
-    // 3. Anti-spam klik untuk tombol/link aksi dengan data-loading-toast
-    document.addEventListener('click', function (e) {
-        const trigger = e.target.closest('[data-loading-toast]');
-        if (!trigger) return;
-
-        if (trigger.dataset.locked === 'true') {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            return;
-        }
-
-        const lockMs = parseInt(trigger.dataset.lockDuration || '2500', 10);
-        trigger.dataset.locked = 'true';
-        trigger.classList.add('disabled');
-        if ('disabled' in trigger) {
-            trigger.disabled = true;
-        }
-
-        const msg = trigger.dataset.loadingText || 'Memproses...';
+    const msg = trigger.dataset.loadingText || 'Memproses...';
+    if (window.AppToast) {
         window.AppToast.loading(msg);
+    }
 
-        // Lepas kunci otomatis jika tidak pindah halaman (misal request AJAX/export gagal)
-        setTimeout(() => {
-            trigger.dataset.locked = 'false';
-            trigger.classList.remove('disabled');
-            if ('disabled' in trigger) {
-                trigger.disabled = false;
-            }
-        }, lockMs);
-    }, true);
-})();
+    setTimeout(function () {
+        trigger.dataset.locked = 'false';
+        trigger.classList.remove('disabled');
+        if ('disabled' in trigger) {
+            trigger.disabled = false;
+        }
+    }, lockMs);
+}, true);

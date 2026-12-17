@@ -55,7 +55,7 @@
                                         class="d-flex align-items-center gap-3 text-decoration-none">
                                         @if ($book->cover)
                                             <img src="{{ asset('storage/' . $book->cover) }}" alt="{{ $judul }}"
-                                                class="rounded-2 border object-fit-cover flex-shrink-0" width="40" height="54">
+                                                class="rounded-2 border object-fit-cover shrink-0" width="40" height="54">
                                         @endif
                                         <div>
                                             <div class="fw-semibold text-dark">{{ $judul }}</div>

@@ -106,7 +106,7 @@ class BookController extends Controller
     {
         $aturan = [
             'judul_buku' => 'required|string|max:255',
-            'publisher_id' => 'required|exists:publishers,id',
+            'publisher_id' => 'nullable|exists:publishers,id',
             'isbn' => 'nullable|string|max:50',
             'deskripsi' => 'nullable|string',
             'edisi' => 'nullable|string|max:100',
@@ -121,20 +121,8 @@ class BookController extends Controller
             'author_id' => 'nullable|array',
             'author_id.*' => 'exists:authors,id',
         ];
-
-        $pesan = [
-            'required' => ':attribute wajib diisi.',
-            'exists' => ':attribute yang dipilih tidak ditemukan.',
-            'string' => ':attribute harus berupa teks.',
-            'integer' => ':attribute harus berupa angka bulat.',
-            'min' => ':attribute minimal :min.',
-            'max' => ':attribute maksimal :max.',
-            'array' => ':attribute tidak valid.',
-            'image' => ':attribute harus berupa gambar.',
-            'mimes' => ':attribute harus berformat JPG, JPEG, PNG, atau WEBP.',
-        ];
-
-        $namaField = [
+        
+        $NamaAtribut = [
             'judul_buku' => 'Judul buku',
             'publisher_id' => 'Penerbit',
             'isbn' => 'ISBN',
@@ -151,8 +139,20 @@ class BookController extends Controller
             'author_id' => 'Penulis',
             'author_id.*' => 'Penulis',
         ];
+        $Pesan = [
+            'required' => ':attribute wajib diisi.',
+            'exists' => ':attribute yang dipilih tidak ditemukan.',
+            'string' => ':attribute harus berupa teks.',
+            'integer' => ':attribute harus berupa angka bulat.',
+            'min' => ':attribute minimal :min.',
+            'max' => ':attribute maksimal :max.',
+            'array' => ':attribute tidak valid.',
+            'image' => ':attribute harus berupa gambar.',
+            'mimes' => ':attribute harus berformat JPG, JPEG, PNG, atau WEBP.',
+        ];
 
-        return $request->validate($aturan, $pesan, $namaField);
+
+        return $request->validate($aturan, $Pesan, $NamaAtribut);
     }
 
     private function siapkanDataBuku(Request $request, array $dataValid, ?Book $bukuLama = null): array

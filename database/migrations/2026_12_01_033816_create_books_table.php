@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('publisher_id')->constrained('publishers')->onDelete('cascade');
+            $table->foreignId('publisher_id')->nullable()->constrained('publishers')->onDelete('cascade');
             $table->string('judul');
             $table->string('isbn')->nullable();
             $table->year('tahun_terbit')->nullable();

@@ -81,7 +81,7 @@
 
                     <div class="mb-0">
                         <label for="email" class="form-label">Email<span class="text-danger">*</span></label>
-                        <input type="email" name="email" id="email" value="{{ old('email') }}"
+                        <input type="text" name="email" id="email" value="{{ old('email') }}"
                             class="form-control @error('email') is-invalid @enderror">
                         @error('email')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -127,7 +127,7 @@
 
                         <div class="mb-0">
                             <label for="email{{ $author->id }}" class="form-label">Email</label>
-                            <input type="email" name="email" id="email{{ $author->id }}"
+                            <input type="text" name="email" id="email{{ $author->id }}"
                                 value="{{ $isEditingThisAuthor ? old('email', $author->email) : $author->email }}"
                                 class="form-control @if($isEditingThisAuthor) @error('email') is-invalid @enderror @endif">
                             @if($isEditingThisAuthor)

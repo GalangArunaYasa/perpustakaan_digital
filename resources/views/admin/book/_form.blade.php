@@ -89,7 +89,7 @@
 
                             <div class="col-12 col-sm-6">
                                 <label for="publisher_id" class="form-label small fw-semibold mb-1">
-                                    Penerbit <span class="text-danger">*</span>
+                                    Penerbit
                                 </label>
                                 <select id="publisher_id" name="publisher_id"
                                     class="form-select form-select-sm @error('publisher_id') is-invalid @enderror">
