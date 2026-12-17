@@ -233,3 +233,29 @@ document.addEventListener('click', function (e) {
         }
     }, lockMs);
 }, true);
+
+window.resetLoadingTrigger = function (el) {
+    if (!el) return;
+    if (el._loadingTimer) {
+        clearTimeout(el._loadingTimer);
+        el._loadingTimer = null;
+    }
+    el.dataset.locked = 'false';
+    el.classList.remove('disabled', 'is-loading');
+    if ('disabled' in el) {
+        el.disabled = false;
+    }
+};
+
+window.resetAllLoadingStates = function () {
+    document.querySelectorAll('[data-loading-toast][data-locked="true"]').forEach(function (el) {
+        window.resetLoadingTrigger(el);
+    });
+    if (typeof Swal !== 'undefined' && Swal.isVisible()) {
+        Swal.close();
+    }
+};
+
+window.addEventListener('pageshow', window.resetAllLoadingStates);
+window.addEventListener('error', window.resetAllLoadingStates);
+window.addEventListener('unhandledrejection', window.resetAllLoadingStates);
