@@ -2,41 +2,40 @@
 
 @section('title', 'Kelola Buku')
 
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+@endpush
+
 @section('content')
     <div class="card border-0 shadow-sm rounded-3">
         <div
             class="card-header bg-white border-0 py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div class="d-flex align-items-center gap-3">
-                <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-2">
-                    <i class="bi bi-journal-bookmark fs-5"></i>
-                </div>
-                <div>
-                    <h6 class="fw-bold mb-0">Kelola Buku</h6>
-                    <small class="text-secondary">Daftar koleksi buku, kategori, dan persediaan.</small>
-                </div>
+            <div>
+                <h6 class="fw-bold mb-0">Kelola Buku</h6>
+                <small class="text-secondary">Daftar koleksi buku, kategori, dan persediaan.</small>
             </div>
             <a href="{{ route('admin.book.create') }}" class="btn btn-primary btn-sm px-3 py-2">
                 <i class="bi bi-plus-lg me-1"></i>Tambah Buku
             </a>
         </div>
 
-        <div class="card-body p-0">
+        <div class="card-body px-4 pb-4 pt-0">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table id="booksTable" class="table table-hover align-middle mb-0 w-100">
                     <thead class="table-light small text-secondary">
                         <tr>
-                            <th class="ps-4" width="56">No</th>
+                            <th class="ps-3" width="56">No</th>
                             <th>Buku</th>
                             <th>Kategori</th>
                             <th>Penulis</th>
                             <th>Penerbit</th>
                             <th class="text-center">Tahun</th>
                             <th class="text-center">Stok</th>
-                            <th class="text-end pe-4">Aksi</th>
+                            <th class="text-end pe-3" width="120">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($books as $book)
+                        @foreach ($books as $book)
                             @php
                                 $judul = $book->judul ?? $book->judul_buku ?? '-';
                                 $authors = optional($book->authors)->pluck('nama_penulis')->filter();
@@ -47,8 +46,8 @@
                                 $total = $book->total_stock ?? 0;
                             @endphp
                             <tr>
-                                <td class="ps-4 text-secondary small">
-                                    {{ method_exists($books, 'firstItem') ? $books->firstItem() + $loop->index : $loop->iteration }}
+                                <td class="ps-3 text-secondary small">
+                                    {{ $loop->iteration }}
                                 </td>
 
                                 <td style="min-width: 220px;">
@@ -57,11 +56,6 @@
                                         @if ($book->cover)
                                             <img src="{{ asset('storage/' . $book->cover) }}" alt="{{ $judul }}"
                                                 class="rounded-2 border object-fit-cover flex-shrink-0" width="40" height="54">
-                                        @else
-                                            <div class="rounded-2 bg-light border d-flex align-items-center justify-content-center text-secondary flex-shrink-0"
-                                                style="width: 40px; height: 54px;">
-                                                <i class="bi bi-book"></i>
-                                            </div>
                                         @endif
                                         <div>
                                             <div class="fw-semibold text-dark">{{ $judul }}</div>
@@ -108,7 +102,7 @@
                                     </span>
                                 </td>
 
-                                <td class="text-end pe-4 text-nowrap">
+                                <td class="text-end pe-3 text-nowrap">
                                     <div class="d-inline-flex gap-1">
                                         <a href="{{ route('admin.book.show', $book->id) }}"
                                             class="btn btn-sm btn-outline-success" title="Detail">
@@ -128,30 +122,44 @@
                                         </form>
                                     </div>
                                 </td>
-                                
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="8" class="text-center py-5">
-                                    <i class="bi bi-inbox fs-2 text-secondary d-block mb-2"></i>
-                                    <div class="fw-semibold text-dark">Belum ada data buku</div>
-                                    <small class="text-secondary d-block mb-3">Mulai tambahkan koleksi buku pertama ke
-                                        perpustakaan.</small>
-                                    <a href="{{ route('admin.book.create') }}" class="btn btn-primary btn-sm px-3">
-                                        <i class="bi bi-plus-lg me-1"></i>Tambah Buku
-                                    </a>
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
-
-        @if (method_exists($books, 'hasPages') && $books->hasPages())
-            <div class="card-footer bg-white border-0 py-3 px-4">
-                {{ $books->links() }}
-            </div>
-        @endif
     </div>
 @endsection
+
+@push('scripts')
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(function () {
+            $('#booksTable').DataTable({
+                responsive: true,
+                pageLength: 10,
+                lengthMenu: [10, 25, 50, 100],
+                columnDefs: [
+                    { orderable: false, searchable: false, targets: [0, 7] }
+                ],
+                language: {
+                    search: "Cari:",
+                    lengthMenu: "Tampilkan _MENU_ data",
+                    info: "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
+                    infoEmpty: "Menampilkan 0 sampai 0 dari 0 data",
+                    infoFiltered: "(disaring dari _MAX_ total data)",
+                    zeroRecords: "Tidak ada data buku yang cocok",
+                    emptyTable: "Belum ada data buku",
+                    paginate: {
+                        first: "Pertama",
+                        last: "Terakhir",
+                        next: "Berikutnya",
+                        previous: "Sebelumnya"
+                    }
+                }
+            });
+        });
+    </script>
+@endpush

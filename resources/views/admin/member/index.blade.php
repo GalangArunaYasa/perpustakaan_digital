@@ -9,13 +9,6 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-12">
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
-                    <i class="bi bi-check-circle me-2"></i>
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
 
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3 border-bottom">
@@ -61,8 +54,7 @@
                                             </a>
 
                                             <form action="{{ route('admin.member.destroy', $member->id) }}" method="POST"
-                                                class="d-inline"
-                                                onsubmit="return confirm('Yakin ingin menghapus member ini?')">
+                                                class="d-inline" onsubmit="return confirm('Yakin ingin menghapus member ini?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
