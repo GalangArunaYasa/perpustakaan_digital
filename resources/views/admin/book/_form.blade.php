@@ -223,7 +223,7 @@
                                     class="d-flex align-items-center gap-2 {{ $checked ? 'checked' : '' }}"
                                     data-option-item data-option-label="{{ mb_strtolower($category->nama_kategori) }}">
                                     <input type="checkbox" id="kategori_{{ $category->id }}" name="kategori_id[]"
-                                        value="{{ $category->id }}" class="form-check-input m-0 flex-shrink-0"
+                                        value="{{ $category->id }}" class="form-check-input m-0  shrink-0"
                                         data-item-name="{{ $category->nama_kategori }}" @checked($checked)>
                                     <span class="flex-grow-1">{{ $category->nama_kategori }}</span>
                                 </label>
@@ -262,7 +262,7 @@
                                     class="d-flex align-items-center gap-2 {{ $checked ? 'checked' : '' }}"
                                     data-option-item data-option-label="{{ mb_strtolower($author->nama_penulis) }}">
                                     <input type="checkbox" id="penulis_{{ $author->id }}" name="author_id[]"
-                                        value="{{ $author->id }}" class="form-check-input m-0 flex-shrink-0"
+                                        value="{{ $author->id }}" class="form-check-input m-0 shrink-0"
                                         data-item-name="{{ $author->nama_penulis }}" @checked($checked)>
                                     <span class="flex-grow-1">{{ $author->nama_penulis }}</span>
                                 </label>

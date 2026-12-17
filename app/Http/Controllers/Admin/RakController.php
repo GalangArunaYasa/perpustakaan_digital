@@ -77,11 +77,6 @@ class RakController extends Controller
             ->with('success', 'Rak berhasil dihapus.');
     }
 
-    /**
-     * Buat kode otomatis dengan format RAK-XXX-NNN:
-     * - XXX: 3 huruf abjad dari nama_rak (huruf kapital)
-     * - NNN: nomor urut terbesar untuk awalan RAK-XXX- tersebut (001, 002, ... 1000)
-     */
     private function generateKode(string $namaRak): string
     {
         $lettersOnly = preg_replace('/[^A-Za-z]/', '', $namaRak) ?? '';

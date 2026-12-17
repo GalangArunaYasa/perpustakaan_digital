@@ -11,8 +11,7 @@
         <div class="card-header bg-white py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
             <h5 class="mb-0 fw-semibold">Kelola Penerbit</h5>
 
-            <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal"
-                data-bs-target="#modalTambah">
+            <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalTambah">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Penerbit
             </button>
         </div>
@@ -32,6 +31,12 @@
 
                     <tbody>
                         @foreach ($publishers as $publisher)
+                            @php
+                                $telpTampil = $publisher->telepon;
+                                if ($telpTampil && !str_starts_with($telpTampil, '62') && !str_starts_with($telpTampil, '+62')) {
+                                    $telpTampil = '+62 ' . ltrim($telpTampil, '0');
+                                }
+                            @endphp
                             <tr>
                                 <td class="text-center text-muted">{{ $loop->iteration }}</td>
                                 <td>
@@ -42,7 +47,7 @@
                                         <i class="bi bi-envelope text-muted me-1"></i>{{ $publisher->email ?? '-' }}
                                     </div>
                                     <div class="small text-muted text-nowrap">
-                                        <i class="bi bi-telephone me-1"></i>{{ $publisher->telepon ?? '-' }}
+                                        <i class="bi bi-telephone me-1"></i>{{ $telpTampil ?? '-' }}
                                     </div>
                                 </td>
                                 <td class="small text-muted" style="max-width: 280px;">
@@ -74,7 +79,7 @@
     {{-- Modal Tambah --}}
     @php $tambahErr = old('_form') === 'tambah'; @endphp
     <div class="modal fade" id="modalTambah" tabindex="-1" aria-labelledby="modalTambahLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
             <form action="{{ route('admin.publisher.store') }}" method="POST" class="modal-content">
                 @csrf
                 <input type="hidden" name="_form" value="tambah">
@@ -89,7 +94,8 @@
                 <div class="modal-body">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label for="nama_penerbit" class="form-label">Nama Penerbit<span class="text-danger">*</span></label>
+                            <label for="nama_penerbit" class="form-label">Nama Penerbit<span
+                                    class="text-danger">*</span></label>
                             <input type="text" name="nama_penerbit" id="nama_penerbit"
                                 class="form-control {{ $tambahErr && $errors->has('nama_penerbit') ? 'is-invalid' : '' }}"
                                 value="{{ $tambahErr ? old('nama_penerbit') : '' }}" placeholder="Masukkan nama penerbit">
@@ -113,15 +119,16 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for="telepon" class="form-label">Telepon<span class="text-danger">*</span></label>
-                            <input type="number" name="telepon" id="telepon"
-                                class="form-control {{ $tambahErr && $errors->has('telepon') ? 'is-invalid' : '' }}"
-                                value="{{ $tambahErr ? old('telepon') : '' }}" placeholder="08xxxxxxxxxx">
-                            @if ($tambahErr)
-                                @error('telepon')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            @endif
+                            @include('components.phone-input', [
+                                'id' => 'telepon_tambah',
+                                'name' => 'telepon',
+                                'codeName' => 'kode_negara',
+                                'label' => 'Telepon',
+                                'value' => $tambahErr ? old('telepon') : '',
+                                'selectedCode' => $tambahErr ? old('kode_negara', '+62') : '+62',
+                                'hasError' => $tambahErr && $errors->has('telepon'),
+                                'errorMessage' => $tambahErr ? $errors->first('telepon') : null,
+                            ])
                         </div>
 
                         <div class="col-12">
@@ -155,7 +162,7 @@
         @php $editErr = old('_form') === 'edit-' . $publisher->id; @endphp
         <div class="modal fade" id="modalEdit{{ $publisher->id }}" tabindex="-1"
             aria-labelledby="modalEditLabel{{ $publisher->id }}" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
                 <form action="{{ route('admin.publisher.update', $publisher->id) }}" method="POST" class="modal-content">
                     @csrf
                     @method('PUT')
@@ -187,7 +194,8 @@
                                 <label for="email{{ $publisher->id }}" class="form-label">Email</label>
                                 <input type="email" name="email" id="email{{ $publisher->id }}"
                                     class="form-control {{ $editErr && $errors->has('email') ? 'is-invalid' : '' }}"
-                                    value="{{ $editErr ? old('email') : $publisher->email }}" placeholder="email@contoh.com">
+                                    value="{{ $editErr ? old('email') : $publisher->email }}"
+                                    placeholder="email@contoh.com">
                                 @if ($editErr)
                                     @error('email')
                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -196,15 +204,16 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="telepon{{ $publisher->id }}" class="form-label">Telepon</label>
-                                <input type="number" name="telepon" id="telepon{{ $publisher->id }}"
-                                    class="form-control {{ $editErr && $errors->has('telepon') ? 'is-invalid' : '' }}"
-                                    value="{{ $editErr ? old('telepon') : $publisher->telepon }}" placeholder="08xxxxxxxxxx">
-                                @if ($editErr)
-                                    @error('telepon')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                @endif
+                                @include('components.phone-input', [
+                                    'id' => 'telepon' . $publisher->id,
+                                    'name' => 'telepon',
+                                    'codeName' => 'kode_negara',
+                                    'label' => 'Telepon',
+                                    'value' => $editErr ? old('telepon') : $publisher->telepon,
+                                    'selectedCode' => $editErr ? old('kode_negara', '+62') : '+62',
+                                    'hasError' => $editErr && $errors->has('telepon'),
+                                    'errorMessage' => $editErr ? $errors->first('telepon') : null,
+                                ])
                             </div>
 
                             <div class="col-12">

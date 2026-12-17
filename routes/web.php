@@ -164,9 +164,13 @@ Route::middleware(['auth', 'check.role:petugas'])->prefix('petugas')->name('petu
 
     // Rute Anggota/member
     Route::get('/anggota', [MemberController::class, 'index'])->name('member.index');
+    Route::get('/anggota/denda', [MemberController::class, 'denda'])->name('denda.index');
     Route::post('/anggota', [MemberController::class, 'store'])->name('member.store');
     Route::get('/anggota/create', [MemberController::class, 'create'])->name('member.create');
-
+    Route::get('/anggota/{id}/koreksi', [MemberController::class, 'edit'])->name('member.edit');
+    Route::put('/anggota/{id}', [MemberController::class, 'update'])->name('member.update');
+    Route::put('/anggota/{id}', [MemberController::class, 'destroy'])->name('member.destroy');
+    
     Route::get('/book', [DataBookController::class, 'index'])->name('book.index');
     Route::get('/history', [MemberController::class, 'history'])->name('history.index');
 

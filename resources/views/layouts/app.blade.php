@@ -48,7 +48,7 @@
             <div class="offcanvas-body d-flex flex-column p-3 h-100">
 
                 <a href="{{ $ruteDasbor }}"
-                    class="d-none d-lg-flex align-items-center text-decoration-none brand-mark fw-bold fs-5 mb-4 px-2 flex-shrink-0">
+                    class="d-none d-lg-flex align-items-center text-decoration-none brand-mark fw-bold fs-5 mb-4 px-2 shrink-0">
                     <i class="bi bi-grid-1x2-fill me-2"></i>
                     <span>{{ $judulPanel }}</span>
                 </a>
@@ -154,7 +154,7 @@
                     </ul>
                 </div>
 
-                <div class="mt-auto pt-2 border-top flex-shrink-0 sidebar-footer-divider">
+                <div class="mt-auto pt-2 border-top shrink-0 sidebar-footer-divider">
                     <div class="sidebar-section-label fw-semibold text-uppercase mt-1 mb-1 px-3">
                         Lainnya
                     </div>
@@ -187,7 +187,7 @@
 
                         @if ($adalahPetugas)
                             <li class="nav-item">
-                                <a href="{{ Route::has('admin.laporan.index') ? route('admin.laporan.index') : '#' }}"
+                                <a href="{{ Route::has('petugas.laporan.index') ? route('admin.laporan.index') : '#' }}"
                                     class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('laporan*') ? 'active' : '' }}">
                                     <i class="bi bi-file-earmark-bar-graph fs-5"></i>
                                     <span>Laporan</span>
@@ -195,7 +195,7 @@
                             </li>
 
                             <li class="nav-item">
-                                <a href="{{ Route::has('admin.pengaturan.index') ? route('admin.pengaturan.index') : '#' }}"
+                                <a href="{{ Route::has('petugas.pengaturan.index') ? route('admin.pengaturan.index') : '#' }}"
                                     class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded-3 {{ request()->is('pengaturan*') ? 'active' : '' }}">
                                     <i class="bi bi-gear fs-5"></i>
                                     <span>Pengaturan</span>
@@ -209,7 +209,7 @@
         </aside>
 
         <div class="d-flex flex-column flex-grow-1 min-w-0 min-vh-100">
-            <nav class="navbar topbar-nav sticky-top bg-white border-bottom px-3 px-lg-4 py-2 flex-shrink-0">
+            <nav class="navbar topbar-nav sticky-top bg-white border-bottom px-3 px-lg-4 py-2 shrink-0">
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Buka menu">
@@ -270,7 +270,7 @@
                 @yield('content')
             </main>
 
-            <footer class="footer-bar border-top px-4 py-3 small flex-shrink-0 mt-auto">
+            <footer class="footer-bar border-top px-4 py-3 small shrink-0 mt-auto">
                 &copy; {{ date('Y') }} {{ $judulPanel }}
             </footer>
 

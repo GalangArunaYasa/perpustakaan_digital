@@ -45,7 +45,6 @@
                                             <i class="bi bi-trash"></i> Hapus
                                         </button>
                                     </form>
-                                </td>orm>
                                 </td>
                             </tr>
                         @endforeach
@@ -105,7 +104,8 @@
                             <input type="text" class="form-control" value="{{ $rak->kode_rak }}" readonly disabled>
                         </div>
                         <div class="mb-3">
-                            <label for="nama_rak{{ $rak->id }}" class="form-label">Nama Rak <span class="text-danger">*</span></label>
+                            <label for="nama_rak{{ $rak->id }}" class="form-label">Nama Rak <span
+                                    class="text-danger">*</span></label>
                             <input type="text" name="nama_rak" id="nama_rak{{ $rak->id }}" class="form-control"
                                 value="{{ old('nama_rak', $rak->nama_rak) }}" required>
                         </div>
